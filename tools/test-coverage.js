@@ -126,6 +126,13 @@ const expected = {
   'Machine snapshot': '机器快照',
   'Session efficiency': '会话效率',
   'User Groups': '用户组',
+  // 全应用第一批（v0.7.0）
+  "Session Name": "会话名称",
+  "Time zone": "时区",
+  "Date range": "日期范围",
+  "Run workflow": "运行工作流",
+  "View computer": "查看电脑",
+  "Import skill": "导入技能",
   // 设置中心第二轮（v0.6.0）
   "Select a repository": "选择一个仓库",
   "GitHub organization": "GitHub 组织",

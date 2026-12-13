@@ -19,6 +19,7 @@ HANDOFF.md
 .DS_Store
 Thumbs.db
 translations/tmp-settings*/**
+translations/tmp-app*/**
 translations/webapp-locale-en.json
 translations/webapp-strings*.json
 translations/webapp-jsonblobs-en.json

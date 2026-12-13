@@ -41,6 +41,7 @@ translations/corrections.json
 translations/catalogs/*.json
 !translations/catalogs/dom-dict.json
 translations/tmp-settings*/**
+translations/tmp-app*/**
 translations/webapp-locale-en.json
 translations/webapp-strings*.json
 translations/webapp-jsonblobs-en.json
