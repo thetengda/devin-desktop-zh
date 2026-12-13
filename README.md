@@ -19,7 +19,7 @@ Devin Desktop 简体中文界面补丁。非官方项目，与 Cognition 无关�
 ## 安装
 
 1. 安装官方中文语言包 `MS-CEINTL.vscode-language-pack-zh-hans`，并把显示语言设为 `zh-cn`。
-2. 安装本扩展的 VSIX：命令面板执行 **Extensions: Install from VSIX...**，选择 `devin-desktop-zh-0.2.0.vsix`。
+2. 从 [Releases](https://github.com/thetengda/devin-desktop-zh/releases) 下载 `devin-desktop-zh-0.2.0.vsix`，然后在命令面板执行 **Extensions: Install from VSIX...** 安装。
 3. 补丁打完后，**完全退出 Devin 再重新打开**。只刷新窗口可能仍看到旧缓存或“安装已损坏”提示。
 
 需要对 Devin 安装目录和官方中文语言包有写权限。扩展只修改当前 Devin 的安装、语言包和用户数据目录，不会去修改其他编辑器。
