@@ -1,3 +1,14 @@
+# 0.5.0 — 2026-12-14
+
+设置中心（独立 React 应用）第一批中文覆盖。
+
+- 发现并接入设置中心的独立字符串体系（此前版本的翻译完全未覆盖该区域）。
+- 新增约 1900 条人工审校译文，覆盖侧边导航、按钮、标签、标题、菜单项等高可见度短文本；长说明文字按质量原则保留英文。
+- 侧边导航：Preferences→偏好设置、Connections→连接、My Analytics→我的分析、App Settings→应用设置、My Team→我的团队、Plans→套餐、Invoices→发票、Usage & Limits→用量与限额、Bots→机器人、Personal→个人、Organization→组织。
+- 覆盖计费/账单、成员与席位、MCP、密钥、Webhook、安全扫描、自动化、 playbook、通知、企业设置等子页面标签。
+- corrections.json 增至 3137 条，DOM 词典增至 3567 条；覆盖回归测试扩至 111 项。
+- 新增 webapp 字符串提取工具（tools/extract-settings-blob.js 等），为后续批次奠基。
+
 # 0.4.0 — 2026-12-14
 
 补充设置页中文覆盖。

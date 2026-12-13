@@ -115,6 +115,17 @@ const expected = {
   'Include Applying Instructions': '包含适用的指令',
   'Auto Optimize for Override': 'Auto 优化目标覆盖',
   'Renders content immediately as tokens arrive.': 'token 到达后立即渲染内容。',
+  // 设置中心侧边导航与高可见度标签（v0.5.0）
+  'Preferences': '偏好设置',
+  'My Team': '我的团队',
+  'Usage & Limits': '用量与限额',
+  'My Analytics': '我的分析',
+  'Invoices': '发票',
+  'App Settings': '应用设置',
+  'Email notifications': '邮件通知',
+  'Machine snapshot': '机器快照',
+  'Session efficiency': '会话效率',
+  'User Groups': '用户组',
 };
 
 for (const [en, zh] of Object.entries(expected)) {
