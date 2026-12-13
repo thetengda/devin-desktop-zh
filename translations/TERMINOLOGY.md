@@ -27,5 +27,11 @@
 | skill | 技能 | 智能体技能 |
 | worktree | 工作树 | Git worktree，不译作“工作目录树” |
 | marketplace | 市场 | 插件/MCP 市场 |
+| utility model | 辅助模型 | 标题生成等内置辅助流程使用的小模型 |
+| auto-approve | 自动批准 | 工具调用的自动批准动作；approval 作名词可译“审批” |
+| checkpoint | 检查点 | 可恢复聊天/工作区状态的快照 |
+| artifact | 工件 | 会话记录的 PR、issue、提交、文件等成果引用 |
+| agent harness | 智能体执行框架 | 执行智能体的底层框架/后端；不要译成“智能体主机” |
+| Agent Host | 智能体主机 | 本地/远程智能体主机服务；不要与 agent harness 混淆 |
 
 新增或修改译文前先查这张表。拿不准的长句保持英文，不要强行翻译。

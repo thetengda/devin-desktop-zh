@@ -4,23 +4,282 @@
    "agentHost.connection.ambient": "本地"
   },
   "vs/platform/agentHost/common/agentHostCustomizationConfig": {
+   "agentHost.config.allowSignedOutWhenUsable.description": "实验性功能。启用后，只要所选智能体具有可用的模型和身份验证（例如使用 ChatGPT 身份验证的 Codex，或在原生模式下使用你自己的 Anthropic 凭据的 Claude），智能体主机会话在未登录状态下仍可用。禁用（默认）时，需要登录 GitHub。",
+   "agentHost.config.allowSignedOutWhenUsable.title": "允许未登录状态下使用智能体主机",
+   "agentHost.config.customizations.description": "在此智能体主机上配置并可供远程会话使用的插件。",
    "agentHost.config.customizations.descriptionField": "描述",
    "agentHost.config.customizations.displayName": "名称",
    "agentHost.config.customizations.itemTitle": "插件",
-   "agentHost.config.customizations.title": "插件"
+   "agentHost.config.customizations.title": "插件",
+   "agentHost.config.customizations.uri": "插件 URI",
+   "agentHost.config.defaultShell.description": "由智能体主机管理的终端所使用的 shell 可执行文件的绝对路径。通常由已连接的 VS Code 客户端从 `terminal.integrated.agentHostProfile.<os>` 推送（回退到 `terminal.integrated.defaultProfile.<os>`）；未设置时，智能体主机会回退到系统 shell。仅支持路径；工作台终端配置文件中的 `args` 和 `env` 尚不会传递。工作台只会为本地智能体主机推送此设置；远程智能体主机运维者应直接在远程计算机的 `agent-host-config.json` 中设置。",
+   "agentHost.config.defaultShell.title": "默认 Shell",
+   "agentHost.config.githubEnterpriseUri.description": "GitHub Enterprise 实例的可选基础 URI（例如 GitHub Enterprise Server 为 “https://ghe.example.com”，GitHub Enterprise Cloud 为 “https://tenant.ghe.com”）。设置后，智能体主机会针对此实例而不是 github.com 进行身份验证并调用 GitHub API。通常由已连接的 VS Code 客户端从所选企业账户的授权服务器推送；远程智能体主机运维者可以直接在远程 `agent-host-config.json` 中设置。"
   },
   "vs/platform/agentHost/common/agentHostSchema": {
+   "agentHost.config.activeAgentTitleGeneration.description": "是否由活动智能体使用重命名工具为会话和聊天命名，而不是立即通过辅助模型生成标题。延迟标题生成具有更高优先级。更改应用于新会话。",
+   "agentHost.config.activeAgentTitleGeneration.title": "活动智能体标题生成",
+   "agentHost.config.agentOrchestrationLimits.description": "控制智能体主机会话工具在创建、消息发送和递归方面的安全限制。",
+   "agentHost.config.agentOrchestrationLimits.off": "不强制执行智能体编排安全限制。",
+   "agentHost.config.agentOrchestrationLimits.on": "强制执行智能体编排安全限制。",
+   "agentHost.config.agentOrchestrationLimits.title": "智能体编排限制",
+   "agentHost.config.artifactTools.description": "智能体是否可以使用工件工具记录工件，包括拉取请求、问题、提交、网站、文件和其他资源。",
+   "agentHost.config.artifactTools.title": "工件工具",
+   "agentHost.config.autoApprovePolicyRestricted": "自动批准策略受限",
+   "agentHost.config.autoArchiveMergedSessionsAfterDays.description": "已合并拉取请求的会话在闲置多少天后自动归档。0 表示禁用自动归档。",
+   "agentHost.config.autoArchiveMergedSessionsAfterDays.title": "自动归档已合并会话",
+   "agentHost.config.autoAttachPullRequests.description": "智能体主机是否自动发现并关联当前检出分支的拉取请求。禁用后，仅考虑记录为工件或通过会话操作显式关联的拉取请求。",
+   "agentHost.config.autoAttachPullRequests.title": "自动关联拉取请求",
+   "agentHost.config.autoDeleteArchivedMergedSessionsAfterDays.description": "已合并拉取请求的会话在自动归档后经过多少天会被永久删除。0 表示禁用永久删除。",
+   "agentHost.config.autoDeleteArchivedMergedSessionsAfterDays.title": "自动删除已归档的已合并会话",
+   "agentHost.config.autoReplyEnabled.description": "是否启用 VS Code 的自动回复设置。为 `true` 时，系统会自动回答 `ask_user` 问题，而不是等待用户响应，行为与 Autopilot 模式一致。",
+   "agentHost.config.autoReplyEnabled.title": "自动回复",
+   "agentHost.config.byokModelsEnabled.description": "是否启用扩展提供的 BYOK 模型。",
+   "agentHost.config.byokModelsEnabled.title": "BYOK 模型",
+   "agentHost.config.canvases.description": "Copilot 会话是否可以使用 Canvas 扩展呈现交互内容。",
+   "agentHost.config.canvases.title": "画布",
+   "agentHost.config.claudeMultiRootEnabled.description": "Claude 提供方是否会声明支持多个工作目录，使会话能够跨多根工作区中的所有文件夹。",
+   "agentHost.config.claudeMultiRootEnabled.title": "Claude 多工作目录",
+   "agentHost.config.codexAgentEnabled.description": "是否启用 Codex 提供方。",
+   "agentHost.config.codexAgentEnabled.title": "Codex 智能体",
+   "agentHost.config.codexMultiRootEnabled.description": "Codex 提供方是否会声明支持多个工作目录，使会话能够跨多根工作区中的所有文件夹。",
+   "agentHost.config.codexMultiRootEnabled.title": "Codex 多工作目录",
+   "agentHost.config.copilotMultiRootEnabled.description": "Copilot 提供方是否会声明支持多个工作目录，使会话能够跨多根工作区中的所有文件夹。",
+   "agentHost.config.copilotMultiRootEnabled.title": "Copilot 多工作目录",
+   "agentHost.config.deferredTitleGeneration.description": "立即生成初始标题；如果第一个响应回合成功完成，则在后台优化标题，而不要求活动智能体为聊天命名。显式重命名工具仍然可用。对新会话覆盖“活动智能体标题生成”；现有会话及其聊天保留原有策略。",
+   "agentHost.config.deferredTitleGeneration.title": "延迟标题生成",
+   "agentHost.config.disableRepoInfoTelemetry.description": "是否为智能体主机会话禁用仓库信息遥测。",
+   "agentHost.config.disableRepoInfoTelemetry.title": "禁用仓库信息遥测",
+   "agentHost.config.editAutoApprovePatterns.description": "由已连接客户端转发并实际生效的编辑自动批准匹配模式，用于智能体主机写入权限检查。",
+   "agentHost.config.editAutoApprovePatterns.title": "编辑自动批准匹配模式",
+   "agentHost.config.editTelemetryEnabled.description": "是否为智能体主机会话启用编辑归因遥测。",
+   "agentHost.config.editTelemetryEnabled.title": "编辑遥测",
+   "agentHost.config.githubMcpServerEnabled.description": "智能体会话是否默认包含 GitHub MCP 服务器。",
+   "agentHost.config.githubMcpServerEnabled.title": "GitHub MCP 服务器",
+   "agentHost.config.globalAutoApproveEnabled.description": "是否启用 VS Code 的全局自动批准设置。为 `true` 时，每个工具调用都会自动批准，等同于会话使用“全部允许”。",
+   "agentHost.config.globalAutoApproveEnabled.title": "全局自动批准",
+   "agentHost.config.httpNoProxy.description": "绕过已配置 HTTP 代理的域名。",
+   "agentHost.config.httpNoProxy.item.title": "域名",
+   "agentHost.config.httpNoProxy.title": "HTTP 代理排除项",
+   "agentHost.config.httpProxy.description": "智能体主机网络请求使用的代理 URL。",
+   "agentHost.config.httpProxy.title": "HTTP 代理",
+   "agentHost.config.httpProxyKerberosServicePrincipal.description": "用于向 HTTP 代理进行身份验证的 Kerberos 服务主体。",
+   "agentHost.config.httpProxyKerberosServicePrincipal.title": "HTTP 代理 Kerberos 服务主体",
+   "agentHost.config.markdownPlanRichLinks.description": "智能体是否会收到在 Markdown 计划文档中使用富链接和运行中任务标记的指导。",
+   "agentHost.config.markdownPlanRichLinks.title": "Markdown 计划富链接",
+   "agentHost.config.mcpConnectorsEnabled.description": "Copilot 智能体会话是否公开由已连接的 Copilot 连接器提供的 MCP 服务器。",
+   "agentHost.config.mcpConnectorsEnabled.title": "Copilot 连接器",
+   "agentHost.config.mcpServers.arg.title": "参数",
+   "agentHost.config.mcpServers.args.description": "对于 `stdio` 服务器，传递给命令的参数。",
+   "agentHost.config.mcpServers.args.title": "参数",
+   "agentHost.config.mcpServers.command.description": "对于 `stdio` 服务器，要启动的可执行文件。",
+   "agentHost.config.mcpServers.command.title": "命令",
+   "agentHost.config.mcpServers.cwd.description": "对于 `stdio` 服务器，命令运行时所在的工作目录。",
+   "agentHost.config.mcpServers.cwd.title": "工作目录",
+   "agentHost.config.mcpServers.description": "智能体主机级 MCP 服务器，以服务器名称为键，并提供给每个会话。每个值都是服务器配置（参见 `<serverName>`）。",
+   "agentHost.config.mcpServers.entry.description": "单个 MCP 服务器条目。属性键为服务器名称。",
+   "agentHost.config.mcpServers.entry.title": "MCP 服务器",
+   "agentHost.config.mcpServers.env.description": "对于 `stdio` 服务器，为启动的进程设置的环境变量。",
    "agentHost.config.mcpServers.env.title": "环境",
+   "agentHost.config.mcpServers.headers.description": "对于 `http` 服务器，随每个请求发送的 HTTP 请求头。",
+   "agentHost.config.mcpServers.headers.title": "请求头",
    "agentHost.config.mcpServers.title": "MCP 服务器",
+   "agentHost.config.mcpServers.type.description": "用于连接服务器的传输方式：`stdio` 表示本地命令，`http` 表示远程端点。",
+   "agentHost.config.mcpServers.type.title": "服务器类型",
+   "agentHost.config.mcpServers.url.description": "对于 `http` 服务器，MCP 服务器的端点 URL。",
+   "agentHost.config.mcpToolRoutingEnabled.description": "Copilot 智能体会话是否使用缓存的 MCP 工具元数据进行路由。",
+   "agentHost.config.mcpToolRoutingEnabled.title": "MCP 工具路由",
+   "agentHost.config.migrateLegacyCopilotCliEnabled.description": "是否将未被接管的扩展主机 Copilot CLI 会话显示为可接管的智能体主机会话，并在打开时原地迁移。",
+   "agentHost.config.migrateLegacyCopilotCliEnabled.title": "迁移旧版 Copilot CLI 会话",
+   "agentHost.config.overlapProviderPreparation.description": "智能体是否在捕获回合开始检查点的同时为回合准备会话，而不是在捕获之后再准备。",
+   "agentHost.config.overlapProviderPreparation.title": "并行执行提供方准备",
+   "agentHost.config.sessionCatalogEnabled.description": "会话列表是否由中央目录提供。禁用后，改为根据提供方元数据和各会话存储列出会话。",
+   "agentHost.config.sessionCatalogEnabled.title": "会话目录",
+   "agentHost.config.sessionSyncEnabled.description": "是否为 copilot-sdk CLI 启用远程会话同步。",
+   "agentHost.config.sessionSyncEnabled.title": "会话同步",
+   "agentHost.config.showExternalSessions.description": "控制是否将在智能体主机之外创建的会话包含在会话目录中。",
+   "agentHost.config.showExternalSessions.last24Hours": "显示过去 24 小时内更新的外部会话。",
+   "agentHost.config.showExternalSessions.last30Days": "显示过去 30 天内更新的外部会话。",
+   "agentHost.config.showExternalSessions.last7Days": "显示过去 7 天内更新的外部会话。",
+   "agentHost.config.showExternalSessions.none": "不显示外部会话。",
+   "agentHost.config.showExternalSessions.recent": "最多显示过去 7 天内更新的 2 个最近外部会话。启动时，若外部会话的更新时间早于本地会话中第二新的更新时间，则将其隐藏。",
+   "agentHost.config.showExternalSessions.title": "显示外部智能体会话",
+   "agentHost.config.systemProxyEnabled.description": "Copilot 会话是否自动发现并使用操作系统的代理配置。",
+   "agentHost.config.systemProxyEnabled.title": "系统代理发现",
+   "agentHost.config.telemetryLevel.description": "已连接客户端请求的最严格遥测级别。",
+   "agentHost.config.telemetryLevel.title": "遥测级别",
+   "agentHost.config.terminalAutoApproveEnabled.description": "是否允许已连接客户端转发的终端自动批准规则应用于智能体主机 shell 权限请求。",
+   "agentHost.config.terminalAutoApproveEnabled.title": "终端自动批准",
+   "agentHost.config.terminalAutoApproveRules.description": "已连接客户端转发的终端自动批准规则，用于智能体主机 shell 权限检查。",
+   "agentHost.config.terminalAutoApproveRules.title": "终端自动批准规则",
+   "agentHost.config.workspaceSnapshot.description": "新 Copilot 聊天的第一个回合是否包含大小受限的工作目录文件名快照。",
+   "agentHost.config.workspaceSnapshot.title": "初始工作区快照",
+   "agentHost.config.workspaceTrust": "工作区信任",
    "agentHost.config.workspaceTrust.enabled": "已启用",
+   "agentHost.config.workspaceTrust.trustedUris": "受信任文件夹",
+   "agentHost.config.workspaceTrust.uri": "文件夹 URI",
+   "agentHost.sessionConfig.autoApprove": "审批",
+   "agentHost.sessionConfig.autoApprove.assisted": "辅助权限",
+   "agentHost.sessionConfig.autoApprove.assistedDescription": "运行工具前评估风险",
+   "agentHost.sessionConfig.autoApprove.bypass": "全部允许",
+   "agentHost.sessionConfig.autoApprove.bypassDescription": "运行工具调用时不询问",
+   "agentHost.sessionConfig.autoApprove.default": "手动权限",
+   "agentHost.sessionConfig.autoApprove.defaultDescription": "审批设置不适用时询问",
+   "agentHost.sessionConfig.autoApproveDescription": "此会话的工具审批行为",
+   "agentHost.sessionConfig.mode": "智能体模式",
+   "agentHost.sessionConfig.mode.autopilotDescription": "在权限范围内自主工作",
+   "agentHost.sessionConfig.mode.interactive": "交互式",
+   "agentHost.sessionConfig.mode.interactiveDescription": "逐步协作",
    "agentHost.sessionConfig.mode.plan": "计划",
-   "agentHost.sessionConfig.permissions": "权限"
+   "agentHost.sessionConfig.mode.planDescription": "先制定计划，准备好后执行",
+   "agentHost.sessionConfig.modeDescription": "智能体应如何处理此回合",
+   "agentHost.sessionConfig.permissions": "权限",
+   "agentHost.sessionConfig.permissions.allow": "允许的工具",
+   "agentHost.sessionConfig.permissions.deny": "被拒绝的工具",
+   "agentHost.sessionConfig.permissions.toolName": "工具名称",
+   "agentHost.sessionConfig.permissionsDescription": "按工具划分的会话权限。审批某个工具时选择“在此会话中”，权限会自动更新。",
+   "agentHost.sessionConfig.sandboxEnabled": "沙盒",
+   "agentHost.sessionConfig.sandboxEnabledDescription": "此会话的沙盒行为。默认遵循全局设置。",
+   "agentHost.sessionConfig.sensitiveEditLocations": "敏感编辑位置",
+   "agentHost.sessionConfig.sensitiveEditLocations.isDirectory": "目录",
+   "agentHost.sessionConfig.sensitiveEditLocations.item": "敏感编辑位置",
+   "agentHost.sessionConfig.sensitiveEditLocations.path": "路径",
+   "agentHost.sessionConfig.sensitiveEditLocationsDescription": "相对于工作区的自定义项位置，编辑这些位置时始终需要确认。",
+   "agentHost.sessionConfig.shellInitScripts": "Shell 初始化脚本",
+   "agentHost.sessionConfig.shellInitScripts.item": "Shell 初始化脚本",
+   "agentHost.sessionConfig.shellInitScripts.script": "脚本",
+   "agentHost.sessionConfig.shellInitScriptsDescription": "在每个内置 shell 工具命令之前加载执行的脚本。"
+  },
+  "vs/platform/agentHost/common/agentHostStarter.config.contribution": {
+   "chat.agentHost.agentOrchestrationLimits": "控制智能体主机会话工具在进程范围内对创建会话和聊天、发送消息以及递归生成会话的限制。确认要求和输入验证保持不变。",
+   "chat.agentHost.agentOrchestrationLimits.off": "不强制执行这些限制。",
+   "chat.agentHost.agentOrchestrationLimits.on": "强制执行这些限制。",
+   "chat.agentHost.byokModels.enabled": "启用后，扩展提供的 BYOK（“自带密钥”）模型可在智能体主机会话中运行。更改会同步到正在运行的智能体主机，无需重启。",
+   "chat.agentHost.claudeAgent.enabled": "启用后，智能体主机会注册 Claude 提供方，前提是 Claude SDK 可访问。必须重启智能体主机进程，更改才会生效。",
+   "chat.agentHost.claudeAgent.enabled.policy": "在 VS Code 中启用 Claude 智能体会话。直接在编辑器中启动和恢复由 Anthropic Claude Agent SDK 驱动的智能体编码会话。使用你现有的 Copilot 订阅。",
+   "chat.agentHost.claudeAgent.multiRootEnabled": "启用后，Claude 智能体主机会话会声明支持多个工作目录，因此在多根工作区中创建的会话可以跨越所有工作区文件夹。实验性功能；新创建的会话无需重启智能体主机即可应用更改。",
+   "chat.agentHost.codexAgent.binaryArgs": "传递给 `codex app-server` 的附加命令行参数。主要用于调试（例如 `--log-level=debug`）。",
+   "chat.agentHost.codexAgent.codexHome": "`$CODEX_HOME` 的可选覆盖项。控制 codex 二进制文件读取配置和写入 rollout 的位置。为空时，codex 使用默认值（`~/.codex`）。",
+   "chat.agentHost.codexAgent.enabled": "启用后，智能体主机会注册 Codex 提供方（前提是 Codex SDK 可访问）。启用后无需重启智能体主机即可生效。",
+   "chat.agentHost.codexAgent.enabled.policy": "在 VS Code 中启用 Codex 智能体会话。启动和恢复由 OpenAI Codex 驱动的智能体编码会话。用量可通过 GitHub Copilot 路由，也可直接使用 OpenAI 账户进行身份验证。",
+   "chat.agentHost.codexAgent.multiRootEnabled": "启用后，Codex 智能体主机会话会声明支持多个工作目录，因此在多根工作区中创建的会话可以跨越所有工作区文件夹。实验性功能；新创建的会话无需重启智能体主机即可应用更改。",
+   "chat.agentHost.codexAgent.sdkRoot": "实验性功能，仅用于本地 SDK 开发。包含 `node_modules/@openai/codex` 的目录的绝对路径。设置后，智能体主机会从该目录树启动 Codex 二进制文件，而不是下载 SDK。为空（默认）时，使用此版本随附的 SDK 发行版。必须重启智能体主机进程，更改才会生效。",
+   "chat.agentHost.copilotAgent.multiRootEnabled": "启用后，Copilot 智能体主机会话会声明支持多个工作目录，因此在多根工作区中创建的会话可以跨越所有工作区文件夹。实验性功能；新创建的会话无需重启智能体主机即可应用更改。",
+   "chat.agentHost.experimental.autoAttachPullRequests": "控制智能体主机是否自动发现当前检出分支的拉取请求并与其关联。禁用后，仅考虑智能体记录为工件的拉取请求，或通过会话操作明确选择或创建的拉取请求。",
+   "chat.agentHost.experimental.markdownPlanRichLinks": "启用后，智能体在创建或编辑 Markdown 计划文档时，会收到有关使用指向问题、拉取请求、提交、会话和聊天的富链接以及运行中任务标记的指导。",
+   "chat.agentHost.experimental.mcpToolRouting": "启用后，智能体主机会话使用缓存的 MCP 工具元数据路由请求，并且仅在服务器相关时才提示进行 MCP 身份验证。新创建的会话会应用此设置的更改。",
+   "chat.agentHost.experimental.overlapProviderPreparation": "启用后，智能体会在捕获轮次开始检查点的同时（而不是之后）为新轮次准备会话，例如启动运行时会话。这可以缩短首次响应所需的时间，尤其是在会话的第一轮。",
+   "chat.agentHost.githubMcpServer.enabled": "启用后，智能体主机会话会包含 GitHub MCP 服务器。",
+   "chat.agentHost.otel.captureContent": "启用后，在 OTel span 属性中包含提示词和响应内容。仅可在用户设置中配置。设置 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT`。涉及隐私敏感信息：请勿在将 span 发送到共享接收端的环境中启用。",
+   "chat.agentHost.otel.captureContent.policy": "控制 Copilot OpenTelemetry 导出是否捕获提示词、响应和工具内容。",
+   "chat.agentHost.otel.captureIdentity.policy": "控制 Copilot OpenTelemetry 是否捕获已验证账户名、操作系统用户名和计算机主机名。与内容捕获相互独立。",
+   "chat.agentHost.otel.dbSpanExporter.enabled": "启用后，智能体主机会将每个发出的 OTel span 持久化到本地 SQLite 数据库。仅可在用户设置中配置。可通过 `Export Agent Host Traces Database` 命令检查 span。与外部导出器兼容：span 会写入 SQLite，同时转发到用户配置的接收端。",
+   "chat.agentHost.otel.enabled": "启用后，智能体主机会从 Copilot SDK 发出 OpenTelemetry 跟踪。仅可在用户设置中配置。可配置 `#chat.agentHost.otel.otlpEndpoint#` 将跟踪发送到外部收集器，或启用 `#chat.agentHost.otel.dbSpanExporter.enabled#` 在本地捕获跟踪。",
+   "chat.agentHost.otel.enabled.policy": "控制是否启用 Copilot OpenTelemetry 导出。受管理时，用户无法覆盖企业设置的值。",
+   "chat.agentHost.otel.exporterType": "启用 `#chat.agentHost.otel.enabled#` 时 Copilot SDK 使用的导出器后端。仅可在用户设置中配置。在 CLI 运行时中，`otlp-grpc` 会透明降级为 `otlp-http`。",
+   "chat.agentHost.otel.headers": "用于 Copilot OpenTelemetry 导出的企业托管 OTLP 导出器标头（例如身份验证令牌）。仅限策略且仅限扩展：直接应用于 Copilot Chat 扩展的 OTLP 导出器，绝不传递给智能体主机进程。",
+   "chat.agentHost.otel.headers.policy": "控制用于 Copilot OpenTelemetry 导出的企业托管 OTLP 导出器标头。",
+   "chat.agentHost.otel.otlpEndpoint": "导出器类型为 `otlp-http` 或 `otlp-grpc` 时的 OTLP 终结点 URL。仅可在用户设置中配置。在智能体主机进程内设置 `OTEL_EXPORTER_OTLP_ENDPOINT`。",
+   "chat.agentHost.otel.otlpEndpoint.policy": "控制用于 Copilot OpenTelemetry 导出的企业托管 OTLP 收集器终结点。",
+   "chat.agentHost.otel.otlpProtocol": "用于 Copilot OpenTelemetry 导出的企业托管 OTLP 线路协议（`http/json`、`http/protobuf` 或 `grpc`）。仅限策略：没有面向用户的设置；它携带受管理的 `telemetry.protocol`，使智能体主机的 `OTEL_EXPORTER_OTLP_PROTOCOL` 能区分 protobuf 和 json。",
+   "chat.agentHost.otel.otlpProtocol.policy": "控制用于 Copilot OpenTelemetry 导出的企业托管 OTLP 线路协议（protobuf 或 JSON）。",
+   "chat.agentHost.otel.outfile": "导出器类型为 `file` 时 span JSON 行的输出路径。仅可在用户设置中配置。设置 `COPILOT_OTEL_FILE_EXPORTER_PATH`。",
+   "chat.agentHost.otel.outfile.policy": "配置企业托管的 Copilot OpenTelemetry 导出时，阻止本地文件导出。",
+   "chat.agentHost.otel.protocol.policy": "控制用于 Copilot OpenTelemetry 导出的企业托管 OTLP 协议。",
+   "chat.agentHost.otel.protocol.policy.console": "企业托管设置未选择控制台导出器。",
+   "chat.agentHost.otel.protocol.policy.file": "企业托管设置未选择文件导出器。",
+   "chat.agentHost.otel.protocol.policy.otlpGrpc": "通过 gRPC 使用 OTLP。",
+   "chat.agentHost.otel.protocol.policy.otlpHttp": "通过 HTTP 使用 OTLP。",
+   "chat.agentHost.otel.resourceAttributes": "用于 Copilot OpenTelemetry 导出的企业托管 OTel 资源属性。仅限策略：没有面向用户的设置；它携带受管理的 `telemetry.resourceAttributes` 映射，使智能体主机的 `OTEL_RESOURCE_ATTRIBUTES` 包含此部署的属性。",
+   "chat.agentHost.otel.resourceAttributes.policy": "控制用于 Copilot OpenTelemetry 导出的企业托管 OTel 资源属性。",
+   "chat.agentHost.otel.serviceName": "用于 Copilot OpenTelemetry 导出的企业托管 OTel `service.name` 资源属性。仅限策略：没有面向用户的设置；它携带受管理的 `telemetry.serviceName`，使智能体主机的 `OTEL_SERVICE_NAME` 能标识来自此部署的 span。",
+   "chat.agentHost.otel.serviceName.policy": "控制用于 Copilot OpenTelemetry 导出的企业托管 OTel `service.name` 资源属性。",
+   "chat.agentHost.systemProxy.enabled": "启用后，当未设置代理环境变量时，Copilot 会话会自动发现并使用操作系统的代理配置。",
+   "chat.agentMerge.addressReviews": "控制已启用智能体合并的会话是否处理未解决的审查讨论、要求更改的审查，以及来自仓库维护者或 Copilot 拉取请求审查者的新拉取请求评论。",
+   "chat.agentMerge.enabled": "启用实验性的智能体合并控制器及其命令。智能体合并可以监视智能体会话的拉取请求，要求智能体处理所选阻塞项，并可在拉取请求就绪时将其合并。",
+   "chat.agentMerge.fixCI": "控制已启用智能体合并的会话是否要求智能体修复失败的必需 CI 检查。",
+   "chat.agentMerge.mergeMethod": "控制智能体合并使用的原生合并方法。",
+   "chat.agentMerge.mergeMethod.auto": "按 squash、merge commit、rebase 的顺序使用第一个与仓库兼容的方法。",
+   "chat.agentMerge.mergeMethod.merge": "在仓库允许时使用合并提交。",
+   "chat.agentMerge.mergeMethod.rebase": "在仓库允许时使用变基合并。",
+   "chat.agentMerge.mergeMethod.squash": "在仓库允许时使用压缩合并。",
+   "chat.agentMerge.mergePullRequest": "控制在所有所选维护工作完成后，智能体主机是否自动合并已启用智能体合并的会话的拉取请求，或将其加入合并队列。",
+   "chat.agentMerge.mergePullRequest.always": "每当拉取请求就绪时即合并，包括在智能体合并修复 CI 失败或处理审查反馈之后。",
+   "chat.agentMerge.mergePullRequest.ifUnchanged": "仅在智能体合并尚未更改拉取请求时合并。一旦修复轮次有新的提交进入拉取请求，该会话的自动合并就会自行关闭，以便审查更改。",
+   "chat.agentMerge.mergePullRequest.never": "从不自动合并拉取请求。",
+   "chat.agentMerge.replyAttribution": "控制智能体合并发布的审查讨论回复是否包含自动回复署名说明。",
+   "chat.agentMerge.resolveConflicts": "控制已启用智能体合并的会话是否要求智能体更新落后的分支或解决合并冲突。",
+   "chat.canvases.enabled": "控制智能体是否可以在智能体窗口中打开包含交互式内容的画布。新创建的会话会应用此设置的更改。",
+   "chat.experimental.workspaceSnapshot": "启用后，新的 Copilot 智能体主机聊天的第一轮会包含大小受限的工作目录文件名快照，使智能体无需先列出工作区即可了解环境。绝不包含文件内容。",
+   "chatAgentHostStarterConfigurationTitle": "聊天智能体主机启动器"
+  },
+  "vs/platform/agentHost/common/agentModelConfiguration": {
+   "copilot.modelContextSize.default": "默认",
+   "copilot.modelContextSize.title": "上下文大小"
   },
   "vs/platform/agentHost/common/automationConfig": {
    "agentHost.automationsEnabled": "自动化"
   },
+  "vs/platform/agentHost/common/autoModeTiers": {
+   "autoModeTier.balance": "均衡",
+   "autoModeTier.balanceDescription": "根据任务复杂性平衡成本/速度和能力。",
+   "autoModeTier.efficiency": "效率",
+   "autoModeTier.efficiencyDescription": "针对成本和速度进行优化，仅在需要时使用能力更强的模型。",
+   "autoModeTier.intelligence": "智能",
+   "autoModeTier.intelligenceDescription": "针对能力进行优化，仅在任务允许时使用更快的模型。"
+  },
   "vs/platform/agentHost/common/copilotCliConfig": {
-   "agentHost.config.copilotSdkLogLevel.info": "信息"
+   "agentHost.config.autoModeTierOverride.description": "覆盖 Auto 的“优化目标”偏好。接受 efficiency、balance 或 intelligence。在创建或恢复会话以及模型更改时应用。空值或不支持的值使用选择器或服务默认值。",
+   "agentHost.config.autoModeTierOverride.title": "Auto 优化目标覆盖",
+   "agentHost.config.claudeAdvisor.description": "启用后，使用受支持 Claude 模型的 Copilot SDK 会话会公开提供方原生的 Advisor 工具。",
+   "agentHost.config.claudeAdvisor.title": "Claude Advisor 工具",
+   "agentHost.config.claudeDefaultReasoningEffort.description": "覆盖模型选择器中显示的 Claude 模型默认思考级别。为空时使用内置默认值。对于不支持所选级别的模型，此设置会被忽略。",
+   "agentHost.config.claudeDefaultReasoningEffort.title": "Claude 默认思考级别",
+   "agentHost.config.copilotRuntimePath.description": "本地 Copilot 运行时可执行文件的绝对路径。为空时使用随附的运行时。",
+   "agentHost.config.copilotRuntimePath.title": "Copilot 运行时路径",
+   "agentHost.config.copilotSdkLogLevel.description": "控制 Copilot SDK 运行时的日志记录。智能体主机跟踪日志记录始终启用跟踪输出。",
+   "agentHost.config.copilotSdkLogLevel.info": "信息",
+   "agentHost.config.copilotSdkLogLevel.title": "Copilot SDK 日志级别",
+   "agentHost.config.copilotSdkLogLevel.trace": "跟踪",
+   "agentHost.config.enableCustomTerminalTool.description": "启用后，Copilot SDK 会话使用智能体主机的终端工具覆盖，而不是 SDK 的默认终端行为。",
+   "agentHost.config.enableCustomTerminalTool.title": "使用智能体主机终端工具",
+   "agentHost.config.enableShellInitScript.description": "启用后，Copilot SDK 会话会在每个 shell 命令前应用客户端发布的 shell 初始化脚本。",
+   "agentHost.config.enableShellInitScript.title": "Shell 初始化脚本",
+   "agentHost.config.hydraFusion.description": "启用后，Copilot SDK 会话可以使用实验性的 HydraFusion 模型。",
+   "agentHost.config.localIndexEnabled.description": "控制 Copilot SDK 会话是否使用本地跨会话存储进行 Chronicle 索引和检索。",
+   "agentHost.config.localIndexEnabled.title": "本地会话索引",
+   "agentHost.config.modelCapabilityOverrides.availableTools.description": "设置后，此模型上的会话只能使用匹配的工具。模式包括：单独的工具名称、`builtin:*` 或 `builtin:<name>`（Copilot 运行时工具）、`mcp:*` 或 `mcp:<name>`（MCP 服务器工具），以及 `custom:*` 或 `custom:<name>`（VS Code 向 SDK 注册的所有工具，包括智能体主机自己的终端工具）；单独的 `*` 会展开为全部三个来源。在会话启动或恢复时应用。",
+   "agentHost.config.modelCapabilityOverrides.availableTools.item.title": "工具名称或模式",
+   "agentHost.config.modelCapabilityOverrides.availableTools.title": "可用工具",
+   "agentHost.config.modelCapabilityOverrides.description": "Copilot SDK 会话的按模型覆盖。使用 `*` 匹配所有模型。用于实验。",
+   "agentHost.config.modelCapabilityOverrides.entry.description": "单个能力覆盖。属性键为模型 ID。",
+   "agentHost.config.modelCapabilityOverrides.entry.title": "能力覆盖",
+   "agentHost.config.modelCapabilityOverrides.excludedTools.description": "在此模型上的会话中禁用的工具；使用与 `availableTools` 相同的模式语法，且优先于它。请注意，`custom:*` 和单独的 `*` 也会禁用智能体主机向 SDK 注册的自有终端工具。在会话启动或恢复时应用。",
+   "agentHost.config.modelCapabilityOverrides.excludedTools.item.title": "工具名称或模式",
+   "agentHost.config.modelCapabilityOverrides.excludedTools.title": "排除的工具",
+   "agentHost.config.modelCapabilityOverrides.family.description": "将模型路由到另一个系列的优化系统提示词和工具配置文件（例如 `claude-opus-4.8`）。发送到运行时的模型 ID 不受影响，因此会话仍在所选模型上运行。",
+   "agentHost.config.modelCapabilityOverrides.family.title": "系列",
+   "agentHost.config.modelCapabilityOverrides.modelCapabilities.description": "按属性传递给 Copilot SDK 的 `modelCapabilities` 会话字段的模型能力覆盖（例如 `{ \"supports\": { \"vision\": false }, \"limits\": { \"max_context_window_tokens\": 64000 } }`），并深度合并到运行时为此模型解析出的默认值之上。在会话启动或恢复时应用。",
+   "agentHost.config.modelCapabilityOverrides.modelCapabilities.title": "模型能力",
+   "agentHost.config.modelCapabilityOverrides.promptOverrideFile.description": "用于覆盖此模型上会话的系统提示词和/或 SDK 工具说明的 YAML 文件路径。同时设置 `promptOverrideString` 时会忽略此项。",
+   "agentHost.config.modelCapabilityOverrides.promptOverrideFile.title": "提示词覆盖文件",
+   "agentHost.config.modelCapabilityOverrides.promptOverrideString.description": "用于覆盖此模型上会话的系统提示词和/或 SDK 工具说明的内联 YAML。优先于 `promptOverrideFile`。",
+   "agentHost.config.modelCapabilityOverrides.promptOverrideString.title": "提示词覆盖字符串",
+   "agentHost.config.modelCapabilityOverrides.reasoningEffort.description": "此模型上会话的推理强度；覆盖模型选择器的思考级别。无法识别的值会被忽略。",
+   "agentHost.config.modelCapabilityOverrides.reasoningEffort.title": "推理强度",
+   "agentHost.config.modelCapabilityOverrides.title": "模型能力覆盖",
+   "agentHost.config.opus48Prompt.description": "启用后，运行 Claude Opus 4.8 模型的 Copilot SDK 会话会在默认系统消息之上应用针对 Opus 4.8 优化的系统提示词段落覆盖。",
+   "agentHost.config.opus48Prompt.title": "Opus 4.8 智能体提示词",
+   "agentHost.config.rubberDuck.description": "启用后，编码智能体会使用“橡皮鸭”批评者子智能体，通过互补模型审查代码更改。",
+   "agentHost.config.rubberDuck.title": "“橡皮鸭”智能体",
+   "agentHost.config.skillCharBudget.description": "Copilot SDK 系统消息中可用于技能说明的最大字符数。",
+   "agentHost.config.skillCharBudget.title": "技能字符预算",
+   "agentHost.config.tgrep.description": "启用后，Copilot SDK 会话会对符合条件的大型仓库使用 tgrep 索引搜索。需要非虚拟文件系统上的本地 Git 仓库。",
+   "agentHost.config.tgrep.title": "索引搜索（tgrep）",
+   "agentHost.config.toolSearchDeferThreshold.description": "在通过工具搜索延迟加载 MCP 和外部工具之前所需的最少工具数。设为 0 时始终延迟加载外部工具。仅在启用工具搜索时有效。",
+   "agentHost.config.toolSearchDeferThreshold.title": "工具搜索延迟加载阈值",
+   "agentHost.config.toolSearchEnabled.description": "启用后，Copilot SDK 会话会通过工具搜索按需发现 MCP 和非核心 VS Code 工具，而不是预先加载所有工具定义。",
+   "agentHost.config.toolSearchEnabled.title": "智能体主机工具搜索"
   },
   "vs/platform/agentHost/common/openSessionLink": {
    "agentSessionLink.completed": "已完成",
@@ -28,6 +287,14 @@
   },
   "vs/platform/agentHost/common/reasoningEffort": {
    "reasoningEffort.none": "无"
+  },
+  "vs/platform/agentHost/common/sandboxConfigSchema": {
+   "agentHost.config.sandbox.allowedDomains.item.title": "域名",
+   "agentHost.config.sandbox.deniedDomains.item.title": "域名",
+   "agentHost.config.sandbox.path.title": "路径"
+  },
+  "vs/platform/agentHost/common/titleGenerationConfiguration": {
+   "chat.agentHost.experimental.deferredTitleGeneration": "立即生成初始标题；如果第一个响应回合成功完成，则在后台优化标题，而不要求活动智能体为聊天命名。显式重命名工具仍然可用。对新会话覆盖“活动智能体标题生成”；现有会话及其聊天保留原有策略。"
   },
   "vs/platform/agentHost/electron-browser/sshRemoteAgentHostServiceImpl": {
    "sshHostKeyCancel": "取消"
@@ -42,15 +309,26 @@
    "agentHost.importedSessionFallback": "新建会话"
   },
   "vs/platform/agentHost/node/claude/claudeAgent": {
+   "claude.sessionConfig.permissionMode": "审批",
    "claude.sessionConfig.permissionMode.bypassPermissions": "跳过权限确认"
   },
   "vs/platform/agentHost/node/claude/claudeInteractiveTools": {
    "claude.exitPlanMode.deny": "拒绝"
   },
   "vs/platform/agentHost/node/codex/codexAgent": {
+   "codex.sessionConfig.additionalDirectories.item": "目录",
+   "codex.sessionConfig.approvalPolicy": "审批",
+   "codex.sessionConfig.modelReasoningEffort": "推理强度",
+   "codex.sessionConfig.permissionsPreset": "审批",
+   "codex.sessionConfig.permissionsPreset.default": "默认权限",
+   "codex.sessionConfig.personality.none": "默认",
    "codex.sessionConfig.reasoningSummary.auto": "自动",
    "codex.sessionConfig.reasoningSummary.none": "无",
+   "codex.sessionConfig.sandboxMode": "沙盒",
    "codex.sessionConfig.webSearchMode.disabled": "已禁用"
+  },
+  "vs/platform/agentHost/node/codex/codexProviderConfiguration": {
+   "codex.configuration.personality.default": "默认"
   },
   "vs/platform/agentHost/node/copilot/copilotAgent": {
    "copilotAgent.autoModelName": "自动"
@@ -64,6 +342,7 @@
    "copilotMcp.servers": "MCP 服务器"
   },
   "vs/platform/agentHost/node/copilot/copilotToolDisplay": {
+   "copilot.permission.mcp.invocation": "{0}：{1}",
    "toolName.search": "搜索",
    "toolName.think": "思考中"
   },
@@ -228,16 +507,19 @@
   },
   "vs/sessions/contrib/changes/browser/changesView": {
    "changes": "更改",
-   "changesView.emptyTitle": "更改"
+   "changesView.emptyTitle": "更改",
+   "changesView.picker.tooltip": "{0}：{1}"
   },
   "vs/sessions/contrib/changes/browser/changesViewActions": {
    "changes": "更改",
    "openChangesView": "更改"
   },
   "vs/sessions/contrib/changes/browser/checksWidget": {
-   "ci.checkAriaLabel": "{0}，{1}"
+   "ci.checkAriaLabel": "{0}，{1}",
+   "ci.checkTitle": "{0}：{1}"
   },
   "vs/sessions/contrib/changes/browser/createPullRequestWidget": {
+   "createPR.agentMergeNever": "关闭",
    "createPR.cancel": "取消",
    "createPR.description": "描述",
    "createPR.retry": "重试"
@@ -262,6 +544,9 @@
   "vs/sessions/contrib/chat/browser/externalSessionBanner": {
    "externalSessionBanner.close": "关闭",
    "externalSessionBanner.save": "保存",
+   "externalSessionBanner.select.last24Hours.description": "显示过去 24 小时内更新的外部会话。",
+   "externalSessionBanner.select.last30Days.description": "显示过去 30 天内更新的外部会话。",
+   "externalSessionBanner.select.last7Days.description": "显示过去 7 天内更新的外部会话。",
    "externalSessionBanner.select.none": "无",
    "externalSessionBanner.select.recent": "最近"
   },
@@ -288,7 +573,8 @@
    "sessions.newSession.pickFolderQuickPick.recent": "最近"
   },
   "vs/sessions/contrib/chat/browser/newSessionPromptOptions": {
-   "newSessionPromptOptions.close": "关闭"
+   "newSessionPromptOptions.close": "关闭",
+   "newSessionPromptOptions.optionAriaLabel": "{0}：{1}"
   },
   "vs/sessions/contrib/chat/browser/noAgentHostEmptyState": {
    "noAgentHost.learnMore": "了解更多"
@@ -314,6 +600,7 @@
   },
   "vs/sessions/contrib/chat/browser/runScriptCustomTaskWidget": {
    "cancelAddAction": "取消",
+   "commandFieldLabel": "命令",
    "labelFieldLabel": "名称",
    "userStorageLabel": "用户",
    "workspaceStorageLabel": "工作区"
@@ -333,10 +620,14 @@
    "sessions.debug.chatPills.clear": "清除",
    "sessions.debug.chatPills.files": "文件"
   },
+  "vs/sessions/contrib/chat/browser/sessionComparisonResult": {
+   "sessionComparisonAccessibleView.labelValue": "{0}：{1}"
+  },
   "vs/sessions/contrib/chat/browser/sessionTypePicker": {
    "sessionTypePicker.itemAriaLabel": "{0}，{1}"
   },
   "vs/sessions/contrib/chat/browser/sessionWorkspacePicker": {
+   "workspacePicker.categorySelectionAriaLabel": "{0}：{1}",
    "workspacePicker.chat": "聊天",
    "workspacePicker.experimental": "实验性",
    "workspacePicker.filter": "搜索",
@@ -376,17 +667,39 @@
   "vs/sessions/contrib/providers/agentHost/browser/agentHostAgentPicker": {
    "agentHostAgentPicker": "智能体"
   },
+  "vs/sessions/contrib/providers/agentHost/browser/agentHostPermissionPickerDelegate": {
+   "agentHostPermissionPicker.allowAll.detail": "运行工具调用时不询问",
+   "agentHostPermissionPicker.approveWhenSafe.detail": "运行工具前评估风险",
+   "agentHostPermissionPicker.askWhenNeeded.detail": "审批设置不适用时询问",
+   "agentHostPermissionPicker.manual.label": "手动权限"
+  },
   "vs/sessions/contrib/providers/agentHost/browser/agentHostSessionConfigPicker": {
+   "agentHostNewSessionCodexApprovalsPicker": "审批",
+   "agentHostNewSessionModePicker": "智能体模式",
+   "agentHostNewSessionPermissionModePicker": "审批",
+   "agentHostRunningSessionCodexApprovalsPicker": "审批",
+   "agentHostRunningSessionModePicker": "智能体模式",
+   "agentHostRunningSessionPermissionModePicker": "审批",
+   "agentHostSessionConfig.boolean.false": "关闭",
+   "agentHostSessionConfig.boolean.offLabel": "关闭",
    "agentHostSessionConfig.isolation.branch": "分支",
    "agentHostSessionConfig.itemAriaLabelWithBadge": "{0}，{1}",
    "agentHostSessionConfig.itemAriaLabelWithDescription": "{0}，{1}",
-   "agentHostSessionConfig.itemAriaLabelWithGroup": "{0}，{1}"
+   "agentHostSessionConfig.itemAriaLabelWithGroup": "{0}，{1}",
+   "agentHostSessionConfig.triggerAria": "{0}：{1}"
   },
   "vs/sessions/contrib/providers/agentHost/browser/agentHostSessionPermissions": {
-   "sessionComparison.permissions.claude.bypass": "跳过权限确认"
+   "sessionComparison.permissions.claude.bypass": "跳过权限确认",
+   "sessionComparison.permissions.codex.default": "默认权限",
+   "sessionComparison.permissions.copilot.allowAll": "全部允许",
+   "sessionComparison.permissions.copilot.assisted": "辅助权限",
+   "sessionComparison.permissions.copilot.default": "手动权限"
   },
   "vs/sessions/contrib/providers/agentHost/browser/agentHostSettings.contribution": {
    "sessionItemSettings": "设置"
+  },
+  "vs/sessions/contrib/providers/agentHost/browser/agentMergeActions": {
+   "agentMerge.merge.never": "关闭"
   },
   "vs/sessions/contrib/providers/agentHost/browser/baseAgentHostSessionsProvider": {
    "deleteChat.delete": "删除",
@@ -397,7 +710,15 @@
    "environment.local": "本地"
   },
   "vs/sessions/contrib/providers/copilotChatSessions/browser/cloudSandboxSessionConfig": {
+   "cloudSandbox.approvals": "审批",
+   "cloudSandbox.interactive": "交互式",
+   "cloudSandbox.mode": "智能体模式",
    "cloudSandbox.plan": "计划"
+  },
+  "vs/sessions/contrib/providers/copilotChatSessions/browser/copilotChatSessionsActions": {
+   "sandbox.approvalPicker": "审批",
+   "sandbox.modePicker": "智能体模式",
+   "sandboxPicker": "沙盒"
   },
   "vs/sessions/contrib/providers/copilotChatSessions/browser/copilotChatSessionsChangesets": {
    "changesCategory": "更改"
@@ -407,9 +728,21 @@
    "environment.cloud": "云端",
    "new session": "新建会话"
   },
+  "vs/sessions/contrib/providers/copilotChatSessions/browser/mobilePermissionPicker": {
+   "permissionPicker.title": "审批"
+  },
   "vs/sessions/contrib/providers/copilotChatSessions/browser/permissionPicker": {
+   "permissions.assisted": "辅助权限",
+   "permissions.assisted.subtext": "运行工具前评估风险",
+   "permissions.autoApprove": "全部允许",
+   "permissions.autoApprove.subtext": "运行工具调用时不询问",
    "permissions.autopilot": "Autopilot（预览）",
-   "permissions.autopilot.description": "自动审批所有工具调用并持续执行直至任务完成。Autopilot 模式可能增加费用。"
+   "permissions.autopilot.description": "自动审批所有工具调用并持续执行直至任务完成。Autopilot 模式可能增加费用。",
+   "permissions.autopilot.subtext": "在权限范围内自主工作",
+   "permissions.default.subtext": "审批设置不适用时询问"
+  },
+  "vs/sessions/contrib/providers/copilotChatSessions/browser/sandboxPicker": {
+   "sandboxPicker.label": "沙盒"
   },
   "vs/sessions/contrib/providers/remoteAgentHost/browser/cloudSandboxSessionsProvider": {
    "environment.cloud": "云端"
@@ -811,6 +1144,9 @@
    "sessionWorkspaceGroup.remote": "远程",
    "working": "进行中…"
   },
+  "vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution": {
+   "agents.voice.language.auto": "自动"
+  },
   "vs/workbench/contrib/agentsVoice/browser/agentsVoiceWidget": {
    "agentsVoice.sessions": "会话"
   },
@@ -928,6 +1264,7 @@
    "workspaceSpeechInstructions": "工作区"
   },
   "vs/workbench/contrib/chat/browser/actions/createPluginAction": {
+   "agentPluginFormat": "智能体插件",
    "agents": "智能体",
    "chat.createPlugin": "创建插件",
    "createPluginTitle": "创建插件",
@@ -972,8 +1309,19 @@
    "chat.category": "聊天",
    "update": "更新"
   },
+  "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostChatInputPicker": {
+   "agentHostChatInputPicker.allowAllPermissions": "全部允许",
+   "agentHostChatInputPicker.assistedPermissions": "辅助权限",
+   "agentHostChatInputPicker.boolean.false": "关闭",
+   "agentHostChatInputPicker.boolean.offLabel": "关闭",
+   "agentHostChatInputPicker.manualPermissions": "手动权限",
+   "agentHostChatInputPicker.triggerAria": "{0}：{1}"
+  },
   "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostChatInputPicker.contribution": {
-   "agentHost.folderPicker": "文件夹"
+   "agentHost.codexApprovalsPicker": "审批",
+   "agentHost.folderPicker": "文件夹",
+   "agentHost.modePicker": "智能体模式",
+   "agentHost.permissionModePicker": "审批"
   },
   "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostChatInputState": {
    "agentHost.retryPreparation": "重试"
@@ -985,6 +1333,7 @@
    "chat.agentHost.folderPickerTip.learnMore": "了解更多"
   },
   "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModePickerPresentation": {
+   "agentHostModePicker.allowAll": "全部允许",
    "agentHostModePicker.experimental": "实验性",
    "agentHostModePicker.manual": "手动",
    "agentHostModePicker.permissions": "权限"
@@ -1076,6 +1425,19 @@
   "vs/workbench/contrib/chat/browser/agentSessions/sessionSummaryHover": {
    "sessionSummaryHover.branch": "分支",
    "sessionSummaryHover.workspace": "工作区"
+  },
+  "vs/workbench/contrib/chat/browser/agentSessionsConfiguration": {
+   "autoDeleteMarkedAsDoneMergedSessions.description": "控制拉取请求已合并的智能体会话在被自动标记为完成后，经过多少天会被永久删除。删除前会安全移除保留的符合条件的工作树。自动将会话标记为完成由 {0} 单独控制。设置为 0 可禁用永久删除。建议值为 15。",
+   "autoMarkAsDoneMergedSessions.description": "控制拉取请求已合并的智能体会话在处于非活动状态多少天后自动标记为完成。将会话标记为完成会安全移除其符合条件的工作树。永久删除由 {0} 单独控制。设置为 0 可禁用自动将会话标记为完成。建议值为 15。",
+   "chat.agentsHandoffTip.delaySeconds": "控制在最新用户消息之后，经过多少秒再建议在智能体窗口中继续正在进行的会话。需要 `#chat.agentsHandoffTip.mode#` 为 `default` 或 `custom`。",
+   "chat.agentsParallelWorkBanner.enabled": "当另一个智能体主机会话正在运行时启动新的智能体主机聊天，在智能体窗口中显示并行工作的邀请。",
+   "chat.copilotHarnessIntroduction.afterRequest": "在新的 Copilot 智能体执行框架会话中提交第一个请求后显示介绍。",
+   "chat.copilotHarnessIntroduction.mode": "控制何时显示新 Copilot 体验的介绍。",
+   "chat.copilotHarnessIntroduction.newSession": "在新的 Copilot 智能体执行框架会话开始时显示介绍。",
+   "chat.copilotHarnessIntroduction.off": "不显示 Copilot 智能体执行框架介绍。",
+   "chat.harnessSwitchFeedbackSurvey.enabled": "从 Copilot 切换到本地后显示一次性的反馈调查。",
+   "chat.openInAgentsWindow.transferDraft": "打开智能体窗口时，从新聊天复制提示词和附件。智能体窗口中的现有草稿会保留。",
+   "sessions.chat.unifiedWorkspacePicker.enabled": "控制智能体窗口是否使用统一工作区选择器。该选择器合并 GitHub 和远程工作区，提供搜索，并在受支持时允许创建无工作区的会话。"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/agentGlobalConfigurationSettingsWidget": {
    "agentSettings.save": "保存"
@@ -1288,7 +1650,8 @@
    "customizationMarketplace.installSkillButton": "安装"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/customizationMarketplaceSourceWarnings": {
-   "customizationMarketplace.retrySource": "重试"
+   "customizationMarketplace.retrySource": "重试",
+   "customizationMarketplace.sourceError": "{0}：{1}"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/customizationMarketplaceWorkbenchService": {
    "customizationMarketplace.signIn": "登录"
@@ -1324,6 +1687,7 @@
    "pluginNoDescription": "未提供描述。"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/embeddedConnectorDetail": {
+   "connectorDetailActionComplete": "{0}：{1}",
    "connectorDetailActionFailed": "无法更新 {0}：{1}",
    "connectorMcpServersFact": "MCP 服务器",
    "connectorNo": "否",
@@ -1375,6 +1739,7 @@
    "confirmUninstallPluginMcp": "此 MCP 服务器由插件“{0}”提供",
    "confirmUninstallPluginMcpDetail": "无法单独移除插件中的单个 MCP 服务器。要卸载整个插件吗？",
    "connectorMcpServerAriaLabel": "{0}。连接器：{1}。",
+   "connectors.actionComplete": "{0}：{1}",
    "connectors.actionFailed": "无法更新 {0}：{1}",
    "disableMcpServerAria": "禁用 {0}",
    "enableMcpServerAria": "启用 {0}",
@@ -1540,22 +1905,367 @@
    "tryDifferentSearch": "尝试其他搜索词"
   },
   "vs/workbench/contrib/chat/browser/attachments/chatAttachmentWidgets": {
+   "chat.terminalCommandHoverCommandTitle": "命令",
    "instructions": "说明",
    "prompt": "提示词"
   },
   "vs/workbench/contrib/chat/browser/chat.shared.contribution": {
+   "agentPlugin": "智能体插件",
    "autoApprove3.description": "全局自动批准（又称“YOLO 模式”）会彻底关闭所有工作区中所有工具的人工审批，允许智能体完全自主行动。这极其危险，*任何情况下都不建议启用*；即使在 Codespaces 和 Dev Containers 等容器环境中，也可能有用户密钥被转发进容器并遭到窃取。\n\n此功能会关闭关键安全保护，让攻击者更容易入侵计算机。\n\n注意：此设置仅控制工具审批，不会阻止智能体提问。若要自动回答智能体的问题，请使用 `#chat.autoReply#` 设置。",
    "chat": "聊天",
+   "chat.agent.collapseCompletedResponses": "控制已完成的聊天回复是否折叠中间过程，同时保持最终回复可见。",
+   "chat.agent.enabled.description": "启用后，可从聊天中激活智能体模式，并可在智能体上下文中使用具有副作用的工具。",
+   "chat.agent.maxRequests": "使用智能体时每轮允许的最大请求数。达到上限后，将询问是否确认继续。",
+   "chat.agent.networkFilter": "启用后，智能体工具（fetch 工具、集成浏览器）的网络访问将根据 {0} 和 {1} 受到限制。启用 {2} 后，这些工具也会应用域筛选。\n\n更改可能需要重启 VS Code 后才能完全生效。",
+   "chat.agent.thinking.collapsedTools": "控制工具调用相对于思考部分的显示方式。",
+   "chat.agent.thinking.collapsedTools.always": "始终折叠工具调用，即使没有思考内容。",
+   "chat.agent.thinking.collapsedTools.off": "单独显示工具调用，不折叠进思考部分。",
+   "chat.agent.thinking.collapsedTools.withThinking": "存在思考内容时，将工具调用折叠进思考部分。",
+   "chat.agent.thinking.generateTitles": "控制是否使用大语言模型为思考部分生成摘要标题。",
+   "chat.agent.thinking.phrases": "自定义智能体思考和进度指示期间显示的加载消息。使用 `\"mode\": \"replace\"` 可仅使用你的短语，使用 `\"mode\": \"append\"` 可将其添加到默认短语中。",
+   "chat.agent.thinking.phrases.mode": "`replace` 会完全替换所有默认短语；`append` 会将你的短语添加到所有默认类别中。",
+   "chat.agent.thinking.phrases.phrases": "在思考、工作进度、终端和工具操作期间显示的自定义加载消息。",
+   "chat.agent.thinking.terminalTools": "启用后，终端工具调用会以简化视图显示在思考下拉区域中。",
+   "chat.agent.thinkingMode.collapsed": "思考部分默认折叠。",
+   "chat.agent.thinkingMode.collapsedPreview": "思考部分会先展开，遇到非思考部分后再折叠。",
+   "chat.agent.thinkingMode.fixedScrolling": "在固定高度、自动滚动的流式面板中显示思考内容；点击标题可展开为完整高度。",
+   "chat.agent.thinkingStyle": "控制思考内容的渲染方式。只读聊天始终使用折叠预览样式。",
+   "chat.agentHost.agentDebugLog.enabled": "为智能体主机会话启用智能体调试日志：在智能体调试面板中显示其调试事件。立即生效；仅捕获启用此设置期间运行的会话。",
+   "chat.agentHost.agentDebugLog.maxEventsInMemory": "智能体调试面板为每个智能体主机会话在内存中保留的最大调试事件数。超出此限制后，较早的事件会从内存缓冲区中丢弃，面板概览中显示的总数（例如token 用量）也会相应降低。",
+   "chat.agentHost.ahpJsonlLogging": "启用后，将智能体主机连接的所有 AHP 传输消息记录到窗口日志目录下的 JSONL 文件中。",
+   "chat.agentHost.allowSignedOutWhenUsable": "启用后，智能体主机会话在未登录状态下仍可使用。智能体窗口打开时不会强制要求登录 GitHub，编辑器聊天也允许你选择 Copilot 智能体执行框架。无需 GitHub 即可使用的智能体（例如使用 ChatGPT 身份验证的 Codex，或在原生模式下使用你自己的 Anthropic 凭据的 Claude）可在未登录状态下运行；需要 GitHub 的智能体会提示你添加模型或登录。禁用（默认）时，必须先登录 GitHub 才能打开智能体窗口。",
+   "chat.agentHost.copilot.modelCapabilityOverrides": "Copilot 智能体主机会话的按模型覆盖设置。使用 `*` 匹配所有模型。支持模型系列、推理强度、工具筛选器、模型能力和 YAML 提示词覆盖。",
+   "chat.agentHost.copilot.modelCapabilityOverrides.availableTools": "设置后，此模型上的会话只能使用匹配的工具。模式：纯工具名称、`builtin:*` 或 `builtin:<name>`（Copilot 运行时工具）、`mcp:*` 或 `mcp:<name>`（MCP 服务器工具），以及 `custom:*` 或 `custom:<name>`（VS Code 向 SDK 注册的所有工具，包括智能体主机自己的终端工具）；单独的 `*` 会展开为全部三个来源。",
+   "chat.agentHost.copilot.modelCapabilityOverrides.excludedTools": "为此模型上的会话禁用的工具；使用与 `availableTools` 相同的模式语法，并优先于它。请注意，`custom:*` 和单独的 `*` 也会禁用智能体主机向 SDK 注册的自有终端工具。",
+   "chat.agentHost.copilot.modelCapabilityOverrides.family": "将模型路由到另一个系列的优化系统提示词和工具配置文件（例如 `claude-opus-4.8`）。发送到运行时的模型 ID 不受影响，因此会话仍在所选模型上运行。",
+   "chat.agentHost.copilot.modelCapabilityOverrides.modelCapabilities": "按属性传递给 Copilot SDK 的 `modelCapabilities` 会话字段的模型能力覆盖（例如 `{ \"supports\": { \"vision\": false }, \"limits\": { \"max_context_window_tokens\": 64000 } }`），并深度合并到运行时为此模型解析出的默认值之上。在会话启动或恢复时应用。",
+   "chat.agentHost.copilot.modelCapabilityOverrides.promptOverrideFile": "包含 `systemPrompt` 和/或 `toolDescriptions` 覆盖的 YAML 文件路径。配置了 `promptOverrideString` 时会忽略此项。",
+   "chat.agentHost.copilot.modelCapabilityOverrides.promptOverrideString": "包含 `systemPrompt` 和/或 `toolDescriptions` 覆盖的内联 YAML。优先于 `promptOverrideFile`。系统提示词会替换所有智能体主机和 SDK 提示词部分及防护规则。",
+   "chat.agentHost.copilot.modelCapabilityOverrides.reasoningEffort": "此模型上会话的推理强度，会覆盖模型选择器中的思考级别。使用 `*` 条目可为所有模型设置。无法识别的值会被忽略。",
+   "chat.agentHost.copilot.runtimePath": "本地 `copilot-runtime` 可执行文件的绝对路径。捆绑的 Copilot SDK 包装器仍会继续使用。留空则使用捆绑的运行时。更改此设置会在活动轮次结束后重启 Copilot SDK 客户端。",
+   "chat.agentHost.copilot.toolSearch.deferThreshold": "在通过工具搜索延迟加载 MCP 和外部工具之前所需的最少工具数。设为 0 时始终延迟加载外部工具。仅在启用工具搜索时有效。",
+   "chat.agentHost.copilot.toolSearch.enabled": "启用后，Copilot SDK 会话会通过工具搜索按需发现 MCP 和非核心 VS Code 工具，而不是预先加载所有工具定义。",
+   "chat.agentHost.copilotSdk.logLevel": "控制本地智能体主机使用的 Copilot SDK 运行时的日志级别。更改此设置会重启 Copilot SDK 客户端；活动会话会在下次使用时重新加载。",
+   "chat.agentHost.copilotSdk.logLevel.info": "记录信息性消息。以跟踪日志运行 VS Code 时，仍会启用所有 Copilot SDK 运行时诊断。",
+   "chat.agentHost.copilotSdk.logLevel.trace": "记录所有 Copilot SDK 运行时诊断。",
+   "chat.agentHost.customTerminalTool.enabled": "启用后，Copilot SDK 会话使用智能体主机终端工具覆盖，而不是 SDK 的默认终端行为。",
+   "chat.agentHost.customTerminalTool.enabled.policy": "为 Copilot SDK 会话启用智能体主机自定义终端工具覆盖。",
+   "chat.agentHost.debugLogs.defaultExportLocation": "“开发者: 导出智能体主机调试日志”命令创建的压缩包和文件夹的默认文件夹。为空或不可用时，将使用文件对话框的默认位置。",
+   "chat.agentHost.debugLogs.defaultExportLocation.error": "智能体主机调试日志的默认导出位置必须是绝对路径（例如 C:\\\\myFolder 或 /myFolder）。",
+   "chat.agentHost.opus48Prompt.enabled": "启用后，运行 Claude Opus 4.8 模型的 Copilot SDK 会话会在默认系统消息之上应用针对 Opus 4.8 优化的系统提示词段落覆盖。",
+   "chat.agentHost.sessionCatalog": "控制智能体会话列表是否由智能体主机的会话目录提供。禁用后，会话将改为根据提供程序元数据和每个会话的存储列出，速度较慢。\n\n更改此设置需要重启后生效。",
+   "chat.agentHost.shellTool.initScript.enabled": "启用后，Copilot SDK 会话会在每个 shell 命令前加载你的 shell 配置文件（macOS 和 Linux 上为 `~/.bashrc`，Windows 上为 PowerShell 配置文件），并激活为工作区选择的 Python 环境。Python 激活需要 Python Environments 扩展，并将 `#python-envs.terminal.autoActivationType#` 设置为 `shellStartup`。仅限本地窗口。",
+   "chat.agentLocations.invalidPath": "路径必须是相对路径或以“~/”开头。不支持绝对路径和“\\”分隔符。",
+   "chat.agents.config.locations.description": "指定自定义智能体文件（`*{0}`）的位置。[了解详情]({1})。\n\n相对路径从工作区的根文件夹解析。\n\n此处配置的位置仅由本地智能体执行框架使用。在 VS Code 中运行的其他智能体执行框架除了其内置位置外，还会从此处配置的所有附加位置获取智能体。要在 Copilot CLI 等独立智能体执行框架中使用智能体，请在“智能体自定义”编辑器中查看 {2}，将其迁移到受支持的位置。",
+   "chat.agents.config.locations.title": "智能体文件位置",
+   "chat.agentsControl.badge": "在命令中心旁以徽标显示智能体状态。",
+   "chat.agentsControl.compact": "将命令中心搜索框替换为紧凑的智能体状态指示器和统一聊天组件。",
    "chat.agentsControl.enabled": "控制标题栏命令中心中“智能体状态”指示器的显示方式。设为 `hidden` 时隐藏指示器。其他值会显示指示器，并自动启用 {0}。未读和进行中会话的指示器需要启用 {1}。",
+   "chat.agentsControl.hidden": "在标题栏中隐藏智能体状态指示器。",
+   "chat.agentSessionProjection.enabled": "控制是否启用智能体会话投影模式，以便在专注的工作区中审查智能体会话。",
+   "chat.agentSessions.migrateLegacyCopilotCli": "控制打开旧版扩展主机 Copilot CLI 聊天会话时，是否将其就地迁移到智能体主机，使其历史记录可编辑。禁用后，旧版会话仍按原方式打开。\n\n更改此设置需要重启后生效。",
+   "chat.agentSessions.showExternal": "控制显示哪些外部智能体会话。外部会话是指在其他应用程序中创建、且尚未收到此应用程序发送的消息的会话。",
+   "chat.agentSessions.showExternal.last24Hours": "显示过去 24 小时内更新的外部会话。",
+   "chat.agentSessions.showExternal.last30Days": "显示过去 30 天内更新的外部会话。",
+   "chat.agentSessions.showExternal.last7Days": "显示过去 7 天内更新的外部会话。",
+   "chat.agentSessions.showExternal.none": "不显示外部会话。",
+   "chat.agentSessions.showExternal.recent": "最多显示过去 7 天内更新的 2 个最近外部会话。启动时，若外部会话的更新时间早于本地会话中第二新的更新时间，则将其隐藏。",
+   "chat.agentsHandoffTip.mode": "控制在聊天输入框上方显示的提示，用于建议在智能体窗口中继续符合条件的智能体会话。",
+   "chat.agentsHandoffTip.mode.custom": "显示使用覆盖说明的交接提示。",
+   "chat.agentsHandoffTip.mode.default": "显示使用默认说明的交接提示。",
+   "chat.agentsHandoffTip.mode.hidden": "从不显示交接提示。",
+   "chat.agentSkillsLocations.description": "指定可在聊天会话中使用的智能体技能（`{0}`）的位置。[了解详情]({1})。\n\n每个路径应包含带有 SKILL.md 文件的技能子文件夹（例如，如果你有 `my-skills/skillA/SKILL.md`，则添加 `my-skills`）。相对路径从工作区的根文件夹解析。\n\n此处配置的位置仅由本地智能体执行框架使用。在 VS Code 中运行的其他智能体执行框架除了其内置位置外，还会从此处配置的所有附加位置获取技能。要在 Copilot CLI 等独立智能体执行框架中使用技能，请在“智能体自定义”编辑器中查看 {2}，将其迁移到受支持的位置。",
+   "chat.agentSkillsLocations.invalidPath": "路径必须是相对路径或以“~/”开头。不支持绝对路径和“\\”分隔符。",
+   "chat.agentSkillsLocations.title": "智能体技能位置",
+   "chat.allowAnonymousAccess": "控制是否允许在聊天中匿名访问。",
+   "chat.approvedAccountOrganizations": "允许其成员使用 AI 功能的 GitHub 组织登录名列表。设置为非空列表后，在用户登录属于指定组织之一的 GitHub 账号并解析账号级策略数据之前，AI 功能将被禁用。设置为 '*' 可允许任何经过身份验证的 GitHub 或 GitHub Enterprise 账号。",
    "chat.approvedAccountOrganizations.policy.description": "将此策略设为非空列表，会启用已批准账号限制：在用户登录的 GitHub 账号所属组织与列表有交集，且账号侧策略数据已完成解析之前，所有 AI 功能均被禁用。比较不区分大小写。使用 `*` 通配符可接受任何已登录的 GitHub 或 GHE 账号（适用于不公开组织列表的 GHE 部署）。",
+   "chat.artifacts.enabled": "控制是否在聊天中提供工件视图。",
+   "chat.artifacts.rules.byFilePath": "按文件路径模式从写入的文件中提取工件的规则。将 glob 模式映射到组配置。",
+   "chat.artifacts.rules.byFilePath.groupName": "工件组的显示名称。",
+   "chat.artifacts.rules.byFilePath.onlyShowGroup": "为 true 时，仅显示组标题而不显示各个条目。",
+   "chat.artifacts.rules.byMemoryFilePath": "按记忆文件路径模式从记忆工具调用中提取工件的规则。将 glob 模式映射到组配置。",
+   "chat.artifacts.rules.byMemoryFilePath.groupName": "工件组的显示名称。",
+   "chat.artifacts.rules.byMemoryFilePath.onlyShowGroup": "为 true 时，仅显示组标题而不显示各个条目。",
+   "chat.artifacts.rules.byMimeType": "按 MIME 类型从工具结果中提取工件的规则。将 MIME 类型模式（如“image/*”）映射到组配置。",
+   "chat.artifacts.rules.groupName": "工件组的显示名称。",
+   "chat.artifacts.rules.onlyShowGroup": "为 true 时，仅显示组标题而不显示各个条目。",
    "chat.autopilot.advanced.enabled": "启用**高级 Autopilot**。这是一个总开关，可开启所有高级 Autopilot 行为，将更多循环控制权交给智能体。目前，每次 Autopilot 执行后，一个轻量快速模型会评估你的原始请求是否已完成；若未完成，Autopilot 会以该评估作为下一轮指引继续工作，而不是依赖智能体自行发出完成信号。",
+   "chat.autoReply.description": "通过告知智能体用户不可用并让其自行作出最佳判断，自动跳过问题轮播。这是高级设置，可能会因上下文不完整而导致非预期的选择或操作。",
+   "chat.btwTip.enabled": "控制智能体窗口是否显示关于使用 `/btw` 提出附带问题的提示。",
+   "chat.byokUtilityModelDefault.copilot.description": "使用默认的 GitHub Copilot 辅助模型。",
+   "chat.byokUtilityModelDefault.description": "当所选主智能体模型是自带密钥 (BYOK) 模型时，控制内置辅助流程使用的默认模型。所选主智能体模型由 GitHub Copilot 提供时，此设置无效。在 {0} 或 {1} 中配置的特定模型优先。",
+   "chat.byokUtilityModelDefault.mainAgent.description": "使用所选的 BYOK 主智能体模型。",
+   "chat.byokUtilityModelDefault.mainAgent.label": "主智能体模型",
+   "chat.byokUtilityModelDefault.none.description": "不使用默认辅助模型。",
    "chat.byokUtilityModelDefault.none.label": "无",
+   "chat.checkpoints.enabled": "启用聊天检查点。检查点可将聊天恢复到之前的状态。",
+   "chat.checkpoints.showFileChanges": "控制是否显示聊天检查点的文件更改。",
+   "chat.closedPromoNotification": "控制聊天关闭时是否在 Copilot 图标上显示实时模型推广。显式设置后，无需查询实验即可覆盖实验配置。否则，符合条件的推广将使用实验分组。",
+   "chat.closedPromoNotification.copilotIconPopup.description": "聊天关闭时，悬停或单击 Copilot 状态图标会显示推广工具提示。查看该优惠后其指示器会清除；该优惠在当前窗口会话期间仍可使用。选择“试用”会关闭该优惠及其聊天横幅。",
+   "chat.closedPromoNotification.copilotIconPopup.label": "Copilot 图标弹出提示",
+   "chat.closedPromoNotification.none.description": "聊天关闭时，不在 Copilot 图标上显示推广。",
    "chat.closedPromoNotification.none.label": "无",
+   "chat.codeBlock.showProgressAnimation.description": "应用编辑时，在代码块标签中显示进度动画。禁用后改为显示进度百分比。",
+   "chat.contextUsage.enabled": "在聊天输入框中显示上下文窗口用量指示器。",
+   "chat.copilot.autoModeTierOverride": "在评估和调试时覆盖 Auto 的“优化目标”偏好。在 Copilot Chat 和 Copilot SDK 会话中可接受 `efficiency`、`balance` 或 `intelligence`；`fast` 仅限扩展使用。设为 `null` 可清除。",
+   "chat.copilot.claudeAdvisor.enabled": "启用后，使用受支持 Claude 模型的 Copilot 智能体主机会话可以调用提供方原生的 Advisor 工具。更改此设置后，Copilot SDK 客户端会在当前活动轮次结束后重启。",
+   "chat.copilot.hydraFusion.enabled": "启用后，本地 Copilot 智能体主机会话可使用实验性的 HydraFusion 模型。更改此设置会重启本地 Copilot 运行时。",
+   "chat.copilot.semanticSearch.enabled": "控制 Copilot 智能体主机会话是否可以使用 VS Code 的语义工作区搜索。禁用后，语义搜索不可用。",
+   "chat.copilot.skillCharBudget": "Copilot SDK 系统消息中可用于技能说明的最大字符数。",
+   "chat.copilot.tgrep.enabled": "启用后，本地 Copilot 智能体主机会话会对符合条件的大型仓库使用 tgrep 索引搜索。需要本地 Git 仓库位于非虚拟文件系统上。更改此设置后，Copilot SDK 客户端会在当前活动轮次结束后重启。",
+   "chat.customizations.copilotConnectors.enabled": "在统一市场中启用 Copilot 连接器，并在“聊天自定义”和 Copilot 智能体会话中公开已连接连接器的 MCP 服务器。",
+   "chat.customizations.locationsMigration.enabled": "控制“聊天自定义”编辑器是否提供将智能体、指令和技能从当前智能体主机执行框架不支持的位置迁移出去的选项。禁用后，迁移卡片和侧边栏快捷方式将被隐藏。",
+   "chat.customizations.mcpServerMigration.enabled": "控制 VS Code 是否显示 MCP 服务器迁移操作、提示、兼容性徽章和兼容性详情。迁移会将符合条件的工作区 MCP 服务器从 .vscode/mcp.json 移到工作区根目录下的 .mcp.json 文件中，当前智能体主机执行框架可在该文件中直接发现它们。",
+   "chat.customizations.migration.enabled": "控制 VS Code 是否为当前智能体主机执行框架显示自定义迁移操作、提示、兼容性徽章和兼容性详情。",
+   "chat.customizations.promptMigration.enabled": "控制“聊天自定义”编辑器是否提供将提示词文件转换为技能的选项（智能体主机执行框架会忽略提示词文件）。禁用后，迁移卡片和侧边栏快捷方式将被隐藏。",
+   "chat.customizations.strictPluginOnlyCustomization": "阻止独立的用户级和工作区级技能、智能体、钩子、指令和 MCP 服务器，同时确保符合条件的插件自定义项仍可使用。",
+   "chat.customizations.strictPluginOnlyCustomization.policy": "阻止独立的用户级和工作区级技能、智能体、钩子、指令和 MCP 服务器，同时确保符合条件的插件自定义项仍可使用。",
+   "chat.customizations.structuredPreview.enabled": "控制“聊天自定义”编辑器是否为 Markdown 自定义文件（智能体、技能、指令、提示词文件）显示结构化预览。禁用后，编辑器始终在内嵌代码编辑器中打开原始 Markdown。",
+   "chat.customizations.userDataMigration.enabled": "控制“聊天自定义”编辑器是否提供将存储在用户数据中的智能体和指令迁移到当前智能体主机执行框架的选项（该执行框架会忽略用户数据位置）。禁用后，迁移卡片和侧边栏快捷方式将被隐藏。",
+   "chat.defaultConfiguration.approvals.allowAll": "全部允许：运行工具调用时不再询问。",
+   "chat.defaultConfiguration.approvals.assisted": "辅助权限：运行工具前评估风险。",
+   "chat.defaultConfiguration.approvals.description": "新智能体会话的初始审批行为。如果企业策略禁用自动批准，新会话将使用手动权限。",
+   "chat.defaultConfiguration.approvals.manual": "手动权限：审批设置不适用时进行询问。",
    "chat.defaultConfiguration.mode.autopilot": "Autopilot：从头到尾自主迭代。",
+   "chat.defaultConfiguration.mode.description": "新智能体会话的初始模式。",
+   "chat.defaultConfiguration.mode.interactive": "交互式：逐步协作。",
+   "chat.defaultConfiguration.mode.plan": "计划：先规划，准备好后再执行。",
+   "chat.defaultConfiguration.settingDescription": "控制新智能体会话（如 Copilot）的默认配置。你仍可按会话更改模式和审批行为，每个会话都会记住所使用的设置。",
+   "chat.defaultModel.description": "新聊天的默认模型。使用 \"auto\" 可让 Copilot 选择模型；使用模型系列名称（例如 \"opus\" 或 \"gemini\"）可使用该系列中最新可用的模型；也可使用完整模型 ID。你仍可在聊天中切换模型；每次新聊天都从此模型开始。",
+   "chat.defaultModel.policy": "设置新聊天的默认模型。接受 \"auto\"、模型系列名称（例如 \"opus\" 或 \"gemini\"）或完整模型 ID。用户仍可在聊天中切换模型。",
+   "chat.detectParticipant.enabled": "为面板聊天启用聊天参与者自动检测。",
+   "chat.disableAIFeatures": "禁用并隐藏 GitHub Copilot 提供的内置 AI 功能，包括聊天和内联建议。",
+   "chat.editing.autoAcceptDelay": "聊天所做更改自动接受前的延迟时间。单位为秒，`0` 表示禁用，最大值为 `100` 秒。",
+   "chat.editing.confirmEditRequestRemoval": "删除请求及其关联编辑前是否显示确认对话框。",
+   "chat.editing.confirmEditRequestRetry": "重试请求及其关联编辑前是否显示确认对话框。",
+   "chat.editing.explainChanges.enabled": "控制是否显示聊天面板中的“解释”按钮和源代码管理视图中的“解释更改”上下文菜单。这是一项实验性功能。",
+   "chat.editing.openChangedFileInDiffEditor": "控制在聊天回复的已更改文件列表中选择文件时，是在显示聊天所做更改的差异编辑器中打开，还是在普通编辑器中打开。按住 `kbstyle(Alt)` 选择文件时，将采用相反的打开行为。",
+   "chat.editing.revealNextChangeOnResolve": "控制保留或撤销聊天编辑后，编辑器是否自动跳转到下一处更改。",
+   "chat.editor.codex.preferAgentHost": "启用后，从常规工作台（侧边栏聊天）打开的 Codex 会话将使用 Codex App Server 在智能体主机进程内运行，而不是使用 OpenAI 扩展。每个窗口只显示一种 Codex 实现。需要 `#chat.agentHost.codexAgent.enabled#`。",
+   "chat.editorAssociations": "配置用于从聊天打开文件的 [glob 模式](https://aka.ms/vscode-glob-patterns)与编辑器的对应关系（例如 `\"*.md\": \"vscode.markdown.preview.editor\"`）。",
+   "chat.editRequests": "启用聊天中的请求编辑功能。你可以修改请求内容并重新提交给模型。",
+   "chat.exitAfterDelegation": "控制将请求委派给其他会话后，聊天面板是否自动退出。",
+   "chat.experimental.collectInstructionsInExtension": "启用后，自动指令收集（.instructions.md、智能体指令、自定义项索引）由 GitHub Copilot Chat 扩展执行，而不是由核心工作台执行。",
+   "chat.experimental.detectParticipant.enabled": "为面板聊天启用聊天参与者自动检测。",
+   "chat.experimental.detectParticipant.enabled.deprecated": "此设置已弃用。请改用 `chat.detectParticipant.enabled`。",
+   "chat.experimental.incrementalRendering.animationStyle": "控制增量渲染的动画样式。",
+   "chat.experimental.incrementalRendering.animationStyle.blur": "内容从模糊状态淡入。",
+   "chat.experimental.incrementalRendering.animationStyle.fade": "简单的淡入效果：透明度从 0 渐变到 1。",
+   "chat.experimental.incrementalRendering.animationStyle.none": "无动画。内容立即出现。",
+   "chat.experimental.incrementalRendering.animationStyle.reveal": "内容以柔和的渐变边缘从上到下显现。",
+   "chat.experimental.incrementalRendering.animationStyle.rise": "内容向上浮起并淡入。",
+   "chat.experimental.incrementalRendering.animationStyle.scale": "内容从略小的状态放大显现。",
+   "chat.experimental.incrementalRendering.animationStyle.slide": "内容从左侧滑入。",
+   "chat.experimental.incrementalRendering.buffering": "控制增量渲染时内容在渲染前的缓冲方式。较低的缓冲级别渲染更快，但可能显示不完整的句子或尚未完全成形的 Markdown。",
+   "chat.experimental.incrementalRendering.buffering.off": "token 到达后立即渲染内容。",
+   "chat.experimental.incrementalRendering.buffering.paragraph": "缓冲内容，直到段落结束后再渲染。",
+   "chat.experimental.incrementalRendering.buffering.word": "逐词显现内容。",
+   "chat.experimental.incrementalRendering.enabled": "在流式传输聊天响应时启用增量渲染，并可选用块级动画。",
+   "chat.experimental.openInAgentsWindow.revealCurrentSession": "控制“在智能体窗口中打开”是显示当前本地智能体主机会话，还是打开新会话。",
+   "chat.experimental.richLinks.enabled": "控制聊天中受支持的链接是否渲染为带有实时元数据的富链接。启用后，可能会向 GitHub 等服务发起已身份验证的请求。",
+   "chat.experimental.sessionArchiveActionWording": "控制归档和取消归档聊天会话的操作所使用的措辞与图标，以及已归档会话区域的标签。",
+   "chat.experimental.sessionArchiveActionWording.archive": "使用“归档”“全部归档”“取消归档”和“全部取消归档”。",
+   "chat.experimental.sessionArchiveActionWording.done": "使用“标记为已完成”“全部标记为已完成”“恢复”和“全部恢复”。",
+   "chat.experimental.sessionStateIndicator.enabled": "为正在进行、需要输入或已完成但尚未查看的聊天编辑器会话显示状态指示。可在 `#workbench.colorCustomizations#` 中使用 `chat.sessionStateIndicator.inProgressBorder`、`chat.sessionStateIndicator.needsInputBorder` 和 `chat.sessionStateIndicator.unvisitedBorder` 自定义边框。",
+   "chat.experimental.stickyScroll.enabled": "控制聊天请求是否使用实验性的树形粘性滚动，而不是粘性提示标头。",
+   "chat.experimentalModelPicker": "启用后，模型选择器会使用提供方选项卡和模型详情页来展示信息与配置。可从模型的信息按钮，或聊天输入框中的思考强度与上下文用量显示处打开详情。",
+   "chat.experimentalModePermissionsPicker": "在 Copilot 智能体主机会话中，将模式和权限显示在一个组合选择器中，并带有可展开的权限选项。",
+   "chat.experimentalSessionsWindowOverride": "设为 true 时，为扩展启用会话窗口专属行为。",
+   "chat.exploreAgent.defaultModel.description": "从可用的提供方中选择 Explore 子智能体默认使用的语言模型。",
+   "chat.extensionToolsEnabled": "启用第三方扩展贡献的工具。",
+   "chat.extensionUnification.enabled": "启用 GitHub Copilot 扩展统一。启用后，所有 GitHub Copilot 功能均由 GitHub Copilot Chat 扩展提供。禁用后，GitHub Copilot 和 GitHub Copilot Chat 扩展独立运行。",
+   "chat.fontFamily": "控制聊天消息中的字体。",
+   "chat.fontSize": "控制聊天消息中的字体大小（像素）。",
+   "chat.growthNotification": "控制是否在智能体会话视图中显示推广通知，以鼓励新用户试用 Copilot。",
+   "chat.hookFilesLocations.description": "指定钩子配置文件的路径，这些文件定义在智能体工作流程的关键节点执行的自定义 shell 命令。[了解详情]({0})。\n\n相对路径从工作区的根文件夹解析。支持 Copilot 钩子（`*.json`）和 Claude Code 钩子（`settings.json`、`settings.local.json`）。\n\n此设置仅由本地智能体执行框架使用。",
+   "chat.hookFilesLocations.invalidPath": "路径必须是相对路径或以“~/”开头。不支持绝对路径和“\\”分隔符。",
+   "chat.hookFilesLocations.title": "钩子文件位置",
+   "chat.hooks.allowManagedOnly": "仅允许来自企业管理来源以及由策略强制启用的插件的钩子。",
+   "chat.hooks.allowManagedOnly.policy": "仅允许来自企业管理来源以及由策略强制启用的插件的钩子。",
+   "chat.implicitContext.enabled.1": "在指定的聊天位置自动将活动编辑器用作聊天上下文。",
+   "chat.implicitContext.includeActiveEditor": "启用后，活动编辑器会自动作为上下文发送，即使原本仅会建议将其作为上下文。无论此设置如何，选区和显式附加的文件始终会包含在内。\n\n注意：此设置目前仅适用于智能体主机会话（例如 Copilot）。",
+   "chat.implicitContext.suggestedContext": "控制是否显示新的隐式上下文流程。在提问和编辑模式下，上下文会自动包含。使用智能体时，上下文会作为附件建议。选区始终会作为上下文包含。",
+   "chat.implicitContext.value": "隐式上下文的值。",
+   "chat.implicitContext.value.always": "始终启用隐式上下文。",
+   "chat.implicitContext.value.first": "仅在首次交互时启用隐式上下文。",
+   "chat.implicitContext.value.never": "从不启用隐式上下文。",
+   "chat.includeApplyingInstructions.description": "控制是否将具有匹配“applyTo”属性的指令自动包含在聊天请求中。此设置仅由本地智能体执行框架使用。",
+   "chat.includeApplyingInstructions.title": "包含适用的指令",
+   "chat.includeReferencedInstructions.description": "控制是否将被引用的指令自动包含在聊天请求中。此设置仅由本地智能体执行框架使用。",
+   "chat.includeReferencedInstructions.title": "包含引用的指令",
+   "chat.inlineChat.agentHost.enabled": "控制编辑器内联聊天由智能体主机还是扩展主机提供支持。启动时生效。",
+   "chat.inlineReferences.style": "控制聊天消息中文件和符号引用的显示方式。",
+   "chat.inlineReferences.style.box": "将文件和符号引用显示为带图标的框式小组件。",
+   "chat.inlineReferences.style.link": "将文件和符号引用显示为不带图标的简单蓝色链接。",
+   "chat.instructions.config.locations.description": "指定可在聊天会话中附加的指令文件（`*{0}`）的位置。[了解详情]({1})。\n\n相对路径从工作区的根文件夹解析。\n\n此处配置的位置仅由本地智能体执行框架使用。在 VS Code 中运行的其他智能体执行框架除了其内置位置外，还会从此处配置的所有附加位置获取指令。要在 Copilot CLI 等独立智能体执行框架中使用指令，请在“智能体自定义”编辑器中查看 {2}，将其迁移到受支持的位置。",
+   "chat.instructions.config.locations.title": "指令文件位置",
+   "chat.instructionsLocations.invalidPath": "路径必须是相对路径或以“~/”开头。不支持绝对路径和“\\”分隔符。glob 模式已弃用，将在未来版本中移除。",
+   "chat.locations.migrate": "迁移选项卡",
+   "chat.locations.migrate.tooltip": "打开迁移选项卡",
+   "chat.mathEnabled.description": "使用 KaTeX 在聊天响应中启用数学公式渲染。",
+   "chat.mcp.access": "控制对已安装的 Model Context Protocol（MCP）服务器的访问。",
+   "chat.mcp.access.any": "允许访问任何已安装的 MCP 服务器。",
+   "chat.mcp.access.none": "不允许访问 MCP 服务器。",
+   "chat.mcp.access.registry": "允许访问 VS Code 所连接的注册表中列出的 MCP 服务器。",
+   "chat.mcp.allowedServers": "由企业管理的允许列表，控制可安装和运行哪些 Model Context Protocol（MCP）服务器。设置后，仅允许与任一条目匹配的服务器；其他服务器一律被阻止。服务器可按名称、远程 URL 模式（支持 `*` 通配符）或本地命令调用进行匹配。未设置此列表则允许所有服务器（受拒绝列表约束）。通过企业策略下发以进行管控；此设置不向最终用户展示。",
+   "chat.mcp.allowedServers.policy": "Model Context Protocol（MCP）服务器的允许列表。设置后，仅允许安装或运行与任一条目匹配的服务器；未设置此列表则允许所有服务器（受拒绝列表约束）。",
+   "chat.mcp.allowedServers.serverCommand": "按本地服务器的确切命令调用进行匹配，即命令后接其参数。",
+   "chat.mcp.allowedServers.serverName": "按服务器配置的名称进行匹配。",
+   "chat.mcp.allowedServers.serverUrl": "按远程服务器的 URL 进行匹配。支持 `*` 通配符，例如 `https://*.example.com/*`。",
+   "chat.mcp.allowManagedServersOnly": "在决定哪些服务器可以运行时，仅使用企业管理的 MCP 允许列表。",
+   "chat.mcp.allowManagedServersOnly.policy": "在决定哪些服务器可以运行时，仅使用企业管理的 MCP 允许列表。",
+   "chat.mcp.assisted.nuget.enabled.description": "为 AI 辅助的 MCP 服务器安装启用 NuGet 包。用于按名称从 .NET 包的中央注册表（NuGet.org）安装 MCP 服务器。",
+   "chat.mcp.autostart": "控制是否在提交聊天消息时自动启动 MCP 服务器。",
+   "chat.mcp.autostart.never": "从不自动启动 MCP 服务器。",
+   "chat.mcp.autostart.newAndOutdated": "自动启动当前尚未运行的新 MCP 服务器或过时 MCP 服务器。",
+   "chat.mcp.autostart.onlyNew": "仅自动启动从未运行过的新 MCP 服务器。",
    "chat.mcp.collisionBehavior": "控制发现多个同名 MCP 服务器时的行为。`disable` 会禁用优先级较低的重复项；`suffix` 会追加数字后缀以区分它们。",
+   "chat.mcp.collisionBehavior.disable": "禁用同名的低优先级服务器。",
+   "chat.mcp.collisionBehavior.suffix": "为同名的服务器追加数字后缀。",
+   "chat.mcp.deniedServers": "由企业管理的 Model Context Protocol（MCP）服务器拒绝列表。匹配任何条目的服务器都将被无条件阻止安装或运行，即使它们同时匹配允许列表——拒绝规则始终优先。服务器可按名称、远程 URL 模式（支持 `*` 通配符）或本地命令调用进行匹配。通过企业策略下发以进行管控；此设置不向最终用户展示。",
+   "chat.mcp.deniedServers.policy": "Model Context Protocol（MCP）服务器的拒绝列表。匹配任何条目的服务器都将被阻止安装或运行，即使它们同时匹配允许列表；拒绝规则始终优先。",
+   "chat.mcp.deniedServers.serverCommand": "按本地服务器的确切命令调用进行匹配，即命令后接其参数。",
+   "chat.mcp.deniedServers.serverName": "按服务器配置的名称进行匹配。",
+   "chat.mcp.deniedServers.serverUrl": "按远程服务器的 URL 进行匹配。支持 `*` 通配符，例如 `https://*.example.com/*`。",
+   "chat.mcp.gallery.enabled": "启用 Model Context Protocol（MCP）服务器的默认市场。",
+   "chat.mcp.serverSampling": "配置向 MCP 服务器公开哪些模型用于采样（在后台发起模型请求）。可通过 `{0}` 命令以图形化方式编辑此设置。",
+   "chat.mcp.serverSampling.allowedDuringChat": "是否允许此服务器在聊天会话中调用工具期间发起采样请求。",
+   "chat.mcp.serverSampling.allowedOutsideChat": "是否允许此服务器在聊天会话之外发起采样请求。",
+   "chat.mcp.serverSampling.model": "MCP 服务器可访问的模型。",
+   "chat.mcp.ui.enabled": "控制 MCP 服务器是否可为工具调用提供自定义界面。",
+   "chat.microsoftAuthentication.enabled": "控制登录界面（例如登录对话框和欢迎页）何时提供“使用 Microsoft 继续”。使用 Microsoft 登录会将你的 Microsoft 账号交换为组织已关联到它的 GitHub 访问权限。由此产生的 GitHub 登录仅在当前窗口会话期间有效，不会保存。",
+   "chat.microsoftAuthentication.enabled.always": "始终提供“使用 Microsoft 继续”，不检查是否存在已关联的账号。",
+   "chat.microsoftAuthentication.enabled.auto": "仅当此设备上的 Microsoft 工作或学校账号已关联 GitHub 账号时，才提供“使用 Microsoft 继续”。此检查会在后台静默进行：Microsoft 可能会记录一次登录，用于检查的 GitHub 访问权限会尽可能被撤销。",
+   "chat.microsoftAuthentication.enabled.never": "从不提供“使用 Microsoft 继续”，也从不检查是否存在已关联的账号。",
+   "chat.mode.config.locations.deprecated": "此设置和本地智能体执行框架将在未来版本中移除。聊天模式现在称为自定义智能体，位于 `.github/agents` 中。请在“智能体自定义”编辑器中查看 {0}，将其迁移到受支持的位置。",
+   "chat.mode.config.locations.description": "指定自定义聊天模式文件（`*{0}`）的位置。[了解详情]({1})。\n\n相对路径从工作区的根文件夹解析。\n\n此设置仅由本地智能体执行框架使用。",
+   "chat.mode.config.locations.title": "模式文件位置",
+   "chat.newSession.defaultMode": "新聊天会话的默认模式。留空时使用聊天视图的默认模式。",
+   "chat.notifyWindowOnConfirmation": "控制聊天会话在确认或问题需要用户输入时，是否显示系统通知。包括窗口徽标和通知弹窗。",
+   "chat.notifyWindowOnConfirmation.always": "即使窗口处于焦点状态，也始终显示确认请求的操作系统通知。",
+   "chat.notifyWindowOnConfirmation.off": "从不显示确认请求的操作系统通知。",
+   "chat.notifyWindowOnConfirmation.windowNotFocused": "窗口未聚焦时显示确认请求的操作系统通知。",
+   "chat.notifyWindowOnResponseReceived": "控制聊天会话收到回复时是否显示系统通知。包括窗口徽标和通知弹窗。",
+   "chat.notifyWindowOnResponseReceived.always": "即使窗口处于焦点状态，也始终显示回复的操作系统通知。",
+   "chat.notifyWindowOnResponseReceived.off": "从不显示回复的操作系统通知。",
+   "chat.notifyWindowOnResponseReceived.windowNotFocused": "窗口未聚焦时显示回复的操作系统通知。",
+   "chat.pasteAsAttachmentThreshold": "粘贴内容的字符数超过此阈值时，将作为附件添加到聊天输入中，而不是内联插入。设为很大的数值可始终内联粘贴。",
+   "chat.permissions.default.autoApprove.description": "以跳过审批模式开始新的聊天会话。",
+   "chat.permissions.default.autoApprove.label": "跳过审批",
    "chat.permissions.default.autopilot.description": "以 Autopilot 模式开始新聊天会话。",
    "chat.permissions.default.autopilot.label": "Autopilot（预览）",
-   "interactiveSessionConfigurationTitle": "聊天"
+   "chat.permissions.default.default.description": "以默认权限开始新的聊天会话。",
+   "chat.permissions.default.default.label": "默认权限",
+   "chat.permissions.default.settingDescription": "控制新本地聊天会话的默认权限选择器模式。你仍可按会话更改权限模式，每个会话都会记住所使用的权限模式。如果企业策略禁用自动批准，新会话将使用默认权限。",
+   "chat.planAgent.defaultModel.description": "从可用的提供方中选择 Plan 智能体默认使用的语言模型。",
+   "chat.pluginLocations": "要发现的插件目录。每个键是直接指向插件文件夹的路径，对应的值用于启用（`true`）或禁用（`false`）该插件。路径可以是绝对路径、相对于工作区根目录的路径，也可以以 `~/` 开头表示用户主目录。",
+   "chat.plugins.enabled": "在聊天中启用智能体插件集成。",
+   "chat.plugins.enabledPlugins": "控制启用或禁用哪些[智能体插件](https://aka.ms/vscode-agent-plugins)。键为 `<plugin>@<marketplace>` 形式的插件 ID（其中 marketplace 在 {1} 中定义）；值为 `true` 时启用插件，为 `false` 时禁用。与 {0} 中以路径为键的条目一同发现。由策略设置时，条目是追加的：映射为 `true` 的插件将在用户自己的插件之外额外启用，只有映射为 `false` 的插件会被阻止加载。",
+   "chat.plugins.enabledPlugins.policy": "插件启用配置。键为 `{plugin}@{marketplace}` 形式的插件 ID；值用于启用或禁用插件。",
+   "chat.plugins.extraMarketplaces": "由企业管理的附加插件市场。与 {0} 取并集。对于来自该市场的插件，条目的 `autoUpdate` 值会覆盖 {1}。",
+   "chat.plugins.extraMarketplaces.policy": "要查询的附加插件市场。键为市场名称；值为 GitHub 简写（`owner/repo[#ref]`）或 Git URI（`{url}[#ref]`），并可以选择包含由企业管理的自动更新覆盖配置。",
+   "chat.plugins.marketplaces": "要查询的插件市场。条目可以是 GitHub 简写（`owner/repo` 或 `owner/repo#ref`）、直接的 Git 仓库 URI（`https://...git`、`ssh://...git` 或 `git@host:path.git`，均可选加 `#ref` 后缀），或本地仓库 URI（`file:///...`）。等效的 GitHub 简写和 URI 条目会去重。",
+   "chat.plugins.strictMarketplaces": "由企业管理的插件市场来源允许列表。设置后，仅可安装匹配其中某个条目的市场；空数组会阻止所有市场。这不会追溯禁用已安装的插件。每个条目是一个对象，包含 `source` 判别符（`github`、`git`、`url`、`npm`、`file`、`directory`、`hostPattern` 或 `pathPattern`）及相应字段。通常通过企业策略下发。",
+   "chat.plugins.strictMarketplaces.policy": "插件市场来源的允许列表。设置后，仅信任与任一条目匹配的市场；空数组会阻止所有市场。",
+   "chat.progressBorder.enabled": "智能体工作或思考时，在聊天输入框周围显示动态渐变边框。启用减弱动态效果时无效。",
+   "chat.promptFileLocations.invalidPath": "路径必须是相对路径或以“~/”开头。不支持绝对路径和“\\”分隔符。glob 模式已弃用，将在未来版本中移除。",
+   "chat.promptFilesRecommendations.description": "配置在聊天欢迎视图中推荐哪些提示词文件。每个键是一个提示词文件名，值可以是 `true`（始终推荐）、`false`（从不推荐），或者是 [when 子句](https://aka.ms/vscode-when-clause)表达式，如 `resourceExtname == .js` 或 `resourceLangId == markdown`。",
+   "chat.promptFilesRecommendations.title": "提示词文件推荐",
+   "chat.requestQueuing.defaultAction.description": "控制请求进行中时队列按钮的默认操作。",
+   "chat.requestQueuing.defaultAction.queue": "将消息加入队列，待当前请求完成后发送。",
+   "chat.requestQueuing.defaultAction.steer": "立即发送消息以引导当前请求，并通知当前请求让出执行权。",
+   "chat.restoreLastPanelSession": "控制重启后是否在面板中恢复上次会话。",
+   "chat.reusablePrompts.config.locations.deprecated": "此设置和本地智能体执行框架将在未来版本中移除。请在“智能体自定义”编辑器中查看 {0}，将提示词文件转换为技能。",
+   "chat.reusablePrompts.config.locations.description": "指定可在聊天会话中运行的可复用提示词文件（`*{0}`）的位置。[了解详情]({1})。\n\n相对路径从工作区的根文件夹解析。\n\n此设置仅由本地智能体执行框架使用。",
+   "chat.reusablePrompts.config.locations.title": "提示词文件位置",
+   "chat.saveBeforeSend": "控制发送聊天消息前是否保存所有包含未保存更改的编辑器（未命名编辑器除外）。",
+   "chat.sessionSync.enabled": "启用会话同步到 GitHub.com。启用后，Copilot 会话数据会同步到你的 GitHub 账号，以便跨设备访问并获得更丰富的洞察。还需要启用 `#github.copilot.chat.localIndex.enabled#`。",
+   "chat.sessionSync.enabled.policy": "启用会话同步到 GitHub.com，以跨设备访问 Copilot 会话历史。被组织策略禁用时，会话数据仅保留在本地。",
+   "chat.sessionSync.excludeRepositories": "要从会话同步中排除的仓库模式。可使用精确的 `owner/repo` 名称，或 `my-org/*` 之类的 glob 模式。来自匹配仓库的会话仅存储在本地。",
+   "chat.subagents.allowInvocationsFromSubagents": "允许子智能体调用子智能体。",
+   "chat.subagents.allowInvocationsFromSubagents.md": "控制子智能体是否可以调用其他子智能体。启用后，嵌套深度最多为 5 层。",
+   "chat.subagents.defaultToAuto": "控制当工具调用和所选智能体均未指定模型时，本地子智能体是否使用 Auto 模型。显式指定的工具和智能体模型优先。BYOK 主模型的子智能体会继续使用该模型。Auto 路由不受主模型固定费用层级限制。",
+   "chat.subagents.showCreditUsage": "控制是否在子智能体的运行时长旁显示 AI 额度用量。",
+   "chat.terminal.agentHost.enabled": "控制终端聊天由智能体主机还是扩展主机提供支持。启动时生效。",
+   "chat.tips.enabled": "控制是否在聊天中的用户消息上方显示提示。新提示会频繁添加，这是了解最新功能的实用方式。",
+   "chat.titleBar.openInAgentsWindow.enabled": "控制是否在标题栏显示“在智能体窗口中打开”按钮。",
+   "chat.titleBar.signIn.enabled": "控制未登录时是否在标题栏显示 Copilot 登录按钮。禁用后，登录入口将回退到状态栏。",
+   "chat.tools.autoApprove.edits": "控制是否自动批准智能体所做的编辑。默认批准所有编辑，但某些可能导致即时意外副作用的文件除外，例如 `**/.vscode/*.json`。\n\n设为 `true` 可自动批准对匹配文件的编辑，设为 `false` 则始终要求显式批准。对于给定文件，最后匹配的模式将决定是否自动批准编辑。",
+   "chat.tools.autoExpandFailures": "启用后，终端工具失败时会在聊天界面中自动展开，以显示错误详情。",
+   "chat.tools.compressOutput.enabled": "在工具输出（例如 `git diff`、`ls -l` 或 `npm install`）发送到模型之前对其进行后处理，以减少 token 用量。",
+   "chat.tools.confirmationCarousel": "启用后，工具确认会显示在输入框上方的轮播区域中，包括来自子智能体和较早响应的确认。",
+   "chat.tools.eligibleForAutoApproval": "控制哪些工具符合自动批准条件。设为 `false` 的工具始终会显示确认，并且绝不会提供自动批准选项。默认行为（或将工具设为 `true`）可能会让工具提供自动批准选项。",
+   "chat.tools.fetchPage.approvedUrls": "控制聊天工具请求的 URL 中哪些可以自动批准。键为 URL 模式，值可以是 `true`（同时批准请求和响应）、`false`（拒绝），或带有 `approveRequest` 和 `approveResponse` 属性的对象，以便精细控制。\n\n示例：\n- `\"https://example.com\": true` - 批准对 example.com 的所有请求\n- `\"https://*.example.com\": true` - 批准对 example.com 任意子域名的所有请求\n- `\"https://example.com/api/*\": { \"approveRequest\": true, \"approveResponse\": false }` - 批准对 example.com/api 路径的请求，但不批准响应",
+   "chat.tools.riskAssessment.enabled": "启用后，工具确认会显示由大语言模型生成的风险级别（安全 / 注意 / 仔细审查）和简短说明。",
+   "chat.tools.riskAssessment.model": "用于生成工具风险评估的语言模型 ID。应使用小型快速模型。",
+   "chat.tools.terminal.outputReflow": "控制聊天中的终端输出是否重排以适应可用宽度。禁用后，预览会使用终端的列数；没有可用终端时使用 80 列，并在需要时横向滚动。这不会调整运行命令的终端大小。",
+   "chat.tools.terminal.simpleCollapsible": "启用后，终端工具调用始终显示在采用简化视图的可折叠容器中。",
+   "chat.tools.todos.showWidget": "控制是否在聊天输入框上方显示待办列表小组件。启用后，该小组件会显示智能体创建的待办事项，并随进度更新。",
+   "chat.undoRequests.restoreInput": "控制撤销请求时是否恢复聊天输入框内容。输入框将填入被恢复的请求文本。",
+   "chat.unifiedAgentsBar.enabled": "将命令中心搜索框替换为统一的聊天与搜索组件。",
+   "chat.upvoteAnimation": "控制点击聊天响应的点赞按钮时是否显示动画。",
+   "chat.upvoteAnimation.confetti": "在点赞按钮周围显示彩纸迸发动画。",
+   "chat.upvoteAnimation.floatingThumbs": "显示从按钮升起的浮动点赞图标。",
+   "chat.upvoteAnimation.off": "不显示动画。",
+   "chat.upvoteAnimation.pulseWave": "显示从按钮扩散的脉冲圆环。",
+   "chat.upvoteAnimation.radiantLines": "显示从按钮散发的放射线条。",
+   "chat.useAgentMd.description": "控制是否将工作区根目录中 `AGENTS.md` 文件的指令附加到所有聊天请求。此设置仅由本地智能体执行框架使用。",
+   "chat.useAgentMd.title": "使用 AGENTS.md 文件",
+   "chat.useAgentSkills.description": "控制是否将技能作为专门能力提供给聊天请求。技能从 `#chat.agentSkillsLocations#` 中配置的文件夹加载。如果 `read` 工具可用，语言模型可按需加载这些技能。详细了解[智能体技能](https://aka.ms/vscode-agent-skills)。此设置仅由本地智能体执行框架使用。",
+   "chat.useAgentSkills.title": "使用智能体技能",
+   "chat.useClaudeHooks.description": "控制是否可执行来自 Claude 配置文件的钩子。禁用后，仅使用 Copilot 格式的钩子。钩子从 `#chat.hookFilesLocations#` 中配置的文件加载。此设置仅由本地智能体执行框架使用。",
+   "chat.useClaudeHooks.title": "使用 Claude 钩子",
+   "chat.useClaudeMd.description": "控制是否将工作区根目录、.claude 和 ~/.claude 文件夹中 `CLAUDE.md` 文件的指令附加到所有聊天请求。此设置仅由本地智能体执行框架使用。",
+   "chat.useClaudeMd.title": "使用 CLAUDE.md 文件",
+   "chat.useCustomizationsInParentRepos.description": "控制是否使用父级仓库中的聊天自定义文件。此设置仅由本地智能体执行框架使用。",
+   "chat.useCustomizationsInParentRepos.title": "使用父级仓库中的自定义",
+   "chat.useHooks.description": "控制是否在智能体工作流程的关键节点执行聊天钩子。钩子从 `#chat.hookFilesLocations#` 中配置的文件加载。此设置仅由本地智能体执行框架使用。",
+   "chat.useHooks.title": "使用聊天钩子",
+   "chat.useNestedAgentMd.description": "控制是否将工作区中嵌套的 `AGENTS.md` 文件的指令列入所有聊天请求。如果 `read` 工具可用，语言模型可按需加载这些技能。此设置仅由本地智能体执行框架使用。",
+   "chat.useNestedAgentMd.title": "使用嵌套的 AGENTS.md 文件",
+   "chat.useSkillAdherencePrompt.description": "控制是否使用更强的技能遵循提示词。该提示词鼓励模型在相关时立即调用技能，而不仅仅是提及它们。此设置仅由本地智能体执行框架使用。",
+   "chat.useSkillAdherencePrompt.title": "使用技能遵循提示词",
+   "chat.utilityModel.description": "覆盖内置辅助流程使用的语言模型。留空则使用已配置的默认行为。",
+   "chat.utilitySmallModel.description": "覆盖内置小型/快速辅助流程使用的语言模型。建议使用快速且低成本的模型。留空则使用已配置的默认行为。",
+   "chat.verbose": "显示请求和完成时间戳。将鼠标悬停在完成时间戳上可显示响应耗时。",
+   "chat.viewProgressBadge.enabled": "当聊天视图中打开的智能体会话正在进行时，在该视图上显示进度徽章。",
+   "chat.viewSessions.enabled": "聊天为空时显示聊天智能体会话；聊天视图足够宽时，将其显示在侧边。",
+   "chat.viewSessions.orientation": "控制聊天智能体会话视图与聊天并排显示时的排列方向。",
+   "chat.viewSessions.orientation.sideBySide": "空间充足时并排显示聊天会话；否则在聊天输入框上方堆叠显示，但已有聊天会话可见时除外。",
+   "chat.viewSessions.orientation.stacked": "在聊天输入框上方纵向堆叠显示聊天会话，但已有聊天会话可见时除外。",
+   "chat.welcomePage.signIn.enabled": "控制未登录时欢迎页是否显示 GitHub 登录按钮，而不是智能体窗口按钮。",
+   "chatDebug": "调试视图",
+   "dictation.enabled": "在整个产品中启用听写（聊天输入框、编辑器和终端）。启用后，聊天输入框会出现麦克风按钮，并可使用听写快捷键。桌面端使用所选转写模型；网页端使用云端转写。",
+   "dictation.enabled.policy": "控制整个产品（聊天输入框、编辑器和终端）中是否可使用听写。",
+   "dictation.experimental.llmCleanup": "实验性：听写结束时，最终转写文本会经过一个小型语言模型处理，以恢复标点、大小写、段落和列表。需要启用 Copilot；转写文本会发送给语言模型进行清理。没有可用模型时回退为原始转写文本。使用[听写指令](command:{0})自定义术语和格式。",
+   "dictation.experimental.llmCleanup.policy": "控制是否将最终听写转写文本发送给语言模型进行清理。",
+   "dictation.experimental.llmCleanupModel": "控制实验性听写清理使用的语言模型。`auto` 使用实验提供的默认值。",
+   "dictation.model": "听写使用的模型。设备端模型会在首次使用时下载，并通过 Microsoft Foundry Local 在本地运行；云端选项会将音频流式传输到 Microsoft AI 语音服务。在网页端，由于不支持本地转写，用户选择的和默认的设备端选项都会使用云端转写。如果策略要求设备端转写，则网页端无法使用听写。",
+   "dictation.model.mai": "通过语音模式所使用的同一 Microsoft AI 语音服务进行云端转写。需要网络连接并登录 GitHub；音频会流式传输到该服务。",
+   "dictation.model.mai.label": "MAI — 云端",
+   "dictation.model.mai.policy": "使用云端转写服务。音频会流式传输到该服务。",
+   "dictation.model.nemotronMultilingual": "NVIDIA Nemotron 3.5 多语言流式 RNN-T，通过 Microsoft Foundry Local 在设备端运行。可离线工作；音频不会离开设备。自动语言选择遵循语音模式的语言设置；当该设置为“自动”时，听写会优先使用受支持的已配置显示语言，然后使用系统或浏览器区域设置，并以模型检测作为回退。首次使用时下载并缓存到磁盘。",
+   "dictation.model.nemotronMultilingual.label": "Nemotron 3.5 ASR（多语言）— 设备端",
+   "dictation.model.nemotronMultilingual.policy": "使用设备端转写模型。音频不会离开设备。",
+   "dictation.model.policy": "控制听写使用的转写模型。",
+   "dictation.showButton": "控制是否在聊天输入框中显示听写麦克风按钮。隐藏后，仍可使用键盘快捷键开始听写。",
+   "dictation.showTranscript": "控制听写过程中是否显示转写文本。听写结束时插入最终转写文本。",
+   "interactiveSession.editor.fontFamily": "控制聊天代码块中的字体。",
+   "interactiveSession.editor.fontSize": "控制聊天代码块中的字体大小（像素）。",
+   "interactiveSession.editor.fontWeight": "控制聊天代码块中的字体粗细。",
+   "interactiveSession.editor.lineHeight": "控制聊天代码块中的行高（像素）。设为 0 时根据字体大小自动计算行高。",
+   "interactiveSession.editor.wordWrap": "控制聊天代码块中是否自动换行。",
+   "interactiveSessionConfigurationTitle": "聊天",
+   "mcp.discovery.enabled": "配置从其他各种应用程序的配置中发现 Model Context Protocol 服务器。",
+   "mcp.enterpriseManagedAuth.idp": "（预览）用于企业管理的 Model Context Protocol (MCP) 服务器的 OAuth/OIDC IdP 配置。通常通过企业策略下发（Windows 组策略 / macOS 受管理偏好设置 / Linux `/etc/vscode/policy.json`）；开发者可手动编辑 `settings.json` 进行本地测试。属性：`issuer`（HTTPS URL）、`clientId`、`clientSecret`。",
+   "mcp.enterpriseManagedAuth.idp.clientId": "为此设备在 SSO 颁发方注册的 OAuth 客户端 ID。",
+   "mcp.enterpriseManagedAuth.idp.clientSecret": "与 `clientId` 配对的 OAuth 客户端密钥。仅用于本地开发。",
+   "mcp.enterpriseManagedAuth.idp.issuer": "SSO 授权服务器的 OAuth/OIDC 颁发方 URL。必须是 `https://` URL。",
+   "mcp.enterpriseManagedAuth.idp.policy": "用于企业管理的 Model Context Protocol (MCP) 服务器身份验证的 OAuth/OIDC IdP 配置。",
+   "mcp.gallery.serviceUrl": "配置要连接的 MCP 市场服务 URL",
+   "mcp.list": "列出服务器",
+   "mcp.workspaceRootConfig.enabled": "手动添加 MCP 服务器时，提供工作区根目录的 `.mcp.json` 文件。当 `.vscode/mcp.json` 存在时，选择要添加到哪个文件。市场安装仍继续使用 `.vscode/mcp.json`。现有的 `.mcp.json` 文件可不受此设置影响地打开和读取。"
   },
   "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider": {
    "agentHost.debug.sessionError": "错误",
@@ -1569,6 +2279,7 @@
    "chatDebug.copyToClipboard": "复制"
   },
   "vs/workbench/contrib/chat/browser/chatDebug/chatDebugHookContentRenderer": {
+   "chatDebug.hook.command": "命令",
    "chatDebug.hook.error": "错误",
    "chatDebug.hook.result.error": "错误",
    "chatDebug.hook.result.success": "成功"
@@ -1584,6 +2295,7 @@
   },
   "vs/workbench/contrib/chat/browser/chatDebug/chatDebugToolCallContentRenderer": {
    "chatDebug.section.copy": "复制",
+   "chatDebug.toolCall.arguments": "参数",
    "chatDebug.toolCall.error": "错误",
    "chatDebug.toolCall.success": "成功"
   },
@@ -1615,12 +2327,16 @@
    "chatNotebookEdit1": "聊天编辑：“{0}”"
   },
   "vs/workbench/contrib/chat/browser/chatManagement/chatModelsWidget": {
+   "capability.agent": "智能体模式",
    "collapse": "折叠",
    "expand": "展开",
    "filter": "筛选",
    "modelName": "名称",
+   "models.agentMode": "智能体模式",
+   "models.contextSize": "上下文大小",
    "models.deleteAction": "删除",
-   "Search.FullTextSearchPlaceholder": "输入以搜索…"
+   "Search.FullTextSearchPlaceholder": "输入以搜索…",
+   "tokenLimits": "上下文大小"
   },
   "vs/workbench/contrib/chat/browser/chatParticipant.contribution": {
    "chat.viewContainer.label": "聊天",
@@ -1634,6 +2350,22 @@
   },
   "vs/workbench/contrib/chat/browser/chatPetColorsWidget": {
    "chatPet.colors.selected": "已选"
+  },
+  "vs/workbench/contrib/chat/browser/chatProgressConfiguration": {
+   "chat.experimental.persistentProgress": "在响应完成前，将工作状态进度指示器保持在底部，可使用彩色或单色绘制动画，或不显示图标。即使主响应继续进行，指示器也会报告当前或先前请求中正在运行的子智能体和后台命令。所有版本的 VS Code 默认均为绘制。实验可以覆盖默认值；显式设置优先。工具调用遵循 {0}，推理会拆分为可折叠的预览，从而中断工具链。独立工具保留其图标。已完成的响应仍遵循 {1}。这会替换内部工作状态进度；终端活动动画和丰富的子智能体标签保持不变。更改立即生效；减少动态效果时，指示器仍会显示但不播放动画。",
+   "chat.experimental.persistentProgressVerbosity": "控制启用 {0} 时的工具调用详细信息。默认为紧凑模式，当思考或响应文本继续显示，或响应完成时，工具组会就地折叠。展开摘要可检查其工具调用。持久进度关闭时无效果。更改立即生效。",
+   "chat.progressAnimation.draw": "以快速的抛物线丝带轨迹绘出 VS Code 标志并保持，随后解开，再短暂静止。",
+   "chat.progressAnimation.draw.label": "绘制",
+   "chat.progressAnimation.drawMonochrome": "使用绘制动画，并采用与智能体窗口中 VS Code 图标相同的灰度效果。高对比度主题保留其对比色。",
+   "chat.progressAnimation.drawMonochrome.label": "绘制（单色）",
+   "chat.progressAnimation.drawMonochromeNoIcon": "保留与“绘制（单色）”相同的持久进度文本和工具呈现方式，但隐藏 VS Code 图标。",
+   "chat.progressAnimation.drawMonochromeNoIcon.label": "绘制（单色，无图标）",
+   "chat.progressAnimation.off": "保留原来的思考、工具和工作状态进度呈现方式，不显示持久指示器或 VS Code 徽标。",
+   "chat.progressAnimation.off.label": "关闭",
+   "chat.progressVerbosity.compact": "在工具调用运行时进行预览，然后在响应继续推进时将每组折叠为单个可展开的摘要行。",
+   "chat.progressVerbosity.compact.label": "紧凑",
+   "chat.progressVerbosity.verbose": "将工具调用保持在展开的无标题链中，且不设置内部滚动限制。",
+   "chat.progressVerbosity.verbose.label": "详细"
   },
   "vs/workbench/contrib/chat/browser/chatQuotaNotification": {
    "signIn": "登录",
@@ -1744,6 +2476,9 @@
   "vs/workbench/contrib/chat/browser/promptTimeline/promptTimelineCard": {
    "promptTimeline.groupedCount": "{0} 个提示词"
   },
+  "vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxApiService": {
+   "cloudSandbox.reasoningEffort": "推理强度"
+  },
   "vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxModels": {
    "cloudSandbox.retryModels": "重试"
   },
@@ -1772,12 +2507,18 @@
   "vs/workbench/contrib/chat/browser/tools/clientToolSetsContribution": {
    "clientToolSet.automations.description": "自动化"
   },
+  "vs/workbench/contrib/chat/browser/tools/languageModelToolsConfirmationService": {
+   "combinationArguments": "参数"
+  },
   "vs/workbench/contrib/chat/browser/tools/languageModelToolsService": {
    "autoApprove2.button.disable": "禁用",
    "autoApprove2.button.enable": "启用",
    "autopilotRiskSkipped": "Autopilot 跳过了“{0}”，因为该操作被评估为高风险：{1}",
    "defaultToolConfirmation.message": "运行“{0}”工具吗？",
    "hookRequiresConfirmation.title": "使用“{0}”工具吗？"
+  },
+  "vs/workbench/contrib/chat/browser/utilityModelContribution": {
+   "chat.utilityModel.defaultEntry.label": "默认"
   },
   "vs/workbench/contrib/chat/browser/voiceClient/voiceSessionController": {
    "voice.questionnaire.question": "{0}。{1}",
@@ -1834,12 +2575,16 @@
    "chat.subagent.prompt": "提示词",
    "chat.subagent.working.3": "加载中"
   },
+  "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatSubagentOpenChat": {
+   "chat.subagent.defaultContext": "默认"
+  },
   "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatSuggestNextWidget": {
    "chat.suggestNext.startWithAutopilot": "以 Autopilot 开始"
   },
   "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatThinkingContentPart": {
    "chat.thinking.header": "思考中",
    "chat.thinking.header.initial": "思考中",
+   "chat.thinking.label": "{0}：{1}",
    "chat.thinking.started": "思考中",
    "chat.thinking.terminal.2": "运行中",
    "chat.thinking.thinking.1": "思考中",
@@ -1914,18 +2659,35 @@
   "vs/workbench/contrib/chat/browser/widget/input/editor/agentHostInputCompletions": {
    "chatReferenceDescription": "聊天"
   },
+  "vs/workbench/contrib/chat/browser/widget/input/editor/chatInputCompletions": {
+   "tool_source_completion": "{0}：{1}"
+  },
   "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerActionItem": {
    "chat.modelPicker.modelsLabel": "模型"
   },
   "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerCard": {
+   "chat.context.header": "上下文",
+   "chat.effort.header": "思考强度",
    "chat.modelPicker.optionDescription": "{0}，{1}"
   },
   "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerConfiguration": {
-   "chat.modelPicker.configureLabel": "配置"
+   "chat.config.cacheBreakHint": "在会话中途更改这些选项会重置提示词缓存，并可能增加成本。",
+   "chat.effort.header": "思考强度",
+   "chat.modelPicker.autoOptionsAriaLabel": "{0} 选项，{1}",
+   "chat.modelPicker.configureLabel": "配置",
+   "chat.modelPicker.detailsAriaLabel": "{0} 详细信息，{1}",
+   "chat.modelPicker.effortAriaLabel": "思考强度：{0}",
+   "chat.modelPicker.navigationAriaLabel": "{0}：{1}",
+   "chat.modelPicker.tokensAriaLabel": "上下文大小：{0}",
+   "chat.tokens.header": "上下文大小",
+   "models.configDefault": "默认"
   },
   "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerDetails": {
    "chat.modelPicker.learnMore": "了解更多",
    "models.cost.unknown": "未知"
+  },
+  "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerHover": {
+   "models.defaultContext": "默认"
   },
   "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerItems": {
    "chat.modelPicker.selectedModel": "已选"
@@ -1933,6 +2695,13 @@
   "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerItemSections": {
    "chat.modelPicker.auto": "自动",
    "chat.modelPicker.pinned": "已置顶"
+  },
+  "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerModelConfig": {
+   "chat.context.header": "上下文",
+   "chat.effort.header": "思考强度",
+   "chat.modelPicker.automaticTier": "自动",
+   "chat.modelPicker.configValue": "{0}：{1}",
+   "chat.modelPicker.maxContext": "最大上下文：{0}"
   },
   "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerTabbedWidget": {
    "chat.modelPicker.auto": "自动",
@@ -1943,6 +2712,7 @@
   },
   "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerWidget": {
    "chat.cacheBreak.learnMore": "了解更多",
+   "chat.config.cacheBreakHint": "在会话中途更改这些选项会重置提示词缓存，并可能增加成本。",
    "chat.modelPicker.auto": "自动",
    "chat.modelPicker.modelsLabel": "模型",
    "chat.modelPicker.signIn": "登录"
@@ -1951,9 +2721,17 @@
    "built-in": "内置"
   },
   "vs/workbench/contrib/chat/browser/widget/input/permissionPickerActionItem": {
+   "permissions.assisted": "辅助权限",
+   "permissions.assisted.label": "辅助权限",
+   "permissions.assisted.subtext": "运行工具前评估风险",
+   "permissions.autoApprove": "全部允许",
+   "permissions.autoApprove.label": "全部允许",
+   "permissions.autoApprove.subtext": "运行工具调用时不询问",
    "permissions.autopilot": "Autopilot（预览）",
    "permissions.autopilot.description": "自动审批所有工具调用并持续执行直至任务完成。Autopilot 模式可能增加费用。",
-   "permissions.autopilot.label": "Autopilot（预览）"
+   "permissions.autopilot.label": "Autopilot（预览）",
+   "permissions.autopilot.subtext": "在权限范围内自主工作",
+   "permissions.default.subtext": "审批设置不适用时询问"
   },
   "vs/workbench/contrib/chat/browser/widget/input/sessionTargetPickerActionItem": {
    "chat.sessionTarget.ariaDescription": "{0}。{1}"
@@ -1976,6 +2754,7 @@
   },
   "vs/workbench/contrib/chat/common/chatPermissionWarnings": {
    "permissions.assisted.warning.confirm": "启用",
+   "permissions.autoApprove": "跳过审批",
    "permissions.autoApprove.warning.confirm": "启用",
    "permissions.autopilot.warning.confirm": "启用",
    "permissions.autopilot.warning.detail": "Autopilot 将自动批准所有工具调用，并持续自主运行直至任务完成。这包括终端命令、文件编辑和外部工具调用。智能体将代你做出决策，无需确认。\n\n你随时可以点击停止按钮终止智能体。此设置仅适用于当前会话。\n\n若要将此权限级别设为新会话的默认起始级别，请修改 [{0}](command:workbench.action.openSettings?%5B%22{0}%22%5D) 设置。",
@@ -1994,6 +2773,7 @@
    "toolDeniedMessage": "工具“{0}”已被拒绝"
   },
   "vs/workbench/contrib/chat/common/plugins/agentPluginServiceImpl": {
+   "chatPluginsPath": "路径",
    "extension.plugin.invalid.path": "扩展“{0}”的 chatPlugins 条目“{1}”解析到了扩展目录之外。",
    "extension.plugin.invalid.when": "扩展“{0}”的 chatPlugins 条目“{1}”包含无效的 when 子句：“{2}”。",
    "extension.plugin.missing.path": "扩展“{0}”无法注册没有路径的 chatPlugins 条目。",
@@ -2002,6 +2782,7 @@
   "vs/workbench/contrib/chat/common/promptSyntax/chatPromptFilesContribution": {
    "chatFilesDescription": "描述",
    "chatFilesName": "名称",
+   "chatFilesPath": "路径",
    "extension.invalid.path": "扩展“{0}”的 {1} 条目“{2}”解析到了扩展目录之外。",
    "extension.invalid.when": "扩展“{0}”的 {1} 条目“{2}”包含无效的 when 子句：“{3}”。",
    "extension.missing.path": "扩展“{0}”无法注册没有路径的 {1} 条目。",
@@ -2185,7 +2966,15 @@
    "onboarding.next": "下一步"
   },
   "vs/workbench/contrib/windsurfSettingsPage/browser/windsurfSettingsPage.contribution": {
-   "windsurfSettings": "Devin 设置"
+   "customize.unavailable": "“自定义”页面可在 Devin 智能体窗口中使用，但当前窗口无法显示 Devin 智能体窗口。",
+   "openCustomize": "打开自定义",
+   "openCustomizeDescription": "打开“自定义”页面。",
+   "openFolderInNewWindow": "在新窗口中打开文件夹",
+   "openFoldersInNewWindow": "在新窗口中打开多个文件夹",
+   "openWindsurfSettings": "打开 Devin 用户设置",
+   "openWindsurfSettingsWithId": "使用设置 ID 打开 Devin 设置页",
+   "windsurfSettings": "Devin 设置",
+   "windsurfSettings.unavailable": "“Devin 设置”可在 Devin 智能体窗口中使用，但当前窗口无法显示 Devin 智能体窗口。"
   },
   "vs/workbench/contrib/windsurfWebappHost/electron-browser/webappHostModuleSelection.contribution": {
    "webappHostModuleLoadFailed": "聊天客户端预览版“{0}”加载失败，已被弃用。此窗口正在使用随应用发布的聊天客户端。{1}",

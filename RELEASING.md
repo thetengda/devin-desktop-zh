@@ -24,7 +24,7 @@ npm test
 npm run pack
 ```
 
-以上流程使用仓库已有的中文产物，不要求预先抽取本机 Devin。输出文件名由 name/version 决定，例如 `devin-desktop-zh-0.2.0.vsix`。
+以上流程使用仓库已有的中文产物，不要求预先抽取本机 Devin。输出文件名由 name/version 决定，例如 `devin-desktop-zh-0.4.0.vsix`。
 
 **必须使用包含运行时依赖的 VSIX。** 推荐 `npm run pack`，它会在独立暂存目录检查 acorn、词典、启动器并实际加载运行时。不要使用 `vsce package --no-dependencies`。
 

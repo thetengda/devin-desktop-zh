@@ -85,6 +85,36 @@ const expected = {
   'New &&Session': '新建会话(&&S)',
   'Search &&Sessions': '搜索会话(&&S)',
   'Toggle &&Terminal': '切换终端(&&T)',
+
+  // 设置页：会话配置与 Agent Host
+  'Active Agent Title Generation': '活动智能体标题生成',
+  'Artifact Tools': '工件工具',
+  'HTTP Proxy': 'HTTP 代理',
+  'Show External Agent Sessions': '显示外部智能体会话',
+  'Approvals': '审批',
+  'Assisted permissions': '辅助权限',
+  'Manual permissions': '手动权限',
+  'Allow all': '全部允许',
+  'Agent Mode': '智能体模式',
+  'Interactive': '交互式',
+  'Sandbox': '沙盒',
+  'Sensitive Edit Locations': '敏感编辑位置',
+  'Shell Init Script': 'Shell 初始化脚本',
+
+  // 设置页：聊天与通知
+  'Controls the font family in chat messages.': '控制聊天消息中的字体。',
+  'Controls the font size in pixels in chat messages.': '控制聊天消息中的字体大小（像素）。',
+  'Enables checkpoints in chat. Checkpoints allow you to restore the chat to a previous state.': '启用聊天检查点。检查点可将聊天恢复到之前的状态。',
+  'Never show OS notifications for confirmations.': '从不显示确认请求的操作系统通知。',
+  'Show OS notifications for confirmations when the window is not focused.': '窗口未聚焦时显示确认请求的操作系统通知。',
+  'Use AGENTS.md file': '使用 AGENTS.md 文件',
+  'Use CLAUDE.md file': '使用 CLAUDE.md 文件',
+  'Use Chat Hooks': '使用聊天钩子',
+  'Debug View': '调试视图',
+  'Use Skill Adherence Prompt': '使用技能遵循提示词',
+  'Include Applying Instructions': '包含适用的指令',
+  'Auto Optimize for Override': 'Auto 优化目标覆盖',
+  'Renders content immediately as tokens arrive.': 'token 到达后立即渲染内容。',
 };
 
 for (const [en, zh] of Object.entries(expected)) {
