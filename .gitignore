@@ -25,3 +25,4 @@ translations/webapp-strings*.json
 translations/webapp-jsonblobs-en.json
 translations/ja-keys.json
 translations/app-round*.json
+translations/tmp-review*
