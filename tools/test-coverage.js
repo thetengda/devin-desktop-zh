@@ -126,6 +126,12 @@ const expected = {
   'Machine snapshot': '机器快照',
   'Session efficiency': '会话效率',
   'User Groups': '用户组',
+  // 设置中心第二轮（v0.6.0）
+  "Select a repository": "选择一个仓库",
+  "GitHub organization": "GitHub 组织",
+  "Organization access": "组织访问权限",
+  "Delete trigger policy?": "删除触发策略？",
+  "Failed to save OAuth tokens": "保存 OAuth 令牌失败",
 };
 
 for (const [en, zh] of Object.entries(expected)) {
