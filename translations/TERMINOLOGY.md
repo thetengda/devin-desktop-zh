@@ -33,5 +33,6 @@
 | artifact | 工件 | 会话记录的 PR、issue、提交、文件等成果引用 |
 | agent harness | 智能体执行框架 | 执行智能体的底层框架/后端；不要译成“智能体主机” |
 | Agent Host | 智能体主机 | 本地/远程智能体主机服务；不要与 agent harness 混淆 |
+| playbook / Playbook | Playbook | Devin 功能名，保留不译（同 Cascade/Autopilot） |
 
 新增或修改译文前先查这张表。拿不准的长句保持英文，不要强行翻译。

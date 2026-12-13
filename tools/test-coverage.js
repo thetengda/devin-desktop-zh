@@ -139,6 +139,18 @@ const expected = {
   "Organization access": "组织访问权限",
   "Delete trigger policy?": "删除触发策略？",
   "Failed to save OAuth tokens": "保存 OAuth 令牌失败",
+
+  // 全应用第二轮（v0.8.0）
+  "Devin session": "Devin 会话",
+  "New knowledge": "新建知识",
+  "Trigger event": "触发事件",
+  "Start a scan now": "立即开始扫描",
+  "Don’t show again": "不再显示",
+  "Loading members…": "正在加载成员…",
+  "Stopped {{date}}": "已于 {{date}} 停止",
+  "Create playbook": "创建 Playbook",
+  "Current quarter": "本季度",
+  "Hosted machines": "托管机器",
 };
 
 for (const [en, zh] of Object.entries(expected)) {
