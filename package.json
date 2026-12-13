@@ -2,7 +2,7 @@
   "name": "devin-desktop-zh",
   "displayName": "Devin Desktop 简体中文（保守汉化）",
   "description": "Devin Desktop 界面中文汉化：DOM 显示层 + 合并进官方中文语言包（适配 1.141.2，校验和自动修复、一键还原）",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "publisher": "thetengda",
   "license": "MIT",
   "icon": "icon.png",
