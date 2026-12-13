@@ -1,9 +1,9 @@
 {
-  "name": "devin-zh",
-  "displayName": "Devin 汉化 (AST)",
-  "description": "Devin Desktop 界面中文汉化：i18next 目录注入 + DOM 显示层 + 合并进官方中文语言包（校验和自动修复、一键还原）",
-  "version": "0.1.9",
-  "publisher": "N1n3VASthR33H",
+  "name": "devin-desktop-zh",
+  "displayName": "Devin Desktop 简体中文（保守汉化）",
+  "description": "Devin Desktop 界面中文汉化：DOM 显示层 + 合并进官方中文语言包（适配 1.141.2，校验和自动修复、一键还原）",
+  "version": "0.2.0",
+  "publisher": "thetengda",
   "license": "MIT",
   "icon": "icon.png",
   "engines": {
@@ -21,7 +21,9 @@
     "中文"
   ],
   "main": "./extension.js",
-  "extensionKind": ["ui"],
+  "extensionKind": [
+    "ui"
+  ],
   "activationEvents": [
     "onStartupFinished"
   ],
@@ -51,10 +53,12 @@
         },
         "devinZh.customTranslations": {
           "scope": "application",
-          "additionalProperties": { "type": "string" },
+          "additionalProperties": {
+            "type": "string"
+          },
           "type": "object",
           "default": {},
-          "description": "自定义译文 {\"英文原文\": \"中文\"}，作用于 DOM、i18next 和 Devin NLS；须保留原文占位符。修改后手动应用并完全重启"
+          "description": "自定义译文 {\"英文原文\": \"中文\"}，作用于 DOM 和 Devin NLS；须保留原文占位符。修改后手动应用并完全重启"
         },
         "devinZh.exclude": {
           "scope": "application",
@@ -70,10 +74,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/vvvvvvvvvashhh/devin-zh"
+    "url": "https://github.com/thetengda/devin-desktop-zh"
   },
   "scripts": {
-    "test": "node tools/test-inject.js && node tools/test-langpack.js && node tools/test-workflow.js && node tools/test-runtime.js",
+    "test": "node tools/test-current-targets.js && node tools/check-translation-quality.js && node tools/test-inject.js && node tools/test-langpack.js && node tools/test-workflow.js && node tools/test-runtime.js",
     "patch": "node tools/patch-devin.js",
     "restore": "node tools/patch-devin.js --restore",
     "pack": "node tools/pack-vsix.js",

@@ -45,6 +45,47 @@ add('属性翻译', () => { const i = document.createElement('input'); i.placeho
 add('排除模板优先于更具体的内置译文', () => el('label', 'Type "DELETE" to confirm'), e => [e.textContent, 'Type "DELETE" to confirm']);
 add('确认句中的分支名不因命中普通词典而被跳过', () => el('button', 'Re-index Wiki for "main"? This consumes ACUs (2) and should take 10–30 minutes.'), e => [e.textContent, '为“main”重建 Wiki 索引吗？这会消耗 ACU（2），预计需要 10–30 分钟。']);
 
+add('open shadow root 内的 UI 文本也翻译', () => {
+  const host = document.createElement('div');
+  document.body.appendChild(host);
+  const shadow = host.attachShadow({ mode: 'open' });
+  const button = document.createElement('button');
+  button.textContent = 'Automations';
+  shadow.appendChild(button);
+  host.__testShadowButton = button;
+  return host;
+}, e => [e.__testShadowButton.textContent, '自动化']);
+
+add('shadow root 位于聊天正文时不翻译', () => {
+  const box = el('div', '', 'markdown-body');
+  const host = document.createElement('div');
+  box.appendChild(host);
+  const shadow = host.attachShadow({ mode: 'open' });
+  const button = document.createElement('button');
+  button.textContent = 'Automations';
+  shadow.appendChild(button);
+  host.__testShadowButton = button;
+  return box;
+}, e => [e.firstChild.__testShadowButton.textContent, 'Automations']);
+
+add('shadow host 移入聊天区后恢复原文', () => {
+  const outer = el('div', '');
+  const host = document.createElement('div');
+  outer.appendChild(host);
+  const shadow = host.attachShadow({ mode: 'open' });
+  const button = document.createElement('button');
+  button.textContent = 'Automations';
+  shadow.appendChild(button);
+  host.__testShadowButton = button;
+  setTimeout(() => {
+    const chat = document.createElement('div');
+    chat.className = 'markdown-body';
+    outer.appendChild(chat);
+    chat.appendChild(host);
+  }, 150);
+  return outer;
+}, e => [e.querySelector('.markdown-body').firstChild.__testShadowButton.textContent, 'Automations'], 500);
+
 (async () => {
   const out = [];
   for (const c of T) {
@@ -108,6 +149,7 @@ const port = 9300 + Math.floor(Math.random() * 500);
 const proc = spawn(browser, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
   `--remote-debugging-port=${port}`, `--user-data-dir=${path.join(dir, 'profile')}`, 'about:blank'], { stdio: 'ignore' });
 const cleanup = () => { try { proc.kill(); } catch (e) { } setTimeout(() => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { } }, 500); };
+
 (async () => {
   let ws = null;
   for (let k = 0; k < 60 && !ws; k++) {

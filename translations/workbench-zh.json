@@ -44,7 +44,7 @@
  "Intelligent edit suggestions near your cursor": "在光标附近提供智能编辑建议",
  "Standard inline completions without side hint code box suggestions": "标准行内补全，不显示侧边代码框建议",
  "Disable all code completions": "禁用所有代码补全",
- "Controls how proactively Supercomplete suggests edits near your cursor": "控制超级补全在光标附近主动建议编辑的程度",
+ "Controls how proactively Supercomplete suggests edits near your cursor": "控制 Supercomplete 在光标附近主动建议编辑的程度",
  "Conservative suggestions with higher confidence": "保守建议，置信度更高",
  "Balanced suggestions": "平衡建议",
  "More frequent and ambitious suggestions": "更频繁、更大胆的建议",

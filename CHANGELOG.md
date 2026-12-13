@@ -1,3 +1,15 @@
+# 0.2.0 — 2026-12-13
+
+适配 Devin Desktop 1.141.2，并改为保守的人工维护翻译策略。
+
+- 补丁目标从已不存在的 `vs/workbench/windsurf-chat-client/index.js` 改为 `vs/workbench/workbench.desktop.main.js`。
+- 当前版本不再注入 i18next 目录；保留旧补丁还原能力。
+- DOM 显示层支持 open shadow root。
+- DOM 词典默认只使用人工维护词条，机器翻译缓存不再参与构建。
+- NLS 语言包改为人工维护的核心界面译文，未确认条目回退英文。
+- 统一术语：Autopilot、Cascade、Supercomplete 保留英文；credits 译为“额度”；agent 译为“智能体”。
+- 新增翻译质量门和当前目标回归测试。
+
 # 0.1.9 — 2026-10-23
 
 将图标外部黑色背景改为透明，保留角色内部黑色细节。

@@ -5,7 +5,8 @@
 const fs = require('fs');
 const path = require('path');
 const OUT = path.join(__dirname, '..', 'translations');
-const APP = require('../lib/devin-files').appDir();
+const df = require('../lib/devin-files');
+const APP = df.appDir();
 const meta = JSON.parse(fs.readFileSync(APP + '/out/nls.metadata.json', 'utf8'));
 const nls = require('../lib/nls').extractNls(meta);
 const nNls = Object.values(nls).reduce((sum, entries) => sum + Object.keys(entries).length, 0);
@@ -14,7 +15,7 @@ console.log('nls modules:', Object.keys(nls).length, 'messages:', nNls);
 
 // catalog: scan both bundles for "key":"value" pairs (values are display text)
 const cat = new Map();
-for (const f of ['out/vs/sessions/sessions.desktop.main.js', 'out/vs/workbench/windsurf-chat-client/index.js']) {
+for (const f of df.TARGETS.map(x => 'out/' + x)) {
   const src = require('../lib/patch-state').source(APP + '/' + f).original;
   const re = /"[a-z][a-zA-Z0-9]{2,40}":"((?:[^"\\{}]|\\[^u]|\\u[0-9a-fA-F]{4}){2,400})"/g;
   let m;

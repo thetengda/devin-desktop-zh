@@ -79,7 +79,7 @@ try {
     }
   }
   for (const rel of ['node_modules/acorn/package.json', 'node_modules/acorn/dist/acorn.js', 'node_modules/acorn/LICENSE',
-    'translations/catalogs/zh.translation.json', 'translations/catalogs/zh.review.json', 'translations/catalogs/dom-dict.json',
+    'translations/catalogs/dom-dict.json',
     'translations/main.i18n.json', 'translations/legacy-main.i18n.json', 'tools/launch.js', 'tools/patch-devin.js', 'devin-zh.cmd']) {
     if (!files.includes(rel) || !fs.existsSync(path.join(stage, 'extension', rel))) throw new Error('缺少运行时文件：' + rel);
   }

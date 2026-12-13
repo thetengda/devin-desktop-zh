@@ -83,7 +83,8 @@ try {
     wf.run({ ...opts, manual: false });
     const context = {};
     vm.runInNewContext(fs.readFileSync(df.target(df.TARGETS[0], opts.appDir), 'utf8'), context);
-    assert.strictEqual(vm.runInNewContext('f().resources.zh.translation.manageAccess.accessLevel', context), 'Access level');
+    assert.strictEqual(vm.runInNewContext('f().resources.zh', context), undefined);
+    assert.ok(!fs.readFileSync(df.target(df.TARGETS[0], opts.appDir), 'utf8').includes('/*devin-zh-i18n*/'));
   });
   test('用户数据路径取自当前普通/命名 profile，不回落默认目录', () => {
     const base = path.join(dir, 'isolated');

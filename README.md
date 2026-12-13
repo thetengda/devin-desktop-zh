@@ -1,80 +1,86 @@
-# devin-zh
+# devin-desktop-zh
 
-Devin Desktop 简体中文界面扩展。非官方项目，与 Cognition 无关。
+Devin Desktop 简体中文界面补丁。非官方项目，与 Cognition 无关。
 
-> 这是本地补丁：它会修改 Devin 安装目录里的前端文件和官方中文语言包，原文件备份在旁边的 `.en-backup`，随时可以还原。
+本项目基于 MIT 许可的 [`vvvvvvvvvashhh/devin-zh`](https://github.com/vvvvvvvvvashhh/devin-zh) 修改，保留了备份、原子提交、回滚和语言包合并机制，并适配 Devin Desktop **1.141.2** 当前的前端入口。
+
+> 这是本地补丁：它会修改 Devin 安装目录里的前端文件和官方中文语言包。原文件会备份为旁边的 `.en-backup`，可以随时还原。
+
+## 翻译原则
+
+第一版有意保持保守：
+
+- **少翻但翻准**：优先覆盖侧边栏、按钮、菜单、设置项、状态栏和高频提示。
+- 不确定的长句保持英文，不用机器翻译硬凑。
+- 聊天正文、用户输入、代码、Markdown、终端输出不翻译。
+- 产品名和术语统一，见 [translations/TERMINOLOGY.md](translations/TERMINOLOGY.md)。
+- 未翻译的界面条目会回退为英文，这是预期行为。
 
 ## 安装
 
-1. 先装官方中文语言包 `MS-CEINTL.vscode-language-pack-zh-hans`，把显示语言设成 `zh-cn`。
-2. 命令面板执行 **Extensions: Install from VSIX...**，选 `devin-zh-0.1.9.vsix`。
-3. 补丁打完后，**完全退出 Devin 再重新打开**。只刷新窗口的话，可能会看到"安装已损坏"的提示，因为补丁是在 Devin 运行时改的文件和校验和。
+1. 安装官方中文语言包 `MS-CEINTL.vscode-language-pack-zh-hans`，并把显示语言设为 `zh-cn`。
+2. 安装本扩展的 VSIX：命令面板执行 **Extensions: Install from VSIX...**，选择 `devin-desktop-zh-0.2.0.vsix`。
+3. 补丁打完后，**完全退出 Devin 再重新打开**。只刷新窗口可能仍看到旧缓存或“安装已损坏”提示。
 
-需要对 Devin 安装目录和官方中文语言包有写权限。扩展只改当前这个 Devin 自己的安装、语言包和用户数据目录，不会去找其他编辑器的语言包。
+需要对 Devin 安装目录和官方中文语言包有写权限。扩展只修改当前 Devin 的安装、语言包和用户数据目录，不会去修改其他编辑器。
 
-**从 0.1.4 升级**：可以直接装新版。0.1.4 没记录语言包状态，升级时会用原备份重新算出旧版合并后应有的内容，再逐项比对当前文件。只是缩进、末尾换行或键的顺序不同不影响；内容真有出入就停下，不改文件。备份丢了，或者文件被别的程序改过，也一样停下，不会拿旧版本去覆盖。
+## 工作原理
 
-## 原理
+当前版本启用两层：
 
-三层叠加，任何一层失效都不会让整个界面变回英文：
-
-| 层 | 做什么 |
+| 层 | 作用 |
 |---|---|
-| i18next | 往 Devin 两个前端 bundle 里注入中文目录，没翻的条目显示英文 |
-| DOM 显示层 | 翻译界面上的文字和提示属性；聊天、Markdown、代码、终端和输入框都跳过 |
-| 语言包 | 把 Devin 自己的界面文字合并进官方中文语言包 |
+| DOM 显示层 | 补丁 `out/vs/sessions/sessions.desktop.main.js` 和 `out/vs/workbench/workbench.desktop.main.js`；翻译按钮、菜单、标签、标题和提示属性；支持 open shadow root |
+| 语言包层 | 把人工维护的 Devin 界面译文合并进官方中文语言包；没有人工译文的条目保持英文 |
 
-显示层的边界：
+Devin 1.141.2 已没有旧版 `windsurf-chat-client/index.js` 和可注入的 i18next 初始化结构，因此本版本**不再注入 i18next 目录**。还原流程仍能识别并移除旧版补丁留下的标记。
 
-- 相邻的纯文本可以拼起来整句翻译。一句话被链接、代码、加粗这类元素隔开时，其中一部分可能还是英文。
-- 不会为了整句匹配去清空子元素。
-- 文字被移进聊天、代码这些区域时，本层改过的会还原。
-- Devin 改了容器命名或布局后，可能需要适配。
+显示层边界：
 
-改文件时，目标文件、备份、状态、语言包和校验和都先在临时目录准备好，再一起写进去。中途失败会回滚，并告诉你回滚是否完整。`product.json` 只重算改动过的文件的校验和。不要手动拿旧的 `product.json` 备份覆盖新版 Devin。
+- 相邻纯文本节点可以合并成整句翻译。
+- 不会跨链接、代码、加粗等语义元素合并或清空内容。
+- 聊天、Markdown、代码、终端和输入区域会被跳过；被误改的内容移入这些区域时会恢复原文。
+- Devin 更新导致 bundle 结构变化后，需要重新适配。
+
+修改文件时，目标文件、备份、状态、语言包和校验和会先在临时目录准备好，再一起提交。中途失败会回滚。`product.json` 只重算实际修改过的 bundle 校验和，不要用旧 `product.json` 覆盖新版 Devin。
 
 ## 命令
 
 | 命令 | 作用 |
 |---|---|
-| Devin 汉化: 应用汉化 | 手动打上最新补丁，同时取消暂停 |
-| Devin 汉化: 还原原版 | 核对备份后恢复英文，并暂停扩展和启动器的自动汉化 |
-| Devin 汉化: 打开翻译词典 | 查看当前的显示层词典 |
+| Devin 汉化: 应用汉化 | 手动应用最新补丁，并取消暂停 |
+| Devin 汉化: 还原原版 | 核对备份后恢复英文，并暂停自动汉化 |
+| Devin 汉化: 打开翻译词典 | 查看当前 DOM 显示层词典 |
 
 ## 恢复英文
 
-执行"还原原版"，然后完全退出 Devin 再打开，就会一直保持英文。想重新用汉化，再执行一次"应用汉化"。
+执行 **Devin 汉化: 还原原版**，然后完全退出并重新打开 Devin。
 
-只卸载或禁用本扩展，不会撤销已经写进磁盘的补丁。不想用了，请先还原，再卸载。
-
-提示"备份/状态不匹配"时，不要硬拿来历不明的备份去覆盖。重装对应的 Devin 或官方语言包，再应用补丁。还原失败时，自动汉化保持暂停。
+只卸载或禁用扩展不会撤销已经写入磁盘的补丁。不想继续使用时应先还原，再卸载。提示“备份/状态不匹配”时，不要用来历不明的备份硬覆盖；请重新安装对应版本的 Devin 或官方中文语言包后再操作。
 
 ## 自定义词条
 
 | 设置 | 说明 |
 |---|---|
-| `devinZh.customTranslations` | 自定义词条，`{"英文原文": "中文"}` |
-| `devinZh.exclude` | 保持英文的原文列表，和自定义词条冲突时以它为准 |
-| `devinZh.autoApply` | 设为 `false` 后，扩展和启动器都不会自动打补丁；手动应用不受影响 |
+| `devinZh.customTranslations` | 自定义词条，格式为 `{"英文原文": "中文"}` |
+| `devinZh.exclude` | 保持英文的原文列表；与自定义词条冲突时优先 |
+| `devinZh.autoApply` | 设为 `false` 后，扩展和启动器不自动打补丁；手动应用不受影响 |
 
-- 三层都会用这些规则。原文里的 `{0}`、`{{name}}` 这类占位符要原样保留，两种写法会自动对应。
-- 这些设置针对整个 Devin 安装，不区分工作区。改完后手动应用一次，再完全重启。
-- 规则和暂停状态存在用户数据目录的 `devin-zh.json` 里，启动器也读这一份。
-- 普通用户请用这几个设置改词。直接改扩展里的 JSON，扩展一升级就会被覆盖。
+- 原文中的 `{0}`、`{{name}}` 等占位符必须保留，两种写法会自动对应。
+- 设置针对整个 Devin 安装，不区分工作区。修改后手动应用一次，再完全重启。
+- 规则和暂停状态保存在用户数据目录的 `devin-zh.json`。
 
 ## 启动器（可选）
 
-VSIX 里带了 `devin-zh.cmd`、`tools/launch.js` 和命令行补丁工具。启动器需要另装 **Node.js 22+**，只用 VSIX 的话不需要。
+VSIX 带有 `devin-zh.cmd`、`tools/launch.js` 和命令行补丁工具。启动器需要另装 **Node.js 22+**；只使用扩展本体不需要。
 
-在扩展的安装目录（或源码仓库根目录）运行 `devin-zh.cmd`：
+在扩展安装目录或源码仓库根目录运行 `devin-zh.cmd`：
 
-- Devin 没在运行：先打补丁，再启动 Devin。这样不会在运行中改校验和，也就不会出现"安装已损坏"提示。
-- Devin 已在运行：只打开窗口，不打补丁。
-- 判断不了 Devin 是否在运行，或者补丁失败：直接报错，不会假装成功。
+- Devin 未运行：先打补丁，再启动 Devin。
+- Devin 已运行：只打开窗口，不在运行中改文件。
+- 无法判断状态或补丁失败：直接报错，不伪装成功。
 
-扩展升级后安装目录会带上新版本号。如果你给 `devin-zh.cmd` 建了快捷方式，记得更新目标路径。
-
-只装了一份 Devin 时会自动找到它。装了多份或用便携版，就手动指定路径：
+多份安装或便携版可手动指定路径：
 
 ```cmd
 set APP=D:\Apps\Devin\resources\app
@@ -86,12 +92,9 @@ node tools/patch-devin.js --app-dir "%APP%" --user-data-dir "%DATA%" --extension
 node tools/patch-devin.js --restore --app-dir "%APP%" --user-data-dir "%DATA%" --extensions-dir "%EXT%"
 ```
 
-也可以改用环境变量 `DEVIN_APP_DIR`、`DEVIN_USER_DATA_DIR`、`DEVIN_EXTENSIONS_DIR`。
+也可以使用环境变量 `DEVIN_APP_DIR`、`DEVIN_USER_DATA_DIR`、`DEVIN_EXTENSIONS_DIR`。
 
-- 自定义了用户数据目录，就必须同时指定扩展目录，不然会改到默认安装的语言包。
-- 启动器会把这两个目录参数一并传给 Devin。
-
-## 开发
+## 开发与测试
 
 ```cmd
 npm ci
@@ -99,63 +102,65 @@ npm test
 npm run pack
 ```
 
-- 运行时唯一依赖是 acorn 8.19.0。测试和源码工具要用 Node.js 22+。
-- DOM 测试要用本机的 Chrome 或 Edge，可以用 `CHROME_PATH` 指定。
-- 打包用 `npm run pack`：先在独立目录检查必需文件、试加载依赖，再生成 VSIX。Windows 用系统自带的 bsdtar，其他系统需要装支持 ZIP 的 bsdtar。
-- **不要用 `vsce package --no-dependencies`**：acorn 没打进单个 JS 文件，少了它扩展装上后无法激活。
-- 上传源码、打安装包和发布前检查，见 [RELEASING.md](RELEASING.md)。
+- 运行时唯一依赖是 `acorn`。
+- DOM 回归测试使用本机 Chrome 或 Edge，可用 `CHROME_PATH` 指定浏览器。
+- `npm test` 覆盖当前 bundle 目标、术语质量、语言包合并、回滚、校验和、DOM 边界和 open shadow root。
+- 打包使用 `npm run pack`；不要用 `vsce package --no-dependencies`，否则运行时依赖不会进 VSIX。
 
-仓库里带着构建需要的中文产物、人工校正和翻译缓存，克隆后直接 `npm ci` 就能测试和打包。
+### 修改译文
 
-**只改译文**
+优先编辑：
 
-编辑下面任意一处，再运行 `npm run build:dict`：
+- `translations/built-in.json`：高频核心界面词
+- `translations/workbench-zh.json`：设置面板和扩展描述
+- `translations/corrections.json`：人工校正条目
+- `tools/build-dom-dict.js` 中的 `seeds`：未进入 catalog 的界面字面量
+- `translations/TERMINOLOGY.md`：术语约定
 
-- `translations/corrections.json`
-- `translations/workbench-zh.json`
-- `tools/build-dom-dict.js` 里的 `seeds`
+然后运行：
 
-这样只更新显示层。要让 i18next 和语言包也跟着改，需要走下面的完整重建。
+```cmd
+npm run build:dict
+npm test
+```
 
-### 完整重建
+机器翻译缓存默认**不参与**构建。只有在本地实验时才设置：
 
-在装有目标版本 Devin 的机器上：
+```cmd
+set DEVIN_ZH_INCLUDE_MACHINE=1
+```
+
+长句只有加入 `translations/reviewed-dom.json` 后才允许进入 DOM 词典。
+
+### 从目标版本完整重建
+
+英文原文属于 Devin 版权内容，不提交到仓库。需要在安装了目标版本 Devin 的机器上重新抽取：
 
 ```cmd
 node tools/extract.js
-node tools/extract-catalog.js
-node tools/extract-workbench.js
-node tools/translate-batch.js 6
-node tools/translate-batch.js 6 todo-workbench.json
-npm run build
+node tools/build-pack.js
 npm test
-npm run pack
 ```
 
-- 抽取工具只读 Devin 的文件，不改它。`extract-catalog.js` 不带参数时会自动找 sessions bundle，也可以手动传文件路径；输出的文件名固定为 `en.translation.json` 和 `en.review.json`。
-- 英文原文版权归 Devin，不进 Git 也不进 VSIX。仓库只留中文产物和翻译缓存，已经翻过的条目不会重复调用接口。
-- 人工校正优先于机翻。`node tools/apply-corrections.js` 会把校正写回缓存。
-- `npm run build` 重建三层，并检查键名、占位符和关键的确认文案。
-- `legacy-main.i18n.json` 只用来核对 0.1.4 升级时的备份，不会用来翻译新界面。
+完整重建仍应遵守“人工译文优先，机器翻译默认不启用”的原则。
 
-机翻优先读环境变量：`ANTHROPIC_AUTH_TOKEN` 或 `ANTHROPIC_API_KEY`、`ANTHROPIC_BASE_URL`、`DEVIN_ZH_MODEL` 或 `ANTHROPIC_MODEL`。没设时读 `~/.claude/settings.json` 的 `env` 段，密钥不会写进仓库。接口返回的 JSON 不完整、缺条目或占位符对不上时，会报错重试；最后还有没翻完的，进程以非零状态退出。
+## 已验证与限制
 
-## 验证范围与限制
+已验证：
 
-在 Windows、Devin Desktop 1.126.0（commit `0b186d6`）上验证过：补丁、升级迁移、语言包合并、校验和、还原，以及浏览器里的 DOM 回归测试；也实际重启检查过主界面、侧边栏和设置浮层。
+- Devin Desktop 1.141.2 使用 `vs/sessions/sessions.desktop.main.js` 与 `vs/workbench/workbench.desktop.main.js` 两个入口。
+- 自动测试覆盖补丁提交/回滚、校验和、语言包合并、备份还原、术语质量和 shadow DOM。
+- 本地从 Devin 1.141.2 抽取 NLS 后，语言包层当前包含 776 条人工维护译文；其余条目保持英文。
 
-还没验证的：完整的模型交互流程、macOS 和 Linux，以及远程 SSH、WSL、容器。扩展运行在本地 UI 宿主，只修改本机的 Desktop 安装。
+限制：
 
-其他限制：
-
-- 远端 `app.devin.ai` 页面翻译不到。
-- Devin 改了 i18next 初始化结构时，扩展会明确提示降级，只应用还能用的层。
-- 多个窗口同时打补丁时有锁保护。程序异常退出留下的锁，要等确认原进程已退出才会自动清理。
-
-各版本修了什么，见 [CHANGELOG.md](CHANGELOG.md)。
+- 远端 `app.devin.ai` 页面不在本地补丁范围内。
+- 尚未覆盖所有设置说明和低频对话框；不确定的长句会有意保留英文。
+- macOS、Linux、远程 SSH/WSL/容器尚未验证。
+- 修改安装文件可能不符合 Devin 的使用条款，使用前请自行确认。
 
 ## 许可
 
-MIT © N1n3VASthR33H，只覆盖本项目的代码和中文译文。
+MIT。上游原始版权见 [LICENSE](LICENSE)。本仓库的修改和译文同样在 MIT 下发布。
 
-词典里的英文原文版权归原权利人，仅作翻译对照。Devin 是 Cognition 的商标。修改安装文件可能不符合其使用条款，使用前请自行确认。
+词典里的英文原文版权归原权利人，仅作翻译对照。Devin 是 Cognition 的商标。

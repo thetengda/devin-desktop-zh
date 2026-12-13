@@ -8,7 +8,7 @@
 
 - `catalogs/zh.translation.json`、`catalogs/zh.review.json`、`catalogs/dom-dict.json`、`main.i18n.json`：已构建的运行时产物。
 - `legacy-main.i18n.json`：旧版补丁的迁移校验资料。
-- `built-in.json`、`api-zh.json`、`workbench-zh.json`、`corrections.json`：构建、补词和人工校正来源。
+- `built-in.json`、`api-zh.json`、`workbench-zh.json`、`corrections.json`、`reviewed-dom.json`：构建、补词、人工校正和 long-entry review 来源；`api-zh.json` 只是可选机器缓存，默认不参与构建。
 
 `node_modules/`、VSIX、日志、`tools/scratch/`、内部交接笔记，以及抽取出的英文原文和待翻译中间文件不提交。Git 会按 `.gitignore` 排除；网页上传时也应跳过本地 `.git/` 元数据，保留三个点开头的 Git/VSIX 配置文件。
 
@@ -24,7 +24,7 @@ npm test
 npm run pack
 ```
 
-以上流程使用仓库已有的中文产物，不要求预先抽取本机 Devin。输出文件名由 name/version 决定，例如 `devin-zh-0.1.8.vsix`。
+以上流程使用仓库已有的中文产物，不要求预先抽取本机 Devin。输出文件名由 name/version 决定，例如 `devin-desktop-zh-0.2.0.vsix`。
 
 **必须使用包含运行时依赖的 VSIX。** 推荐 `npm run pack`，它会在独立暂存目录检查 acorn、词典、启动器并实际加载运行时。不要使用 `vsce package --no-dependencies`。
 
@@ -36,7 +36,7 @@ npm run pack
 npm run build:dict
 ```
 
-完整重建 i18next、DOM 和 NLS 前，需要先从目标版本的本机安装抽取英文源资料：
+完整重建 DOM 和 NLS 前，需要先从目标版本的本机安装抽取英文源资料：
 
 ```sh
 node tools/extract.js
