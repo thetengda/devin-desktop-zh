@@ -5,10 +5,13 @@
   },
   "vs/platform/agentHost/common/agentHostCustomizationConfig": {
    "agentHost.config.customizations.descriptionField": "描述",
-   "agentHost.config.customizations.displayName": "名称"
+   "agentHost.config.customizations.displayName": "名称",
+   "agentHost.config.customizations.itemTitle": "插件",
+   "agentHost.config.customizations.title": "插件"
   },
   "vs/platform/agentHost/common/agentHostSchema": {
    "agentHost.config.mcpServers.env.title": "环境",
+   "agentHost.config.mcpServers.title": "MCP 服务器",
    "agentHost.config.workspaceTrust.enabled": "已启用",
    "agentHost.sessionConfig.mode.plan": "计划",
    "agentHost.sessionConfig.permissions": "权限"
@@ -74,6 +77,27 @@
    "agentHost.sessionConfig.branch": "分支",
    "agentHost.sessionConfig.isolation.folder": "文件夹"
   },
+  "vs/sessions/browser/accountTitleBarState": {
+   "agentsSignInOptional": "登录",
+   "signInLabel": "登录"
+  },
+  "vs/sessions/browser/parts/chatCompositeBar": {
+   "chatTabAriaLabel": "{0}，{1}",
+   "chatTabsAriaLabel": "聊天",
+   "chatTabUnreadAriaLabel": "{0}，未读",
+   "renameChat": "重命名…"
+  },
+  "vs/sessions/browser/parts/chatGroupView": {
+   "chatTabsAriaLabel": "聊天"
+  },
+  "vs/sessions/browser/parts/menubar.contribution": {
+   "mEdit": "编辑(&&E)",
+   "mFile": "文件(&&F)",
+   "mGo": "转到(&&G)",
+   "mHelp": "帮助(&&H)",
+   "mPreferences": "首选项(&&P)",
+   "mView": "查看(&&V)"
+  },
   "vs/sessions/browser/parts/mobile/contributions/mobileChangesView": {
    "changesView.back": "返回",
    "changesView.backLabel": "返回",
@@ -89,6 +113,7 @@
   },
   "vs/sessions/browser/parts/mobile/mobilePickerSheet": {
    "mobilePickerSheet.done": "完成",
+   "mobilePickerSheet.itemAriaLabelWithBadge": "{0}，{1}",
    "mobilePickerSheet.noResults": "无结果"
   },
   "vs/sessions/browser/parts/mobile/mobileSessionFilterChips": {
@@ -108,7 +133,8 @@
    "mobileTopBar.openSessions": "打开的会话"
   },
   "vs/sessions/browser/parts/sessionRemoteConnection": {
-   "sessionRemoteHost.retry": "重试"
+   "sessionRemoteHost.retry": "重试",
+   "sessionRemoteHost.start": "启动 {0}"
   },
   "vs/sessions/browser/parts/sessionView": {
    "newSessionPane": "新建会话"
@@ -161,7 +187,11 @@
    "open": "打开"
   },
   "vs/sessions/contrib/aiCustomizationTreeView/browser/aiCustomizationTreeViewViews": {
-   "instructions": "说明"
+   "fileAriaLabel": "{0}，{1}",
+   "fileAriaLabelDisabled": "{0}，已禁用",
+   "instructions": "说明",
+   "mcpServers": "MCP 服务器",
+   "skills": "技能"
   },
   "vs/sessions/contrib/automations/browser/automationDialog": {
    "automation.advanced": "高级",
@@ -169,6 +199,7 @@
    "automation.customizations.loadingSummary": "加载中…",
    "automation.form.interval": "定时",
    "automation.form.name": "名称",
+   "automation.interval.hourly": "每小时",
    "automation.interval.manual": "手动"
   },
   "vs/sessions/contrib/automations/browser/automationDialogService": {
@@ -177,8 +208,16 @@
    "automation.dialog.save": "保存"
   },
   "vs/sessions/contrib/automations/browser/automationTools": {
+   "automation.tool.configure.created": "已创建自动化任务 {0}",
+   "automation.tool.configure.updated": "已更新自动化任务 {0}",
    "automation.tool.delete.cancel": "取消",
-   "automation.tool.delete.confirm": "删除"
+   "automation.tool.delete.confirm": "删除",
+   "automation.tool.delete.deleted": "已删除自动化任务 {0}",
+   "automation.tool.delete.pastTenseMessage": "已删除自动化任务 {0}",
+   "automation.tool.run.alreadyRunning": "自动化任务 {0} 已在运行",
+   "automation.tool.run.alreadyRunningResult": "自动化任务 {0} 已在运行",
+   "automation.tool.run.pastTenseMessage": "已启动自动化任务 {0}",
+   "automation.tool.run.started": "已启动自动化任务 {0}"
   },
   "vs/sessions/contrib/changes/browser/changes.contribution": {
    "changes": "更改",
@@ -195,12 +234,16 @@
    "changes": "更改",
    "openChangesView": "更改"
   },
+  "vs/sessions/contrib/changes/browser/checksWidget": {
+   "ci.checkAriaLabel": "{0}，{1}"
+  },
   "vs/sessions/contrib/changes/browser/createPullRequestWidget": {
    "createPR.cancel": "取消",
    "createPR.description": "描述",
    "createPR.retry": "重试"
   },
   "vs/sessions/contrib/changes/browser/sessionChangesEditorInput": {
+   "sessionChangesEditor.ariaLabel": "{0}，{1}",
    "sessionChangesEditor.name": "更改"
   },
   "vs/sessions/contrib/changes/browser/sessionChangesService": {
@@ -210,6 +253,7 @@
    "agentsHandoff.retry": "重试"
   },
   "vs/sessions/contrib/chat/browser/branchPicker": {
+   "branchPicker.disabledAriaLabel": "{0}。{1}",
    "branchPicker.select": "分支"
   },
   "vs/sessions/contrib/chat/browser/chat.contribution": {
@@ -271,13 +315,17 @@
   "vs/sessions/contrib/chat/browser/runScriptCustomTaskWidget": {
    "cancelAddAction": "取消",
    "labelFieldLabel": "名称",
+   "userStorageLabel": "用户",
    "workspaceStorageLabel": "工作区"
   },
   "vs/sessions/contrib/chat/browser/sessionArtifacts": {
+   "sessionArtifacts.copyFileRelativePath": "复制相对路径",
    "sessionArtifacts.files": "文件"
   },
   "vs/sessions/contrib/chat/browser/sessionChatInputToolbar": {
-   "sessionArtifacts.files": "文件"
+   "sessionArtifacts.files": "文件",
+   "sessionChatPills.issueDescription": "{0}。{1}",
+   "sessionChatPills.pullRequestDescription": "{0}。{1}"
   },
   "vs/sessions/contrib/chat/browser/sessionChatInputToolbarDebug": {
    "sessions.debug.chatPills.apply": "应用",
@@ -285,10 +333,16 @@
    "sessions.debug.chatPills.clear": "清除",
    "sessions.debug.chatPills.files": "文件"
   },
+  "vs/sessions/contrib/chat/browser/sessionTypePicker": {
+   "sessionTypePicker.itemAriaLabel": "{0}，{1}"
+  },
   "vs/sessions/contrib/chat/browser/sessionWorkspacePicker": {
    "workspacePicker.chat": "聊天",
    "workspacePicker.experimental": "实验性",
-   "workspacePicker.filter": "搜索"
+   "workspacePicker.filter": "搜索",
+   "workspacePicker.noWorkspace": "无工作区",
+   "workspacePicker.remote": "远程",
+   "workspacePicker.remoteAriaLabel": "{0}，{1}"
   },
   "vs/sessions/contrib/editor/browser/addTabActions": {
    "newChangesTab": "更改",
@@ -307,17 +361,26 @@
   "vs/sessions/contrib/files/browser/files.contribution": {
    "files": "文件"
   },
+  "vs/sessions/contrib/onboardingTours/browser/newSessionViewV3Prompt": {
+   "sessions.onboarding.newSessionViewV3.options.fixCi.title": "修复 CI",
+   "sessions.onboarding.newSessionViewV3.options.githubCi.title": "修复 CI"
+  },
   "vs/sessions/contrib/policyBlocked/browser/sessionsPolicyBlocked": {
    "accountGate.learnMore": "了解更多",
+   "accountGate.signIn": "登录",
    "loading.aria": "加载中",
    "managedSettingsRefresh.retry": "重试",
+   "managedSettingsRefresh.signIn": "登录",
    "policyBlocked.learnMore": "了解更多"
   },
   "vs/sessions/contrib/providers/agentHost/browser/agentHostAgentPicker": {
    "agentHostAgentPicker": "智能体"
   },
   "vs/sessions/contrib/providers/agentHost/browser/agentHostSessionConfigPicker": {
-   "agentHostSessionConfig.isolation.branch": "分支"
+   "agentHostSessionConfig.isolation.branch": "分支",
+   "agentHostSessionConfig.itemAriaLabelWithBadge": "{0}，{1}",
+   "agentHostSessionConfig.itemAriaLabelWithDescription": "{0}，{1}",
+   "agentHostSessionConfig.itemAriaLabelWithGroup": "{0}，{1}"
   },
   "vs/sessions/contrib/providers/agentHost/browser/agentHostSessionPermissions": {
    "sessionComparison.permissions.claude.bypass": "跳过权限确认"
@@ -358,6 +421,7 @@
    "connectionDiagnostics.connected": "已连接",
    "connectionDiagnostics.connecting": "连接中",
    "connectionDiagnostics.disconnected": "已断开",
+   "connectionDiagnostics.pending": "进行中…",
    "connectionDiagnostics.refresh": "刷新",
    "connectionDiagnostics.restore": "还原"
   },
@@ -368,6 +432,7 @@
    "diagnostics.none": "无",
    "diagnostics.pending": "待处理",
    "diagnostics.trigger": "触发器",
+   "diagnostics.unknown": "未知",
    "diagnostics.version": "版本",
    "diagnostics.yes": "是"
   },
@@ -387,6 +452,7 @@
    "notConnectedSession": "无法创建会话：未连接到远程智能体主机“{0}”。"
   },
   "vs/sessions/contrib/providers/remoteAgentHost/browser/remoteHostOptions": {
+   "workspacePicker.renameRemote": "重命名…",
    "workspacePicker.statusConnecting": "连接中",
    "workspacePicker.statusOffline": "离线",
    "workspacePicker.statusOnline": "在线"
@@ -400,6 +466,13 @@
   "vs/sessions/contrib/search/browser/searchEditorEmptyState.contribution": {
    "searchEditor.emptyTitle": "搜索"
   },
+  "vs/sessions/contrib/sessionInputBanners/browser/sessionInputBanners": {
+   "inputBanner.ariaLabelWithPosition": "{0}，{1}",
+   "inputBanner.ariaLabelWithReference": "{0}，{1}"
+  },
+  "vs/sessions/contrib/sessionInputBanners/browser/sessionInputBannerWidget": {
+   "sessionInputBanner.moreActionsFor": "“{0}”的更多操作"
+  },
   "vs/sessions/contrib/sessionInputBanners/browser/sessionWorktreeCleanupEditor": {
    "sessionWorktreeCleanup.sessionColumn": "会话"
   },
@@ -408,7 +481,14 @@
   },
   "vs/sessions/contrib/sessions/browser/customizationsToolbar.contribution": {
    "agents": "智能体",
-   "instructions": "说明"
+   "hooks": "钩子",
+   "instructions": "说明",
+   "mcpServers": "MCP 服务器",
+   "plugins": "插件",
+   "skills": "技能"
+  },
+  "vs/sessions/contrib/sessions/browser/sessionHoverContent": {
+   "untitledChat": "未命名聊天"
   },
   "vs/sessions/contrib/sessions/browser/sessions.contribution": {
    "agentSessions.view.label": "会话"
@@ -424,53 +504,265 @@
    "chatCompositeBar.unpinView": "取消置顶",
    "closeActiveChat": "关闭",
    "closeChatGroup": "关闭",
+   "miSessionsBack": "后退(&&B)",
+   "miSessionsForward": "前进(&&F)",
    "newCompact": "新建",
    "newSession": "新建会话",
+   "newSessionButtonAriaLabel": "新建会话（{0}）",
    "newSessionButtonAriaLabelWithoutKeybinding": "新建会话",
+   "newSessionButtonTitle": "新建会话（{0}）",
    "newSessionButtonTitleWithoutKeybinding": "新建会话",
-   "openChatsGroup": "打开"
+   "openChatsGroup": "打开",
+   "renameActiveChat": "重命名…",
+   "renameChat.empty": "标题不能为空",
+   "renameSessionHeader": "重命名…",
+   "untitledChat": "未命名聊天"
   },
   "vs/sessions/contrib/sessions/browser/sessionsTitleBarWidget": {
-   "closeBlockedSessions": "关闭"
+   "agentSessionsSessionWithContextAccessible": "{0}，{1}",
+   "closeBlockedSessions": "关闭",
+   "noWorkspace": "无工作区"
+  },
+  "vs/sessions/contrib/sessions/browser/views/automationCataloguePresentation": {
+   "automationsPartialUnavailable": "部分自动化任务不可用。"
   },
   "vs/sessions/contrib/sessions/browser/views/automationsAccessibility": {
+   "automationsAccessibleView.automationDisabled": "{0}，已禁用",
+   "automationsAccessibleView.builtInTemplates": "内置模板",
    "automationsAccessibleView.completed": "已完成",
+   "automationsAccessibleView.daily": "每天 {0}",
    "automationsAccessibleView.failed": "失败",
+   "automationsAccessibleView.hourly": "每小时",
    "automationsAccessibleView.manual": "手动",
+   "automationsAccessibleView.partialLoadError": "部分自动化任务无法加载。",
    "automationsAccessibleView.pending": "待处理",
+   "automationsAccessibleView.pluginTemplates": "来自插件的模板",
    "automationsAccessibleView.running": "运行中",
-   "automationsAccessibleView.title": "自动化"
+   "automationsAccessibleView.title": "自动化",
+   "automationsAccessibleView.weekly": "{0} {1}"
   },
   "vs/sessions/contrib/sessions/browser/views/automationsView": {
+   "automationActions": "“{0}”的操作",
+   "automationAlreadyRunningStatus": "自动化任务 {0} 已在运行",
+   "automationBlueprint.invalidField": "属性“{0}”缺失或无效。",
+   "automationBlueprint.invalidFrontmatter": "文件必须以有效的 YAML frontmatter 开头。",
+   "automationBlueprint.invalidId": "蓝图 ID“{0}”无效。",
+   "automationBlueprint.missingPrompt": "自动化任务提示词必须位于 frontmatter 之后。",
+   "automationBlueprint.unknownProperty": "不支持属性“{0}”。",
+   "automationBlueprint.unsupportedSchedule": "当前自动化编辑器无法表示 cron 表达式“{0}”。",
+   "automationBlueprint.unsupportedTimeZone": "不支持时区“{0}”。请使用“local”，让计划遵循导入用户的时区。",
+   "automationBlueprint.unsupportedVersion": "不支持自动化蓝图版本 {0}。",
+   "automationBlueprintFileFilter": "自动化蓝图",
+   "automationBuiltInTemplatesDescription": "选择一个起点，然后在创建前审查并自定义。",
+   "automationBuiltInTemplatesTitle": "内置模板",
+   "automationChangedDuringDisable": "此自动化任务在禁用前已更改。请重试。",
+   "automationChangedDuringEdit": "对话框打开期间此自动化任务已更改。请重新打开以查看最新值。",
+   "automationChangedDuringEnable": "此自动化任务在启用前已更改。请重试。",
+   "automationCopyName": "{0} 副本",
+   "automationCreatedStatus": "已创建自动化任务 {0}",
+   "automationCreateFailed": "创建自动化任务失败。",
+   "automationDeletedDuringDisable": "此自动化任务在禁用前已被删除。",
+   "automationDeletedDuringEdit": "对话框打开期间此自动化任务已被删除。",
+   "automationDeletedDuringEnable": "此自动化任务在启用前已被删除。",
+   "automationDeletedStatus": "已删除自动化任务 {0}",
+   "automationDeleteFailed": "删除自动化任务失败。",
+   "automationDisabledStatus": "已禁用自动化任务 {0}",
+   "automationDisableFailed": "禁用自动化任务失败。",
+   "automationDropDescription": "你可以在创建前审查此自动化任务。",
+   "automationDropFailed": "无法导入自动化任务。",
+   "automationDropMultiple": "每次只能拖入一个自动化蓝图文件。",
+   "automationDropTitle": "拖放到此处以导入自动化任务",
+   "automationDropUnsupported": "只能导入 .automation.md 文件。",
+   "automationDuplicatedStatus": "已创建自动化任务副本 {0}",
+   "automationDuplicateFailed": "创建自动化任务副本失败。",
+   "automationEnabledStatus": "已启用自动化任务 {0}",
+   "automationEnableFailed": "启用自动化任务失败。",
+   "automationExportedStatus": "已导出自动化任务 {0}",
+   "automationExportFailed": "导出自动化任务失败。",
+   "automationExportInvalidFileName": "文件名必须恰好以一个 .automation.md 后缀结尾。",
+   "automationExportInvalidFileNameTitle": "无法导出自动化任务。",
+   "automationImportedStatus": "已导入自动化任务 {0}",
+   "automationImportReadFailed": "导入自动化任务失败。",
+   "automationIndexedCopyName": "{0} 副本 {1}",
+   "automationMarkAllReadFailed": "将自动化运行标记为已读失败。",
+   "automationNotStartedStatus": "自动化任务 {0} 未启动",
+   "automationPluginTemplateBadge": "插件",
+   "automationPluginTemplatesDescription": "已启用插件提供的模板默认处于禁用状态。",
+   "automationPluginTemplatesManyNewAriaLabel": "来自插件的模板，{0} 个新模板",
+   "automationPluginTemplatesOneNewAriaLabel": "来自插件的模板，1 个新模板",
+   "automationPluginTemplatesTitle": "来自插件的模板",
+   "automationRunActionFailed": "运行自动化任务失败。",
+   "automationRunOpenFailed": "打开自动化运行失败。",
+   "automationRunSessionStopFailed": "停止自动化运行会话失败。",
+   "automationRunSessionStoppedStatus": "已停止 {0} 的会话",
+   "automationRunWorking": "进行中…",
+   "automationRunWorkingAriaLabel": "{0}，进行中…",
+   "automationsDescription": "按你选择的周期自动运行智能体会话。",
+   "automationsDisabledBeforeDelete": "自动化功能在删除此自动化任务前已被禁用。",
+   "automationsDisabledBeforeDisable": "自动化功能在更新此自动化任务前已被禁用。",
+   "automationsDisabledBeforeDuplicate": "自动化功能在保存副本前已被禁用。",
+   "automationsDisabledBeforeEnable": "自动化功能在启用此自动化任务前已被禁用。",
+   "automationsDisabledBeforeImport": "自动化功能在保存导入的自动化任务前已被禁用。",
+   "automationsDisabledBeforeSave": "自动化功能在保存更改前已被禁用。",
+   "automationsDisabledDetail": "启用“{0}”后才能进行更改。",
+   "automationsDisabledTitle": "自动化功能已禁用。",
+   "automationsLoadError": "无法加载自动化任务",
+   "automationsLoadErrorDescription": "无法读取完整的自动化任务目录。",
+   "automationsPartialLoadError": "部分自动化任务无法加载。",
+   "automationsPartialLoading": "正在加载更多自动化任务…",
+   "automationsPartialUnavailable": "部分自动化任务不可用。",
+   "automationStartedStatus": "已启动自动化任务 {0}",
    "automationsTitle": "自动化",
+   "automationsUnavailable": "部分自动化任务不可用",
+   "automationsUnavailableDescription": "一个或多个提供方已断开连接、被禁用，或不支持自动化任务。",
+   "automationTemplateBadge": "模板",
+   "automationTemplateSource": "来自 {0}",
+   "automationUpdatedStatus": "已更新自动化任务 {0}",
+   "automationUpdateFailed": "更新自动化任务失败。",
+   "automationViewClosedBeforeSave": "自动化任务保存前，自动化视图已关闭。",
+   "confirmDeleteAutomation": "删除自动化任务“{0}”吗？",
+   "confirmDeleteDetail": "此操作将永久删除该自动化任务及其运行历史。",
+   "createAutomation": "创建自动化任务",
    "delete": "删除",
    "deleteAutomationContextMenu": "删除",
    "disableAutomationContextMenu": "禁用",
    "disabled": "已禁用",
+   "duplicateAutomation": "创建副本",
+   "editAutomationNamed": "编辑自动化任务 {0}",
    "enableAutomationContextMenu": "启用",
    "exportAutomation": "导出",
    "exportAutomationDialogSave": "导出",
+   "exportAutomationDialogTitle": "导出自动化任务",
    "historyHeader": "历史",
+   "importAutomation": "导入自动化任务",
    "importAutomationDialogOpen": "导入",
+   "importAutomationDialogTitle": "导入自动化任务",
+   "lastWeek": "上周",
+   "loadingAutomations": "正在加载自动化任务…",
+   "loadingAutomationsDescription": "现有自动化任务加载期间，你可以创建新的自动化任务。",
+   "markAllRead": "全部标记为已读",
+   "markAutomationRunSessionReadAction": "标记为已读",
+   "markAutomationRunSessionUnreadAction": "标记为未读",
+   "moreActions": "更多操作…",
+   "moreActionsForAutomation": "“{0}”的更多操作",
+   "newAutomation": "新建自动化任务",
+   "noAutomationsDesc": "描述你想要自动化的内容，然后选择运行时间。",
+   "noAutomationsYet": "暂无自动化任务",
+   "renameAutomationRunSessionAction": "重命名…",
    "running": "运行中",
+   "runNow": "立即运行",
+   "scheduleDailyAt": "每天 {0}",
+   "scheduleHourly": "每小时",
    "scheduleManual": "手动",
+   "scheduleWeeklyAt": "{0} {1}",
    "stopAutomationRunSessionAction": "停止",
    "today": "今天",
+   "unknownAutomation": "未知",
+   "useAutomationTemplate": "使用模板：{0}，{1}",
+   "usePluginAutomationTemplate": "使用模板：{0}，{1}，来自 {2}",
    "yesterday": "昨天"
   },
   "vs/sessions/contrib/sessions/browser/views/sessionsList": {
+   "addToGroupAction": "添加到分组",
    "allowAction": "允许",
+   "allowActionAria": "仅允许一次：{0}",
+   "allowActionOnce": "仅允许一次",
    "automations": "自动化",
+   "automationsActiveAria": "{0}，运行进行中",
+   "automationsNeedsInputAria": "{0}，运行需要输入",
    "automationsNewBadge": "新建",
+   "automationsNewFeatureAria": "{0}，新功能",
+   "automationsUnreadRunAria": "{0}，未读运行",
+   "chatsSection": "聊天",
+   "ci.blockedRow": "{0} 项检查失败，{1} 项待处理",
+   "ci.fixCI": "修复 CI",
+   "ci.fixCITooltip": "修复失败的 CI 检查",
    "comparisonAttemptFailed": "失败",
+   "comparisonAttemptNeedsInput": "需要输入",
    "comparisonAttemptPending": "待处理",
+   "comparisonGroup.attempts": "对比 · {0} 次尝试",
+   "comparisonGroup.attemptsFinished": "对比 · {0} 次尝试已完成",
+   "comparisonGroup.attemptsNeedInput": "对比 · {0} 次尝试需要输入",
+   "comparisonGroup.attemptsWorking": "对比 · {0} 次尝试进行中",
+   "comparisonGroup.judgeNeedsInput": "对比 · 评判需要输入",
+   "comparisonGroup.oneAttemptNeedsInput": "对比 · 1 次尝试需要输入",
+   "comparisonGroup.oneAttemptWorking": "对比 · 1 次尝试进行中",
+   "comparisonGroup.reviewFailed": "对比 · 审查失败",
+   "comparisonGroup.reviewIncomplete": "对比 · 审查未完成",
+   "comparisonGroup.reviewing": "对比 · 正在审查尝试",
+   "comparisonGroup.reviewReady": "对比 · 审查已就绪",
+   "comparisonGroup.startingAttempts": "对比 · 正在启动 {0} 次尝试",
+   "comparisonGroup.startingAttemptsProgress": "对比 · 正在启动尝试 · {1} 个中 {0} 个已就绪",
+   "comparisonGroupAria": "{0}，{1}",
+   "createGroupAction": "创建分组",
+   "customizationCountAria": "1 个自定义项",
    "customizations": "自定义",
+   "customizationsAria": "{0}，{1}",
+   "customizationsCountAria": "{0} 个自定义项",
+   "customizationsMigrationAvailableAria": "{0}，{1}，有可用的自定义迁移",
+   "deleteGroupAction": "删除分组",
+   "externalSessionsSection": "外部",
+   "inlineRename.empty": "标题不能为空",
+   "markAllInSectionRead": "全部标记为已读",
+   "moveToGroupAction": "移动到分组",
+   "newGroupName": "新建分组",
    "newSession": "新建会话",
+   "newSessionAria": "新建会话（{0}）",
    "newSessionAriaWithoutKeybinding": "新建会话",
+   "newSessionForWorkspaceMoreActions": "更多操作",
+   "noChats": "暂无聊天",
+   "noSessionInGroup": "暂无会话",
+   "noSessionInGroupHover": "从会话的上下文菜单中选择“添加到分组”，或将其拖到此分组中。",
+   "older": "更早",
+   "pendingVoiceResponse": "语音回复已就绪",
    "pinned": "已置顶",
+   "quickChatBadge": "无工作区",
    "recent": "最近",
+   "removeFromGroupAction": "从分组中移除",
+   "renameChat.inputAriaLabel": "重命名聊天。按 Enter 确认，或按 Escape 取消。",
+   "renameGroupAction": "重命名…",
+   "renameSession.inputAriaLabel": "重命名会话。按 Enter 确认，或按 Escape 取消。",
+   "retryComparisonJudge": "重试评判",
+   "secondsDuration": "现在",
+   "sessionChatItemArchivedAria": "{0}，已归档",
+   "sessionChatItemAria": "{0}，聊天，更新于 {1}，{2}",
+   "sessionChatItemChangesAria": "{0}，新增 {1} 行，删除 {2} 行",
+   "sessionChatItemFolderAria": "{0}，文件夹 {1} 中的聊天，更新于 {2}，{3}",
+   "sessionChatItemFolderWithoutTimeAria": "{0}，文件夹 {1} 中的聊天，{2}",
+   "sessionChatItemStatusMessageAria": "{0}，{1}",
+   "sessionChatItemUnreadAria": "{0}，未读",
+   "sessionChatItemWithoutTimeAria": "{0}，聊天，{1}",
+   "sessionGroupName": "分组名称",
+   "sessionItemAria": "{0}，更新于 {1}",
+   "sessionItemInputNeededMessageAria": "{0}，{1}",
+   "sessionItemQuickChatAria": "{0}，聊天，更新于 {1}",
+   "sessionItemQuickChatWithoutTimeAria": "{0}，聊天",
+   "sessionItemStatusAria": "{0}，{1}",
+   "sessionItemUnreadAria": "{0}，未读",
+   "sessionItemWorkspaceAria": "{0}，位于 {1}",
+   "sessionItemWorktreePendingAria": "{0}，正在创建工作树，更新于 {1}",
+   "sessionItemWorktreePendingWithoutTimeAria": "{0}，正在创建工作树",
+   "sessionPlaceholderAria": "{0}。{1}",
+   "sessions.dragLabel": "{0} 个会话",
+   "sessionSectionAria": "{0}，{1}",
+   "sessionSectionFailingCIAria": "{0}，{1}，会话存在失败的 CI 检查",
+   "sessionSectionNeedsInputAria": "{0}，{1}，会话需要输入",
+   "sessionSectionUnreadAria": "{0}，{1}，包含未读会话",
    "sessionsList": "会话",
-   "showLessCompact": "收起"
+   "sessionsList.archiveOnboardingUnavailable": "无法在会话列表中显示该会话。请重试。",
+   "sessionsNavigation": "会话导航",
+   "showLessAria": "显示更少会话",
+   "showLessCompact": "收起",
+   "showLessWorkspacesAria": "显示更少工作区",
+   "showLessWorkspacesCompact": "显示更少工作区",
+   "showMoreAria": "显示另外 {0} 个会话",
+   "showMoreCompact": "+{0} 个",
+   "showMoreWorkspaceAria": "显示另外 {0} 个工作区",
+   "showMoreWorkspaceCompact": "+{0} 个工作区",
+   "showMoreWorkspacesAria": "显示另外 {0} 个工作区",
+   "showMoreWorkspacesCompact": "+{0} 个工作区",
+   "unknown": "未知",
+   "untitledChat": "未命名聊天"
   },
   "vs/sessions/contrib/sessions/browser/views/sessionsListFilters": {
    "environment.cloud": "云端",
@@ -487,16 +779,23 @@
   },
   "vs/sessions/contrib/sessions/browser/views/sessionsViewActions": {
    "all": "全部",
+   "deleteEmptyGroup": "删除分组",
    "deleteSession.delete": "删除",
    "importSession": "导入",
+   "markAllAutomationRunsRead": "全部标记为已读",
+   "markAllRead": "全部标记为已读",
    "markGroupSessionDone.confirmSingle": "确定要将来自“{0}”的 1 个会话标记为已完成吗？",
    "markGroupSessionsDone.confirm": "确定要将来自“{1}”的 {0} 个会话标记为已完成吗？",
+   "markRead": "标记为已读",
    "markSectionSessionDone.confirmSingle": "确定要将来自“{0}”的 1 个会话标记为已完成吗？",
    "markSectionSessionsDone.confirm": "确定要将来自“{1}”的 {0} 个会话标记为已完成吗？",
+   "markUnread": "标记为未读",
    "newSessionForWorkspace": "新建会话",
    "newSessionInGroup": "新建会话",
    "pinSession": "置顶",
    "recent": "最近",
+   "renameSession": "重命名…",
+   "renameSession.empty": "标题不能为空",
    "showSessions": "显示",
    "unpinSession": "取消置顶",
    "workspace": "工作区"
@@ -507,7 +806,10 @@
   "vs/sessions/services/sessions/common/session": {
    "agentSessions.newSession": "新建会话",
    "failed": "失败",
-   "sessionWorkspaceGroup.local": "本地"
+   "needsInput": "需要输入",
+   "sessionWorkspaceGroup.local": "本地",
+   "sessionWorkspaceGroup.remote": "远程",
+   "working": "进行中…"
   },
   "vs/workbench/contrib/agentsVoice/browser/agentsVoiceWidget": {
    "agentsVoice.sessions": "会话"
@@ -532,6 +834,7 @@
    "voiceTranscripts.refresh": "刷新"
   },
   "vs/workbench/contrib/agentsVoice/browser/transcriptsView/voiceTranscriptsView": {
+   "voiceTranscripts.older": "更早",
    "voiceTranscripts.today": "今天",
    "voiceTranscripts.yesterday": "昨天"
   },
@@ -562,6 +865,9 @@
    "agent.newSession.confirm": "是",
    "chat.category": "聊天"
   },
+  "vs/workbench/contrib/chat/browser/actions/chatAgentRecommendationActions": {
+   "chat.installRecommendation": "新建 {0}"
+  },
   "vs/workbench/contrib/chat/browser/actions/chatCodeblockActions": {
    "interactive.copyCodeBlock.label": "复制"
   },
@@ -588,7 +894,9 @@
    "chat.redoEdit.label2": "重做"
   },
   "vs/workbench/contrib/chat/browser/actions/chatPluginActions": {
+   "installPluginFromSource": "从源安装插件",
    "localMarketplace": "本地",
+   "plugins": "插件",
    "selectMarketplaceAction": "选择对“{0}”执行的操作"
   },
   "vs/workbench/contrib/chat/browser/actions/chatQueueActions": {
@@ -605,28 +913,43 @@
    "chat.tools.description.readOnlyAgent": "所选工具由自定义智能体“{0}”配置。对工具的更改仅用于本次会话，不会修改自定义智能体“{0}”。"
   },
   "vs/workbench/contrib/chat/browser/actions/chatToolPicker": {
+   "defaultBucketLabel": "内置",
    "deleteToolSet.confirm.message": "删除工具集“{0}”吗？",
    "deleteToolSet.confirm.primary": "删除",
-   "deleteToolSet.error": "删除工具集“{0}”失败：{1}"
+   "deleteToolSet.error": "删除工具集“{0}”失败：{1}",
+   "mcpShowOutput": "显示输出"
   },
   "vs/workbench/contrib/chat/browser/actions/codeBlockOperations": {
    "activeEditor": "当前编辑器“{0}”",
    "createFile": "新建文件“{0}”"
   },
   "vs/workbench/contrib/chat/browser/actions/configureVoiceInstructionsAction": {
+   "userSpeechInstructions": "用户",
    "workspaceSpeechInstructions": "工作区"
   },
   "vs/workbench/contrib/chat/browser/actions/createPluginAction": {
    "agents": "智能体",
+   "chat.createPlugin": "创建插件",
+   "createPluginTitle": "创建插件",
+   "hooks": "钩子",
    "instructions": "说明",
+   "mcpServers": "MCP 服务器",
    "pluginCreated": "插件“{0}”已创建。",
-   "pluginExists": "此位置已存在名为“{0}”的目录。请选择其他名称或位置。"
+   "pluginExists": "此位置已存在名为“{0}”的目录。请选择其他名称或位置。",
+   "prompts": "提示词",
+   "skills": "技能"
   },
   "vs/workbench/contrib/chat/browser/agentPluginActions": {
    "agentHostPluginDisable": "禁用",
+   "agentHostPluginDisableSession": "禁用（会话）",
+   "agentHostPluginDisableWorkspace": "禁用（工作区）",
    "agentHostPluginEnable": "启用",
+   "agentHostPluginEnableSession": "启用（会话）",
+   "agentHostPluginEnableWorkspace": "启用（工作区）",
    "disable": "禁用",
+   "disableForWorkspace": "禁用（工作区）",
    "enable": "启用",
+   "enableForWorkspace": "启用（工作区）",
    "install": "安装",
    "pluginPolicyBlocked": "组织已禁用插件“{0}”，无法启用。",
    "uninstall": "卸载"
@@ -636,6 +959,9 @@
   },
   "vs/workbench/contrib/chat/browser/agentPluginEditor/agentPluginEditor": {
    "update": "更新"
+  },
+  "vs/workbench/contrib/chat/browser/agentPluginEditor/agentPluginEditorInput": {
+   "agentPluginInputName": "插件：{0}"
   },
   "vs/workbench/contrib/chat/browser/agentPluginRepositoryService": {
    "preparingMarketplace": "正在准备插件市场“{0}”…",
@@ -664,7 +990,8 @@
    "agentHostModePicker.permissions": "权限"
   },
   "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSdkSetupNotification": {
-   "agentHost.sdkSetup.downloadAction": "下载"
+   "agentHost.sdkSetup.downloadAction": "下载",
+   "agentHost.sdkSetup.signInAction": "登录 {0}"
   },
   "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler": {
    "agentHost.elicit.url.cancel": "取消"
@@ -672,14 +999,21 @@
   "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills": {
    "agentHostSessionPills.artifacts.files": "文件",
    "agentHostSessionPills.changes": "更改",
-   "agentHostSessionPills.issue": "议题"
+   "agentHostSessionPills.copyFileRelativePath": "复制相对路径",
+   "agentHostSessionPills.issue": "议题",
+   "agentHostSessionPills.referenceDescription": "{0}。{1}"
+  },
+  "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSignedOutModelsNotification": {
+   "agentHost.signedOutModels.signIn": "登录"
   },
   "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostTerminalContribution": {
    "agentHostTerminal.local": "本地"
   },
   "vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter": {
    "contextAttribution.category.system": "系统",
-   "contextAttribution.label.messages": "消息"
+   "contextAttribution.label.messages": "消息",
+   "contextAttribution.label.plugins": "插件",
+   "contextAttribution.label.skills": "技能"
   },
   "vs/workbench/contrib/chat/browser/agentSessions/agentSessionHoverWidget": {
    "agentSessionCompleted": "已完成",
@@ -695,7 +1029,12 @@
    "archiveSectionSessions.confirm": "确定要归档来自“{1}”的 {0} 个智能体会话吗？",
    "archiveSectionSessions.confirmSingle": "确定要归档来自“{0}”的 1 个智能体会话吗？",
    "deleteSession.delete": "删除",
+   "markAllRead.label": "全部标记为已读",
+   "markRead": "标记为已读",
+   "markSectionRead": "全部标记为已读",
+   "markUnread": "标记为未读",
    "pin": "置顶",
+   "rename": "重命名…",
    "unpin": "取消置顶"
   },
   "vs/workbench/contrib/chat/browser/agentSessions/agentSessionsFilter": {
@@ -715,14 +1054,22 @@
    "agentSessionInProgress": "进行中",
    "agentSessions.archivedSection": "已归档",
    "agentSessions.moreSection": "更多",
+   "agentSessions.olderSection": "更早",
    "agentSessions.pinnedSection": "已置顶",
    "agentSessions.showLess": "收起",
+   "agentSessions.showMoreCompact": "+{0} 个",
    "agentSessions.todaySection": "今天",
    "agentSessions.yesterdaySection": "昨天",
+   "agentSessionShowMoreAriaLabel": "显示另外 {0} 个会话",
    "allowAction": "允许",
-   "chat.session.status.failed": "失败"
+   "allowActionOnce": "仅允许一次",
+   "chat.session.status.failed": "失败",
+   "chat.session.status.inProgress": "进行中…",
+   "pendingVoiceResponse": "语音回复已就绪",
+   "secondsDuration": "现在"
   },
   "vs/workbench/contrib/chat/browser/agentSessions/externalSessionsFilterMenu": {
+   "agentSessions.filter.external": "外部",
    "agentSessions.filter.external.none": "无",
    "agentSessions.filter.external.recent": "最近"
   },
@@ -740,22 +1087,129 @@
    "customizationDiscovery.connectorDisconnected": "已断开",
    "customizationDiscovery.connectorRetry": "重试",
    "customizationDiscovery.disabled": "已禁用",
+   "customizationDiscovery.filterInstalled": "已安装",
+   "customizationDiscovery.filterMcpServers": "MCP 服务器",
+   "customizationDiscovery.filterPlugins": "插件",
+   "customizationDiscovery.filterSkills": "技能",
+   "customizationDiscovery.hook": "钩子",
    "customizationDiscovery.install": "安装",
+   "customizationDiscovery.installed": "已安装",
+   "customizationDiscovery.installing": "正在安装…",
+   "customizationDiscovery.installVerificationError": "{0}。{1}",
    "customizationDiscovery.instructions": "说明",
    "customizationDiscovery.mcpsSection": "MCP 服务器",
+   "customizationDiscovery.plugin": "插件",
+   "customizationDiscovery.pluginsSection": "插件",
+   "customizationDiscovery.prompt": "提示词",
    "customizationDiscovery.retry": "重试",
+   "customizationDiscovery.skill": "技能",
+   "customizationDiscovery.skillsSection": "技能",
    "customizationDiscovery.uninstall": "卸载"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationListWidget": {
    "agent": "智能体",
    "agents": "智能体",
+   "agentsDescription": "配置 AI，使其采用适合特定开发任务的不同角色。每个智能体都有自己的指令、工具和行为。",
+   "browseSkills": "浏览技能",
+   "builtinGroup": "内置",
+   "builtinGroupDescription": "应用随附的内置自定义项。",
+   "builtinSource": "内置",
+   "copyFullPath": "复制完整路径",
+   "copyRelativePath": "复制相对路径",
+   "countAgents": "{0} 个智能体",
+   "countAgentsNone": "没有智能体",
+   "countAgentsNoResults": "未找到智能体",
+   "countAgentsOne": "1 个智能体",
+   "countAgentsOneResult": "找到 1 个智能体",
+   "countAgentsResults": "找到 {0} 个智能体",
+   "countHooks": "{0} 个钩子",
+   "countHooksNone": "没有钩子",
+   "countHooksNoResults": "未找到钩子",
+   "countHooksOne": "1 个钩子",
+   "countHooksOneResult": "找到 1 个钩子",
+   "countHooksResults": "找到 {0} 个钩子",
+   "countInstructions": "{0} 个指令文件",
+   "countInstructionsNone": "没有指令",
+   "countInstructionsNoResults": "未找到指令",
+   "countInstructionsOne": "1 个指令文件",
+   "countInstructionsOneResult": "找到 1 个指令文件",
+   "countInstructionsResults": "找到 {0} 个指令文件",
+   "countPrompts": "{0} 个提示词",
+   "countPromptsNone": "没有提示词",
+   "countPromptsNoResults": "未找到提示词",
+   "countPromptsOne": "1 个提示词",
+   "countPromptsOneResult": "找到 1 个提示词",
+   "countPromptsResults": "找到 {0} 个提示词",
+   "countSkills": "{0} 个技能",
+   "countSkillsNone": "没有技能",
+   "countSkillsNoResults": "未找到技能",
+   "countSkillsOne": "1 个技能",
+   "countSkillsOneResult": "找到 1 个技能",
+   "countSkillsResults": "找到 {0} 个技能",
+   "createFirstAgent": "创建你的第一个自定义智能体以开始使用",
+   "createFirstHook": "创建钩子，在智能体生命周期事件中执行命令",
+   "createFirstInstructions": "添加指令，让 Copilot 了解你的代码库",
+   "createFirstPrompt": "为常见任务创建可重复使用的提示词",
+   "createFirstSkill": "创建你的第一个技能，以扩展智能体能力",
+   "customizationMoreActionsAria": "“{0}”的更多操作",
+   "customizationStatusDegraded": "需要关注",
    "customizationStatusError": "错误",
+   "customizationStatusLoaded": "已加载",
    "customizationStatusLoading": "加载中",
+   "extensionGroup": "扩展",
+   "extensionGroupDescription": "由已安装扩展提供的只读自定义项。",
+   "fromExtension": "扩展：{0}",
+   "fromPlugin": "插件：{0}",
+   "generateCustomizationWithAI": "使用 AI 生成 {0}",
+   "generateWithAI": "使用 AI 生成",
+   "groupAriaLabel": "{0}，{1} 个项目",
+   "hook": "钩子",
+   "hooks": "钩子",
+   "hooksDescription": "在智能体生命周期的特定节点执行的提示词。",
+   "instruction": "指令",
    "instructions": "说明",
+   "instructionsDescription": "定义通用准则和规则，自动影响 AI 生成代码和处理开发任务的方式。",
+   "itemAriaLabel": "{0}。{1}",
+   "itemAriaLabelDisabled": "{0}，已禁用",
+   "itemAriaLabelNoSourceContent": "{0}，源内容不可用",
+   "learnMoreAgents": "详细了解自定义智能体",
+   "learnMoreHooks": "详细了解钩子",
+   "learnMoreInstructions": "详细了解自定义指令",
+   "learnMorePrompts": "详细了解提示词文件",
+   "learnMoreSkills": "详细了解智能体技能",
+   "listAriaLabel": "智能体自定义",
+   "localSkillsGroupDescription": "技能存储在你的本地计算机上，并同步到活动远程智能体环境 {0}。",
+   "moreCreateActions": "“{0}”的更多创建操作",
+   "newCustomization": "新建 {0}",
+   "newCustomizationFile": "新建 {0}",
+   "newHook": "新建钩子",
+   "newUserCustomization": "新建 {0}（用户）",
+   "newWorkspaceCustomization": "新建 {0}（工作区）",
+   "noAgents": "暂无智能体",
+   "noHooks": "暂无钩子",
+   "noInstructions": "暂无指令",
    "noMatchingItems": "没有与“{0}”匹配的项目",
+   "noPrompts": "暂无提示词",
+   "noSkills": "暂无技能",
+   "pluginGroup": "插件",
+   "pluginGroupDescription": "由已安装插件提供的只读自定义项。",
+   "prompt": "提示词",
+   "prompts": "提示词",
+   "promptsDescription": "可重复使用的提示词，适用于生成代码、执行审查或搭建组件等常见开发任务。",
    "remoteClientGroupShort": "本地",
+   "remoteHostGroupShort": "远程",
+   "remoteSkillsGroupDescription": "来自活动远程智能体环境 {0} 的技能。",
+   "searchPlaceholder": "输入以搜索…",
+   "skill": "技能",
+   "skills": "技能",
+   "skillsDescription": "包含指令、脚本和资源的文件夹；Copilot 会在相关时加载它们，以执行专门任务。",
+   "tryDifferentSearch": "尝试其他搜索词",
+   "user": "用户",
+   "userGroup": "用户",
+   "userGroupDescription": "自定义项集中存储在你的本地计算机上，仅你可用，并可跨所有项目使用。",
    "workspace": "工作区",
-   "workspaceGroup": "工作区"
+   "workspaceGroup": "工作区",
+   "workspaceGroupDescription": "自定义项以文件形式存储在项目文件夹中，并通过版本控制与团队共享。"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationManagement.contribution": {
    "aiCustomizations": "自定义",
@@ -765,36 +1219,70 @@
    "delete": "删除",
    "disable": "禁用",
    "enable": "启用",
-   "open": "打开"
+   "open": "打开",
+   "showPlugin": "显示插件",
+   "uninstallPlugin": "卸载插件",
+   "uninstallPluginBtn": "卸载插件"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationManagementEditor": {
    "agents": "智能体",
    "cancelSaveTarget": "取消",
    "customizationDetailPreviewTitle": "预览",
+   "customizationMigrationAgentsDestination": "{0} 个智能体",
+   "customizationMigrationInstructionsDestination": "{0} 条指令",
+   "customizationMigrationSkillsDestination": "{0} 个技能",
+   "customizationMigrationUserScope": "用户",
    "customizationMigrationWorkspaceScope": "工作区",
    "delete": "删除",
    "deleteCustomization": "删除",
    "editorEditRawButtonLabel": "编辑",
    "editorPreviewButtonLabel": "预览",
+   "hooks": "钩子",
    "instructions": "说明",
    "localHarnessLabel": "本地",
+   "mcpServers": "MCP 服务器",
+   "migrationAccessibleUser": "用户",
    "migrationAccessibleWorkspace": "工作区",
+   "migrationChecklistAgentsCount": "{0} 个智能体",
+   "migrationChecklistConfiguredLocationCustomizationsCount": "{0} 个自定义项",
+   "migrationChecklistInstructionsCount": "{0} 条指令",
+   "migrationChecklistMcp": "MCP 服务器",
+   "migrationChecklistOneAgent": "1 个智能体",
+   "migrationChecklistOneConfiguredLocationCustomization": "1 个自定义项",
+   "migrationChecklistOneInstruction": "1 条指令",
+   "migrationChecklistOnePrompt": "1 个提示词",
+   "migrationChecklistPromptsCount": "{0} 个提示词",
    "migrationChecklistWorkspace": "工作区",
+   "migrationUserScope": "用户",
    "migrationWorkspaceScope": "工作区",
    "models": "模型",
+   "plugins": "插件",
    "previewFieldHelpAriaLabel": "显示“{0}”的帮助",
    "previewInstructionsTitle": "说明",
+   "prompts": "提示词",
+   "sectionAriaLabelWithCount": "{0}，{1} 个项目",
+   "skills": "技能",
+   "userSaveTarget": "用户",
    "workspaceSaveTarget": "工作区"
+  },
+  "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationManagementEditorInput": {
+   "aiCustomizationManagementEditorName": "智能体自定义"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationWelcomePagePromptLaunchers": {
    "agents": "智能体",
-   "instructions": "说明"
+   "hooks": "钩子",
+   "instructions": "说明",
+   "mcpServers": "MCP 服务器",
+   "plugins": "插件",
+   "skills": "技能",
+   "welcomeHeading": "智能体自定义"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/connectorPresentation": {
    "connectors.action.refresh": "刷新",
    "connectors.action.review": "审查",
    "connectors.action.signIn": "登录",
-   "connectors.status.connected": "已连接"
+   "connectors.status.connected": "已连接",
+   "connectors.status.error": "需要关注"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/customizationMarketplaceSkillInstaller": {
    "customizationMarketplace.installSkillButton": "安装"
@@ -802,22 +1290,42 @@
   "vs/workbench/contrib/chat/browser/aiCustomization/customizationMarketplaceSourceWarnings": {
    "customizationMarketplace.retrySource": "重试"
   },
+  "vs/workbench/contrib/chat/browser/aiCustomization/customizationMarketplaceWorkbenchService": {
+   "customizationMarketplace.signIn": "登录"
+  },
   "vs/workbench/contrib/chat/browser/aiCustomization/customizationMigrationDashboard": {
+   "migrationItemActions": "“{0}”的更多操作",
+   "migrationUserScope": "用户",
    "migrationWorkspaceScope": "工作区",
+   "moreActions": "更多操作",
    "retry": "重试",
    "reviewMigrationItem": "审查"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/embeddedAgentPluginDetail": {
    "copiedPluginPath": "已复制",
    "disablePlugin": "禁用",
+   "disablePluginWorkspace": "禁用（工作区）",
    "enablePlugin": "启用",
+   "enablePluginWorkspace": "启用（工作区）",
    "install": "安装",
+   "installed": "已安装",
+   "installing": "正在安装…",
+   "installPluginAria": "安装 {0}",
    "pluginDetailAgents": "智能体",
    "pluginDetailAutomations": "自动化",
+   "pluginDetailHookCommands": "{0} 个命令",
+   "pluginDetailHooks": "钩子",
    "pluginDetailInstructions": "说明",
-   "pluginDetailVersion": "版本"
+   "pluginDetailMcpServers": "MCP 服务器",
+   "pluginDetailSkills": "技能",
+   "pluginDetailVersion": "版本",
+   "pluginInclusionChanged": "{0}。{1}。",
+   "pluginInstallFailed": "无法安装插件：{0}",
+   "pluginNoDescription": "未提供描述。"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/embeddedConnectorDetail": {
+   "connectorDetailActionFailed": "无法更新 {0}：{1}",
+   "connectorMcpServersFact": "MCP 服务器",
    "connectorNo": "否",
    "connectorRepositoryFact": "仓库",
    "connectorStatusFact": "状态",
@@ -826,7 +1334,12 @@
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/embeddedMarketplaceDetail": {
    "marketplaceDetail.install": "安装",
+   "marketplaceDetail.installed": "已安装",
+   "marketplaceDetail.installing": "正在安装…",
+   "marketplaceDetail.noDescription": "未提供描述。",
+   "marketplaceDetail.plugin": "插件",
    "marketplaceDetail.repository": "仓库",
+   "marketplaceDetail.skill": "技能",
    "marketplaceDetail.type": "类型",
    "marketplaceDetail.version": "版本"
   },
@@ -834,34 +1347,201 @@
    "mcpConfigurationSection": "配置"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/galleryItemRenderer": {
-   "galleryItemInstall": "安装"
+   "galleryItemInstall": "安装",
+   "galleryItemInstalled": "已安装",
+   "galleryItemInstalling": "正在安装…"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/mcpListWidget": {
+   "activeSessionMcpServerOptions": "服务器选项",
+   "activeSessionMcpServerStart": "启动服务器",
+   "activeSessionMcpServerStop": "停止服务器",
+   "addServer": "添加服务器",
+   "agentHostMcpServerDisable": "禁用（全局）",
+   "agentHostMcpServerDisableSession": "禁用（会话）",
+   "agentHostMcpServerDisableWorkspace": "禁用（工作区）",
    "agentHostMcpServerEnable": "启用",
+   "agentHostMcpServerEnableSession": "启用（会话）",
+   "agentHostMcpServerEnableWorkspace": "启用（工作区）",
+   "authRequired": "需要身份验证",
+   "availableMcpServersSection": "可用",
+   "availableMcpServersSectionDescription": "从市场浏览并安装 MCP 服务器。",
+   "browseMcps": "浏览 MCP",
+   "builtinMcpServerDisable": "禁用（全局）",
+   "builtinMcpServerDisableForWorkspace": "禁用（工作区）",
    "builtinMcpServerEnable": "启用",
+   "builtinMcpServerEnableForWorkspace": "启用（工作区）",
+   "builtinMcpServersGroup": "内置",
+   "builtinMcpServersGroupDescription": "内置于应用或活动智能体主机中的 MCP 服务器。",
    "confirmUninstallPluginMcp": "此 MCP 服务器由插件“{0}”提供",
+   "confirmUninstallPluginMcpDetail": "无法单独移除插件中的单个 MCP 服务器。要卸载整个插件吗？",
+   "connectorMcpServerAriaLabel": "{0}。连接器：{1}。",
+   "connectors.actionFailed": "无法更新 {0}：{1}",
+   "disableMcpServerAria": "禁用 {0}",
+   "enableMcpServerAria": "启用 {0}",
    "error": "错误",
+   "extensionMcpServersGroup": "扩展",
+   "extensionMcpServersGroupDescription": "由已安装扩展提供的 MCP 服务器。",
+   "fromExtension": "扩展：{0}",
+   "fromPlugin": "插件：{0}",
    "install": "安装",
+   "installing": "正在安装…",
+   "installMcpServerAria": "安装 {0}",
+   "learnMoreMcp": "详细了解 MCP 服务器",
+   "marketplaceMcpServerRowAriaLabel": "{0}。可从 MCP 市场安装。",
+   "mcpAccessDisabledByPolicy": "你的组织已禁用 MCP 服务器访问。请联系组织管理员了解详情。",
+   "mcpAccessDisabledBySettingPrefix": "MCP 服务器已在设置中禁用。",
+   "mcpAccessDisabledSettingLink": "在设置中配置。",
+   "mcpAccessDisabledTitle": "MCP 服务器已禁用",
+   "mcpAuthenticationFailed": "无法登录 {0}：{1}",
+   "mcpDisabledGlobally": "已禁用（全局）",
+   "mcpGroupAriaLabel": "{0}，{1} 个项目",
+   "mcpInstallFailed": "无法安装 MCP 服务器：{0}",
+   "mcpMoreActionsAria": "“{0}”的更多操作",
+   "mcpNoDescription": "未提供描述。",
+   "mcpPartiallySupported": "部分支持",
+   "mcpSearchMarketplaceUnavailable": "市场结果不可用。仅显示已安装的 MCP 服务器。",
+   "mcpServerAriaLabelWithSource": "{0}，配置于 {1}",
+   "mcpServerAriaLabelWithStatus": "{0}，{1}",
+   "mcpServerDisabledStatus": "{0} 已禁用。",
+   "mcpServerEnabledStatus": "{0} 已启用。",
+   "mcpServerErrorWithoutDetails": "服务器报告了错误，但没有更多详细信息。",
+   "mcpServerFromConnector": "连接器：{0}",
+   "mcpServerInstalledStatus": "{0} 已安装。",
+   "mcpServerManagedByPluginAria": "{0} 已被其插件禁用",
+   "mcpServers": "MCP 服务器",
+   "mcpServersDescription": "一种让 AI 使用外部工具和服务的开放标准。MCP 服务器可提供文件操作、数据库、API 等工具。",
+   "mcpServerSigningInStatus": "正在登录 {0}。",
+   "mcpServersListAriaLabel": "MCP 服务器",
+   "mcpSupportUnknown": "支持情况未知",
+   "mcpUnsupported": "不支持",
    "noMatchingServers": "没有与“{0}”匹配的服务器",
+   "noMcpServersInGroup": "此组中没有 MCP 服务器",
+   "openExtensionDetails": "打开 {0} 的扩展详情",
+   "openPluginDetails": "打开 {0} 的插件详情",
+   "output": "显示输出",
+   "pluginMcpServersGroup": "插件",
+   "pluginMcpServersGroupDescription": "由已安装插件提供的 MCP 服务器。",
    "running": "运行中",
+   "searchingMcpMarketplace": "正在搜索 MCP 市场…",
+   "searchMcpPlaceholder": "输入以搜索…",
+   "showMcpServerOutput": "显示 {0} 的输出",
+   "showPlugin": "显示插件",
+   "signIn": "登录",
+   "signingIn": "正在登录…",
+   "signingInToMcpServer": "正在登录 {0}",
+   "signInToMcpServer": "登录 {0}",
    "start": "开始",
+   "starting": "正在启动",
+   "startMcpServer": "启动 {0}",
    "stopped": "已停止",
-   "workspaceMcpServersGroup": "工作区"
+   "tryDifferentSearch": "尝试其他搜索词",
+   "uninstallPlugin": "卸载插件",
+   "uninstallPluginBtn": "卸载插件",
+   "userMcpServersGroup": "用户",
+   "userMcpServersGroupDescription": "为你的个人资料配置并可跨工作区使用的 MCP 服务器。",
+   "workspaceMcpServersGroup": "工作区",
+   "workspaceMcpServersGroupDescription": "由此工作区配置的 MCP 服务器。"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/pluginListWidget": {
+   "availablePluginsSection": "可用",
+   "availablePluginsSectionDescription": "从你的市场浏览并安装插件。",
+   "backToInstalledPlugins": "返回已安装列表",
+   "browseMarketplace": "浏览市场",
+   "browsePlugins": "浏览插件",
+   "checkForAndApplyPluginUpdates": "检查并应用更新",
+   "createPlugin": "创建插件",
    "createPluginNarrow": "创建",
+   "disablePlugin": "禁止同步 {0}",
+   "enablePlugin": "允许同步 {0}",
+   "excludePluginProfileAria": "从个人资料中排除 {0}",
+   "excludePluginWorkspaceAria": "从工作区中排除 {0}",
+   "hookCommandCount": "{0} 个命令",
+   "includePluginProfileAria": "在个人资料中包含 {0}",
+   "includePluginWorkspaceAria": "在工作区中包含 {0}",
    "install": "安装",
+   "installed": "已安装",
+   "installedPluginRowAriaLabel": "{0}。{1}",
+   "installFromSource": "从源安装插件",
+   "installFromSourceShort": "从源安装",
+   "installing": "正在安装…",
+   "installPluginAria": "安装 {0}",
+   "learnMorePlugins": "详细了解智能体插件",
+   "loadingMarketplace": "正在加载市场…",
+   "manyAgentContributions": "{0} 个智能体",
+   "manyCommandContributions": "{0} 个命令",
+   "manyHookContributions": "{0} 个钩子",
+   "manyInstructionContributions": "{0} 条指令",
+   "manyMcpContributions": "{0} 个 MCP 服务器",
+   "manySkillContributions": "{0} 个技能",
+   "marketplaceError": "无法加载市场",
+   "marketplacePluginRowAriaLabel": "{0}。可从 {1} 安装。",
+   "noMatchingPlugins": "没有与“{0}”匹配的插件",
+   "oneAgentContribution": "1 个智能体",
+   "oneCommandContribution": "1 个命令",
+   "oneHookContribution": "1 个钩子",
+   "oneInstructionContribution": "1 条指令",
+   "oneMcpContribution": "1 个 MCP 服务器",
+   "oneSkillContribution": "1 个技能",
+   "pluginGroupAriaLabel": "{0}，{1} 个项目",
+   "pluginInclusionChanged": "{0}。{1}。",
+   "pluginInstalledItemAriaLabelDisabled": "{0}。已禁用",
+   "pluginInstalledItemAriaLabelEnabled": "{0}。已启用",
+   "pluginInstalledItemAriaLabelWithMetadata": "{0}。{1}",
+   "pluginInstallFailed": "无法安装插件：{0}",
+   "pluginItemAriaLabel": "{0}。{1}",
    "pluginLocalSourceBadge": "本地",
+   "pluginLocalSourceTooltip": "已从本地源安装",
+   "pluginManagedByOrganizationAria": "{0} 由你的组织管理",
+   "pluginMarketplaceItemAriaLabel": "{0}。来自 {1}",
+   "pluginMarketplaceItemAriaLabelRecommended": "{0}。推荐用于此工作区",
+   "pluginMoreActionsAria": "“{0}”的更多操作",
+   "pluginNoDescription": "未提供描述。",
+   "pluginPolicyBlockedSwitch": "此插件由你的组织管理。",
+   "pluginRemoteCardAria": "{0}。远程插件",
+   "pluginRemoteItemAriaLabel": "{0}。远程智能体主机",
+   "pluginRemoteItemAriaLabelWithStatus": "{0}。远程智能体主机。状态：{1}",
+   "plugins": "插件",
+   "pluginsDescription": "通过插件扩展你的 AI 智能体；插件可从可重复使用的包中添加命令、技能、智能体、钩子和 MCP 服务器。",
+   "pluginsDisabledByPolicy": "你的组织已禁用聊天中的插件集成。请联系组织管理员了解详情。",
+   "pluginsDisabledBySettingPrefix": "插件已在设置中禁用。",
+   "pluginsDisabledSettingLink": "在设置中配置。",
+   "pluginsDisabledTitle": "插件已禁用",
+   "pluginSearchMarketplaceUnavailable": "市场结果不可用。仅显示已安装的插件。",
+   "pluginsListAriaLabel": "插件",
+   "recommendedBadge": "推荐",
+   "remotePluginConfigurationSource": "已在活动远程智能体主机上配置",
    "remotePluginDegraded": "警告",
    "remotePluginError": "错误",
+   "remotePluginLoaded": "已加载",
    "remotePluginLoading": "加载中",
-   "workspacePluginsGroup": "工作区"
+   "remotePluginMetadata": "远程智能体主机",
+   "remotePluginSource": "远程",
+   "remotePluginsSection": "远程会话",
+   "remotePluginsSectionDescription": "直接在活动远程智能体主机上配置的插件。",
+   "searchMarketplacePlaceholder": "搜索插件市场…",
+   "searchPluginsPlaceholder": "输入以搜索…",
+   "tryAgainLater": "检查连接后重试",
+   "tryDifferentSearch": "尝试其他搜索词",
+   "userPluginsGroup": "用户",
+   "userPluginsGroupDescription": "为你的个人资料安装并可跨工作区使用的插件。",
+   "workspacePluginsGroup": "工作区",
+   "workspacePluginsGroupDescription": "专门为此工作区包含或排除的插件。"
   },
   "vs/workbench/contrib/chat/browser/aiCustomization/toolsListWidget": {
-   "toolsBrowseBack": "返回"
+   "searchPlaceholder": "输入以搜索…",
+   "toolsBrowseBack": "返回",
+   "toolsBrowseError": "无法加载市场",
+   "toolsBrowseLoading": "正在加载市场…",
+   "toolsBrowseMarketplace": "浏览市场",
+   "toolsBrowseTryAgain": "检查连接后重试",
+   "toolsSetMoreActions": "“{0}”的更多操作",
+   "toolsSetToggle": "启用 {0}",
+   "toolsToolToggle": "启用 {0}",
+   "tryDifferentSearch": "尝试其他搜索词"
   },
   "vs/workbench/contrib/chat/browser/attachments/chatAttachmentWidgets": {
-   "instructions": "说明"
+   "instructions": "说明",
+   "prompt": "提示词"
   },
   "vs/workbench/contrib/chat/browser/chat.shared.contribution": {
    "autoApprove3.description": "全局自动批准（又称“YOLO 模式”）会彻底关闭所有工作区中所有工具的人工审批，允许智能体完全自主行动。这极其危险，*任何情况下都不建议启用*；即使在 Codespaces 和 Dev Containers 等容器环境中，也可能有用户密钥被转发进容器并遭到窃取。\n\n此功能会关闭关键安全保护，让攻击者更容易入侵计算机。\n\n注意：此设置仅控制工具审批，不会阻止智能体提问。若要自动回答智能体的问题，请使用 `#chat.autoReply#` 设置。",
@@ -925,7 +1605,8 @@
   },
   "vs/workbench/contrib/chat/browser/chatEditing/chatEditingExplanationWidget": {
    "collapse": "折叠",
-   "expand": "展开"
+   "expand": "展开",
+   "markAllAsRead": "全部标记为已读"
   },
   "vs/workbench/contrib/chat/browser/chatEditing/chatEditingModifiedDocumentEntry": {
    "chatEditing1": "聊天编辑：“{0}”"
@@ -938,7 +1619,8 @@
    "expand": "展开",
    "filter": "筛选",
    "modelName": "名称",
-   "models.deleteAction": "删除"
+   "models.deleteAction": "删除",
+   "Search.FullTextSearchPlaceholder": "输入以搜索…"
   },
   "vs/workbench/contrib/chat/browser/chatParticipant.contribution": {
    "chat.viewContainer.label": "聊天",
@@ -954,6 +1636,7 @@
    "chatPet.colors.selected": "已选"
   },
   "vs/workbench/contrib/chat/browser/chatQuotaNotification": {
+   "signIn": "登录",
    "upgrade": "升级",
    "upgrade2": "升级"
   },
@@ -963,13 +1646,15 @@
   },
   "vs/workbench/contrib/chat/browser/chatSetup/chatSetupContributions": {
    "chat.category": "聊天",
-   "retry": "重试"
+   "retry": "重试",
+   "signInIndicatorTitleBarAction": "登录"
   },
   "vs/workbench/contrib/chat/browser/chatSetup/chatSetupController": {
    "retry": "重试"
   },
   "vs/workbench/contrib/chat/browser/chatSetup/chatSetupProviders": {
-   "retryChat": "重启"
+   "retryChat": "重启",
+   "setupChatSignIn2": "正在登录 {0}"
   },
   "vs/workbench/contrib/chat/browser/chatSlashCommands": {
    "autopilot": "将权限设为 Autopilot 模式",
@@ -983,6 +1668,9 @@
    "modelLabel": "模型",
    "upgrade": "升级"
   },
+  "vs/workbench/contrib/chat/browser/chatStatus/chatStatusEntry": {
+   "signIn": "登录"
+  },
   "vs/workbench/contrib/chat/browser/chatTipCatalog": {
    "tip.defaultPermissions": "配置 [{0}](command:workbench.action.openSettings?%5B%22{1}%22%5D \"打开设置\")，以在“绕过审批”或 Autopilot 模式下启动新会话。",
    "tip.undoChanges": "将鼠标悬停在之前的请求上，选择“还原检查点”，即可撤销聊天对话中该时间点之后的更改。"
@@ -992,7 +1680,9 @@
   },
   "vs/workbench/contrib/chat/browser/enablementActions": {
    "disable": "禁用",
-   "enable": "启用"
+   "disableForWorkspace": "禁用（工作区）",
+   "enable": "启用",
+   "enableForWorkspace": "启用（工作区）"
   },
   "vs/workbench/contrib/chat/browser/feedbackSurvey/chatModelFeedbackSurveyWidget": {
    "chat.feedbackSurvey.submit": "提交"
@@ -1013,6 +1703,7 @@
    "pluginNotFound": "在“{1}”中未找到插件“{0}”。",
    "pluginSourceNotFound": "克隆后未找到插件源“{0}”。",
    "selectPlugin": "选择要从“{0}”安装的插件",
+   "showOutput": "显示输出",
    "strictMarketplaceBlockedInstall": "组织策略已阻止来自“{0}”的插件。",
    "trustMarketplace": "信任来自“{0}”的插件吗？"
   },
@@ -1029,6 +1720,10 @@
    "confirmInstallPlugin": "从“{0}”安装插件吗？",
    "confirmInstallTargetedPlugin": "从“{1}”安装插件“{0}”吗？"
   },
+  "vs/workbench/contrib/chat/browser/promptSyntax/hookActions": {
+   "commands.hooks.title": "钩子",
+   "configure-hooks.short": "钩子"
+  },
   "vs/workbench/contrib/chat/browser/promptSyntax/newPromptFileActions": {
    "enable.capitalized": "启用"
   },
@@ -1036,10 +1731,18 @@
    "commands.prompts.use.select-dialog.delete-prompt.confirm.message": "确定要删除“{0}”吗？",
    "commands.prompts.use.select-dialog.delete-skill.confirm.message": "确定要删除技能“{0}”及其文件夹吗？",
    "delete": "删除",
+   "separator.extensions": "扩展",
+   "separator.plugins": "插件",
    "separator.workspace": "工作区"
   },
   "vs/workbench/contrib/chat/browser/promptSyntax/promptUrlHandler": {
    "noButton": "否"
+  },
+  "vs/workbench/contrib/chat/browser/promptSyntax/skillActions": {
+   "configure-skills.short": "技能"
+  },
+  "vs/workbench/contrib/chat/browser/promptTimeline/promptTimelineCard": {
+   "promptTimeline.groupedCount": "{0} 个提示词"
   },
   "vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxModels": {
    "cloudSandbox.retryModels": "重试"
@@ -1047,12 +1750,20 @@
   "vs/workbench/contrib/chat/browser/sessionBackgroundShellOutputView": {
    "backgroundShells.running": "运行中"
   },
+  "vs/workbench/contrib/chat/browser/sessionBackgroundShellsControl": {
+   "backgroundShells.attachmentWithDuration": "{0}，{1}"
+  },
   "vs/workbench/contrib/chat/browser/sessionChatPillOptions": {
    "sessionCustomizations.title": "自定义"
   },
   "vs/workbench/contrib/chat/browser/sessionCustomizations": {
    "sessionCustomizations.agents": "智能体",
-   "sessionCustomizations.instructions": "说明"
+   "sessionCustomizations.hooks": "钩子",
+   "sessionCustomizations.instructions": "说明",
+   "sessionCustomizations.mcpServers": "MCP 服务器",
+   "sessionCustomizations.plugins": "插件",
+   "sessionCustomizations.prompts": "提示词",
+   "sessionCustomizations.skills": "技能"
   },
   "vs/workbench/contrib/chat/browser/speechToText/micButtonMenuActions": {
    "dictation.disable": "禁用",
@@ -1069,15 +1780,20 @@
    "hookRequiresConfirmation.title": "使用“{0}”工具吗？"
   },
   "vs/workbench/contrib/chat/browser/voiceClient/voiceSessionController": {
+   "voice.questionnaire.question": "{0}。{1}",
    "voice.retryAction": "重试",
    "voice.signInAction": "登录"
+  },
+  "vs/workbench/contrib/chat/browser/voiceClient/voiceToolDispatchService": {
+   "agentsVoice.action.working": "进行中…"
   },
   "vs/workbench/contrib/chat/browser/widget/chatArtifactsWidget": {
    "chat.artifacts.clearSource": "清除",
    "chat.artifacts.source.agent": "智能体"
   },
   "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatAgentMergeContentPart": {
-   "chat.agentMerge.commentsTitle": "反馈"
+   "chat.agentMerge.commentsTitle": "反馈",
+   "chat.agentMerge.summaryLabel": "{0}，{1}"
   },
   "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatConfirmationContentPart": {
    "accept": "接受"
@@ -1086,7 +1802,8 @@
    "chat.disabledClaudeHooks.enableLink": "启用"
   },
   "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatInlineAnchorWidget": {
-   "actions.copy.label": "复制"
+   "actions.copy.label": "复制",
+   "miGotoDefinition": "转到定义(&&D)"
   },
   "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatPlanReviewPart": {
    "chat.planReview.autopilot.cancel": "取消",
@@ -1114,6 +1831,7 @@
    "chat.richLink.loading": "加载中"
   },
   "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatSubagentContentPart": {
+   "chat.subagent.prompt": "提示词",
    "chat.subagent.working.3": "加载中"
   },
   "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatSuggestNextWidget": {
@@ -1126,6 +1844,9 @@
    "chat.thinking.terminal.2": "运行中",
    "chat.thinking.thinking.1": "思考中",
    "chat.thinking.tool.3": "加载中"
+  },
+  "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTodoListWidget": {
+   "chat.todoList.item": "{0}，{1}"
   },
   "vs/workbench/contrib/chat/browser/widget/chatContentParts/toolInvocationParts/abstractToolConfirmationSubPart": {
    "skip": "跳过"
@@ -1140,6 +1861,9 @@
   "vs/workbench/contrib/chat/browser/widget/chatContentParts/toolInvocationParts/chatMcpAppSubPart": {
    "retry": "重试"
   },
+  "vs/workbench/contrib/chat/browser/widget/chatContentParts/toolInvocationParts/chatModifiedFilesConfirmationSubPart": {
+   "modifiedFilesSummaryWithCounts": "{0}，新增 {1} 行，删除 {2} 行"
+  },
   "vs/workbench/contrib/chat/browser/widget/chatContentParts/toolInvocationParts/chatSandboxPrerequisiteConfirmationSubPart": {
    "missingDeps.install": "安装",
    "sandboxPrerequisite.cancel": "取消"
@@ -1151,7 +1875,8 @@
    "tool.skip": "跳过"
   },
   "vs/workbench/contrib/chat/browser/widget/chatContentParts/toolInvocationParts/chatTerminalToolProgressPart": {
-   "chat.terminal.showTerminal": "显示"
+   "chat.terminal.showTerminal": "显示",
+   "showTerminalOutput": "显示输出"
   },
   "vs/workbench/contrib/chat/browser/widget/chatContentParts/toolInvocationParts/chatToolAuthenticationSubPart": {
    "chat.toolAuthentication.cancel": "取消"
@@ -1171,10 +1896,17 @@
   },
   "vs/workbench/contrib/chat/browser/widget/chatListRenderer": {
    "chat.planReview.autopilot": "已通过 Autopilot 开始实现",
-   "chatConfirmationAction": "已选择“{0}”"
+   "chatConfirmationAction": "已选择“{0}”",
+   "persistentProgress.authenticationRequired": "需要身份验证"
+  },
+  "vs/workbench/contrib/chat/browser/widget/input/chatInputPart": {
+   "chatEditingSession.ariaLabelWithCounts": "{0}，新增 {1} 行，删除 {2} 行"
   },
   "vs/workbench/contrib/chat/browser/widget/input/chatPhoneInputPresenter": {
    "chatPhoneInput.autoLabel": "自动"
+  },
+  "vs/workbench/contrib/chat/browser/widget/input/chatQueuePickerActionItem": {
+   "chat.queuePicker.moreActions": "更多操作…"
   },
   "vs/workbench/contrib/chat/browser/widget/input/chatSessionArchiveNudge": {
    "chat.sessionArchiveNudge.configure": "配置"
@@ -1185,11 +1917,15 @@
   "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerActionItem": {
    "chat.modelPicker.modelsLabel": "模型"
   },
+  "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerCard": {
+   "chat.modelPicker.optionDescription": "{0}，{1}"
+  },
   "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerConfiguration": {
    "chat.modelPicker.configureLabel": "配置"
   },
   "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerDetails": {
-   "chat.modelPicker.learnMore": "了解更多"
+   "chat.modelPicker.learnMore": "了解更多",
+   "models.cost.unknown": "未知"
   },
   "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerItems": {
    "chat.modelPicker.selectedModel": "已选"
@@ -1211,10 +1947,16 @@
    "chat.modelPicker.modelsLabel": "模型",
    "chat.modelPicker.signIn": "登录"
   },
+  "vs/workbench/contrib/chat/browser/widget/input/modePickerActionItem": {
+   "built-in": "内置"
+  },
   "vs/workbench/contrib/chat/browser/widget/input/permissionPickerActionItem": {
    "permissions.autopilot": "Autopilot（预览）",
    "permissions.autopilot.description": "自动审批所有工具调用并持续执行直至任务完成。Autopilot 模式可能增加费用。",
    "permissions.autopilot.label": "Autopilot（预览）"
+  },
+  "vs/workbench/contrib/chat/browser/widget/input/sessionTargetPickerActionItem": {
+   "chat.sessionTarget.ariaDescription": "{0}。{1}"
   },
   "vs/workbench/contrib/chat/browser/widget/input/workspacePickerActionItem": {
    "selectWorkspace": "工作区"
@@ -1277,6 +2019,9 @@
   "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptFileAttributes": {
    "promptHeader.skill.context": "控制技能的加载方式。设为 `fork` 时，会创建一个接收技能说明的子智能体，而不是内联返回说明。"
   },
+  "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptHeaderAutocompletion": {
+   "promptHeaderAutocompletion.newHook": "新建钩子"
+  },
   "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptValidator": {
    "promptValidator.deprecatedVariableReference": "工具或工具集“{0}”已重命名，请改用“{1}”。",
    "promptValidator.deprecatedVariableReferenceMultipleNames": "工具或工具集“{0}”已重命名，请改用以下工具：{1}",
@@ -1289,6 +2034,11 @@
   },
   "vs/workbench/contrib/chat/common/promptSyntax/promptTypes": {
    "source.agentsWorkspace": "工作区"
+  },
+  "vs/workbench/contrib/chat/common/promptSyntax/service/promptsServiceImpl": {
+   "builtin.capitalized": "内置",
+   "extension.with.id": "扩展：{0}",
+   "plugin.capitalized": "插件"
   },
   "vs/workbench/contrib/chat/common/sessionChatPills": {
    "sessionChatPills.changes": "更改",
@@ -1310,6 +2060,9 @@
    "toolTableDescription": "描述",
    "toolTableName": "名称"
   },
+  "vs/workbench/contrib/chat/common/tools/languageModelToolsService": {
+   "builtin": "内置"
+  },
   "vs/workbench/contrib/chat/electron-browser/actions/installDictationModelAction": {
    "chat.installDictationModel.openLabel": "安装"
   },
@@ -1322,6 +2075,9 @@
    "voice.keywordActivation.chatInView": "关键词激活已启用，正在监听“Hey Code”，以在聊天视图中启动语音聊天。",
    "voice.keywordActivation.inlineChat": "关键词激活已启用，正在监听“Hey Code”，以便尽可能在当前编辑器中启动语音聊天。",
    "voice.keywordActivation.quickChat": "关键词激活已启用，正在监听“Hey Code”，以在快速聊天中启动语音聊天。"
+  },
+  "vs/workbench/contrib/chat/electron-browser/toggleRemoteConnectionsActionViewItem": {
+   "tunnelHost.hover.showOutput": "显示输出"
   },
   "vs/workbench/contrib/windsurfAcpService/browser/acpRemoteHostActions": {
    "acpWslDistroStopped": "已停止"
@@ -1352,6 +2108,63 @@
   },
   "vs/workbench/contrib/windsurfDesktopShell/browser/desktopShellAppControls": {
    "desktopShell.goBack": "返回"
+  },
+  "vs/workbench/contrib/windsurfDesktopShell/browser/desktopShellMenubar": {
+   "mEdit": "编辑(&&E)",
+   "mFile": "文件(&&F)",
+   "mGoto": "转到(&&G)",
+   "mHelp": "帮助(&&H)",
+   "miAbout": "关于(&&A)",
+   "miBack": "后退(&&B)",
+   "miCloseTab": "关闭标签页(&&T)",
+   "miCloseWindow": "关闭窗口",
+   "miCommandPalette": "命令面板(&&C)",
+   "miCopy": "复制(&&C)",
+   "miCut": "剪切(&&T)",
+   "miDevinSettings": "Devin 设置(&&S)",
+   "miFind": "查找(&&F)",
+   "miFindNext": "查找下一个(&&N)",
+   "miFindPrevious": "查找上一个(&&P)",
+   "miForward": "前进(&&F)",
+   "miGotoDefinition": "转到定义(&&D)",
+   "miGoToFile": "转到文件(&&F)...",
+   "miKeyboardShortcuts": "键盘快捷方式(&&K)",
+   "miNewAgentWindow": "新建智能体窗口(&&A)",
+   "miNewIDEWindow": "新建 IDE 窗口(&&I)",
+   "miNewSession": "新建会话(&&S)",
+   "miNextTab": "下一个标签页(&&N)",
+   "miNotifications": "通知(&&N)",
+   "miOpen": "打开(&&O)...",
+   "miOpenFile": "打开文件(&&O)...",
+   "miOpenFolder": "打开文件夹(&&F)...",
+   "miOpenFolderViaWorkspace": "打开文件夹(&&F)...",
+   "miOpenRecent": "打开最近的文件(&&R)",
+   "miPaste": "粘贴(&&P)",
+   "miPreviousTab": "上一个标签页(&&P)",
+   "miProcessExplorer": "打开进程资源管理器(&&X)",
+   "miQuit": "退出(&&X)",
+   "miRedo": "重做(&&R)",
+   "miReopenClosedTab": "重新打开已关闭的标签页(&&R)",
+   "miReplace": "替换(&&R)",
+   "miRevertFile": "还原文件(&&V)",
+   "miSave": "保存(&&S)",
+   "miSearchSessions": "搜索会话(&&S)",
+   "miSearchWorkspace": "搜索工作区(&&W)",
+   "miSelectAll": "全选(&&A)",
+   "miToggleBlockComment": "切换块注释(&&B)",
+   "miToggleDevTools": "切换开发人员工具(&&T)",
+   "miToggleFullScreen": "全屏(&&F)",
+   "miToggleLineComment": "切换行注释(&&T)",
+   "miToggleSidebar": "切换侧边栏(&&S)",
+   "miToggleTerminal": "切换终端(&&T)",
+   "miToggleTheme": "切换主题(&&T)",
+   "miUndo": "撤销(&&U)",
+   "miViewLicense": "查看许可证(&&L)",
+   "miZoomIn": "放大(&&I)",
+   "miZoomOut": "缩小(&&O)",
+   "miZoomReset": "重置缩放(&&R)",
+   "mPreferences": "首选项(&&P)",
+   "mView": "查看(&&V)"
   },
   "vs/workbench/contrib/windsurfDesktopShell/browser/devinWebappCommands": {
    "devin.webapp.logOut": "退出登录"

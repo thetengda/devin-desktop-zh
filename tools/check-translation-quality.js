@@ -17,6 +17,12 @@ function checkPair(where, en, zh) {
   if (/超级补全/.test(zh)) errors.push(`${where}: Supercomplete 是产品名，不能译作“超级补全”`);
   if (/\bMCP\b/.test(en) && !/MCP/.test(zh)) errors.push(`${where}: MCP 必须保留`);
   if (/\bACU\b/.test(en) && !/ACU/.test(zh)) errors.push(`${where}: ACU 必须保留`);
+  if (en.includes('&&')) {
+    const src = en.match(/&&(.)/);
+    const dst = zh.match(/&&(.)/);
+    if (!dst) errors.push(`${where}: 菜单助记符 && 丢失`);
+    else if (src && src[1].toLowerCase() !== dst[1].toLowerCase()) errors.push(`${where}: 菜单助记符字母不一致`);
+  }
   if (/\{\d+\}/.test(en) || /[A-Za-z] [A-Za-z]/.test(en)) {
     const a = new Set(en.match(/\{\d+\}/g) || []);
     const b = new Set(zh.match(/\{\d+\}/g) || []);

@@ -8,7 +8,7 @@ Devin Desktop 简体中文界面补丁。非官方项目，与 Cognition 无关�
 
 ## 翻译原则
 
-第一版有意保持保守：
+本项目有意保持保守：
 
 - **少翻但翻准**：优先覆盖侧边栏、按钮、菜单、设置项、状态栏和高频提示。
 - 不确定的长句保持英文，不用机器翻译硬凑。
@@ -19,8 +19,8 @@ Devin Desktop 简体中文界面补丁。非官方项目，与 Cognition 无关�
 ## 安装
 
 1. 安装官方中文语言包 `MS-CEINTL.vscode-language-pack-zh-hans`，并把显示语言设为 `zh-cn`。
-2. 从 [Releases](https://github.com/thetengda/devin-desktop-zh/releases) 下载 `devin-desktop-zh-0.2.0.vsix`，然后在命令面板执行 **Extensions: Install from VSIX...** 安装。
-3. 补丁打完后，**完全退出 Devin 再重新打开**。只刷新窗口可能仍看到旧缓存或“安装已损坏”提示。
+2. 从 [Releases](https://github.com/thetengda/devin-desktop-zh/releases) 下载 `devin-desktop-zh-0.3.0.vsix`，然后在命令面板执行 **Extensions: Install from VSIX...** 安装。
+3. 补丁打完后，**完全退出 Devin 再重新打开**。只关闭窗口、只刷新窗口或让主进程留在后台都不算完全退出；旧主进程会继续使用内存中的旧校验和，可能误报“安装已损坏”。
 
 需要对 Devin 安装目录和官方中文语言包有写权限。扩展只修改当前 Devin 的安装、语言包和用户数据目录，不会去修改其他编辑器。
 
@@ -150,12 +150,12 @@ npm test
 
 - Devin Desktop 1.141.2 使用 `vs/sessions/sessions.desktop.main.js` 与 `vs/workbench/workbench.desktop.main.js` 两个入口。
 - 自动测试覆盖补丁提交/回滚、校验和、语言包合并、备份还原、术语质量和 shadow DOM。
-- 本地从 Devin 1.141.2 抽取 NLS 后，语言包层当前包含 776 条人工维护译文；其余条目保持英文。
+- 本地从 Devin 1.141.2 抽取 NLS 后，语言包层当前包含 1521 条人工维护译文；其余条目保持英文。
 
 限制：
 
 - 远端 `app.devin.ai` 页面不在本地补丁范围内。
-- 尚未覆盖所有设置说明和低频对话框；不确定的长句会有意保留英文。
+- 第一批高优先级区域已覆盖：会话列表、Automations、自定义/技能/MCP/插件列表和桌面菜单；尚未覆盖所有设置说明和低频对话框，不确定的长句会有意保留英文。
 - macOS、Linux、远程 SSH/WSL/容器尚未验证。
 - 修改安装文件可能不符合 Devin 的使用条款，使用前请自行确认。
 

@@ -15,5 +15,17 @@
 | Plan | 计划 | 计划模式语境 |
 | Oncall / On-call | 值班 | 值班与告警响应语境 |
 | Bypass Permissions | 跳过权限确认 | 指跳过审批提示，不表示提升权限 |
+| automation | 自动化任务 | 单个自动化配置；Automations 界面名可简译“自动化” |
+| automation blueprint | 自动化蓝图 | 可导入/导出的自动化定义文件 |
+| run | 运行 | 自动化或会话的一次执行 |
+| chat | 聊天 | 普通聊天条目；与 agent session“会话”区分 |
+| session group | 分组 | 会话列表中的分组 |
+| judge | 评判 | Comparison 中评估尝试结果的角色/步骤 |
+| hook | 钩子 | 生命周期事件触发的自定义命令 |
+| prompt / prompt file | 提示词 / 提示词文件 | 可复用提示内容 |
+| instruction file | 指令文件 | 自定义指令文件 |
+| skill | 技能 | 智能体技能 |
+| worktree | 工作树 | Git worktree，不译作“工作目录树” |
+| marketplace | 市场 | 插件/MCP 市场 |
 
 新增或修改译文前先查这张表。拿不准的长句保持英文，不要强行翻译。
