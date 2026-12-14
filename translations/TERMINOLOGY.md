@@ -36,3 +36,11 @@
 | playbook / Playbook | Playbook | Devin 功能名，保留不译（同 Cascade/Autopilot） |
 
 新增或修改译文前先查这张表。拿不准的长句保持英文，不要强行翻译。
+| triage | 分拣 | 工单/告警/发现的分拣动作；全局用法 57:16 占优 |
+| job | 作业 | 队列作业；与 task「任务」严格区分，同句出现时必须分别译出 |
+| secrets | 机密 | 凭据存储；不用「密钥」（窄化为 key） |
+| issue | 问题 | Issue/Issues 统一；全局 181:40 占优 |
+| thread | 讨论串 | 对话/评论串；不用「线程」 |
+| Critical / Severe | 危急 / 严重 | 两个不同严重等级，不得撞车 |
+| enroll | 报名 | 课程报名家族：Enrolled 已报名、Enrollments 报名记录；与 Register「注册」区分 |
+| Autoapprover | Autoapprover | 产品功能名，保留不译 |
