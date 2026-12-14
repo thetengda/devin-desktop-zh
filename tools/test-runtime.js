@@ -12,6 +12,7 @@ const dict = {
   '{0} file': '{0} 个文件', 'Resets {0}': '重置于 {0}', 'Open {0}': '打开 {0}',
   'Search': '搜索', '{0} rules': '{0} 条规则', '{0} context': '{0} 个上下文', 'Open folder': '打开文件夹',
   'Type "{0}" to confirm': 'Type "{0}" to confirm', 'Type "DELETE" to confirm': '输入',
+  '{0}s ago': '{0} 秒前', '{0} hours ago': '{0} 小时前',
   'main': '主要', 'Re-index Wiki for "{0}"? This consumes ACUs ({1}) and should take 10–30 minutes.': '为“{0}”重建 Wiki 索引吗？这会消耗 ACU（{1}），预计需要 10–30 分钟。',
 };
 
@@ -39,6 +40,8 @@ add('元素移入聊天区恢复原文', () => { const d = el('div', ''); const 
 add('复数拆分清掉孤 s', () => { const b = el('button', ''); b.append(Object.assign(document.createElement('span'), { textContent: 'MCP server' }), Object.assign(document.createElement('span'), { textContent: 's' })); return b; }, e => [e.textContent, 'MCP 服务器']);
 add('React 改回英文后重翻（doneEl 回归）', () => { const d = el('div', 'Purchase extra usage or manage auto refill', 'quota-bottom-action'); setTimeout(() => { d.firstChild.data = 'Purchase extra usage or manage auto refill'; }, 150); return d; }, e => [e.textContent, '购买额外用量或管理自动续充'], 500);
 add('计数模板要求数字槽位（Manage rules 不成 Manage 条规则）', () => el('button', 'Manage rules'), e => [e.textContent, 'Manage rules']);
+add('时间戳完整词模板优先（5 hours ago）', () => el('span', '5 hours ago', 'label'), e => [e.textContent, '5 小时前']);
+add('时间戳缺完整模板时不得过捕获（5 weeks ago 保持英文）', () => el('span', '5 weeks ago', 'label'), e => [e.textContent, '5 weeks ago']);
 add('计数模板正常计数', () => el('button', '3 rules'), e => [e.textContent, '3 条规则']);
 add('Clipboard context 不成 Clipboard 个上下文', () => el('span', 'Clipboard context', 'label'), e => [e.textContent, 'Clipboard context']);
 add('属性翻译', () => { const i = document.createElement('input'); i.placeholder = 'Search'; document.body.appendChild(i); return i; }, e => [e.placeholder, '搜索']);

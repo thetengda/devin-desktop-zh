@@ -29297,5 +29297,13 @@
   "on {{event}}": "当 {{event}} 时",
   "in {{scope}}": "在 {{scope}} 中",
   "e.g. 0.5, 1, 2, 4": "例如 0.5, 1, 2, 4",
-  "at {{time}} ({{timeZone}})": "在 {{time}} ({{timeZone}})"
+  "at {{time}} ({{timeZone}})": "在 {{time}} ({{timeZone}})",
+  "{{count}} second ago": "{{count}} 秒前",
+  "{{count}} seconds ago": "{{count}} 秒前",
+  "{{count}} week ago": "{{count}} 周前",
+  "{{count}} weeks ago": "{{count}} 周前",
+  "{{count}} month ago": "{{count}} 个月前",
+  "{{count}} months ago": "{{count}} 个月前",
+  "{{count}} year ago": "{{count}} 年前",
+  "{{count}} years ago": "{{count}} 年前"
 }
