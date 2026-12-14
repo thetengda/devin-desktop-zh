@@ -40,7 +40,8 @@ translations/corrections.json
 # 取反规则必须在对应排除规则之后
 translations/catalogs/*.json
 !translations/catalogs/dom-dict.json
-translations/tmp-settings*/**
+translations/tmp*
+translations/tmp*/**
 translations/tmp-app*/**
 translations/webapp-locale-en.json
 translations/webapp-strings*.json
